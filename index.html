@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#31263e">
   <meta name="description" content="A calmer way to connect the dots between celiac disease and Hashimoto’s thyroiditis.">
-  <title>In Common — Autoimmune care, connected</title>
+  <title>In Common · Celiac disease and Hashimoto’s</title>
+  <script>document.documentElement.classList.add("v2");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261130-extras2">
+  <link rel="stylesheet" href="style.css?v=20261130-v2default">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="script.js?v=20261130-extras2" defer></script>
+  <script src="script.js?v=20261130-v2default" defer></script>
 </head>
 <body>
   <main>
@@ -46,7 +47,7 @@
               <li><a href="#link-band"><b>What do they share?</b><small>Genes, immune system, gut → thyroid</small></a></li>
               <li><a href="#both-explorer"><b>Living with both</b><small>Symptoms that add up or pull apart</small></a></li>
               
-              <li><a href="#in-numbers"><b>In numbers</b><small>1 in 62 — one in a crowd</small></a></li>
+              <li><a href="#in-numbers"><b>In numbers</b><small>1 in 62, one in a crowd</small></a></li>
               <li><a href="#visit-checklist"><b>Before your visit</b><small>A checklist to bring along</small></a></li>
             </ul></li>
         </ul>
@@ -54,41 +55,20 @@
       <span class="topbar-name">Gabriela Turcza</span>
     </header>
 
-    <section class="hero-content" aria-labelledby="hero-title">
+    <section class="hero-content hero-orbit hero-bigtitle" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-big">Two conditions, <em>connected.</em></h1>
       <div class="intro">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> TWO CONDITIONS. ONE WHOLE YOU.</p>
-        <h1 id="hero-title">Your health<br>is <em>connected.</em></h1>
-        <p class="lede">Celiac disease and Hashimoto’s can overlap in ways that are hard to piece together. Let’s make the in-between easier to understand.</p>
-        <div class="hero-links"><a class="text-link" href="#hashimoto">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> CELIAC DISEASE · HASHIMOTO’S · GLUTEN</p>
+        <p class="lede">In Common is a website for people living with celiac disease and Hashimoto’s. The two often come together: one reacts to gluten in the gut, the other slowly affects the thyroid.</p>
+        <p class="lede lede-2">Here you can learn how they are linked, find gluten-free places, track symptoms and medication, and bring a clear summary to your doctor.</p>
+        <div class="hero-links"><a class="text-link" href="#villi-band">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
       </div>
 
-      <div class="experience" aria-label="Explore the connection between conditions">
-        <div class="orbit orbit-one" aria-hidden="true"></div>
-        <div class="orbit orbit-two" aria-hidden="true"></div>
-        <div class="condition condition-celiac"><span class="condition-icon icon-celiac" aria-hidden="true">✳</span><span>CELIAC</span></div>
-        <div class="condition condition-hashimoto"><span class="condition-icon icon-hashimoto" aria-hidden="true">◒</span><span>HASHIMOTO’S</span></div>
-        <div class="center-glow" aria-hidden="true"></div>
-        <div class="mode-card">
-          <div class="card-topline"><span>YOUR STARTING POINT</span><span class="live-dot" aria-hidden="true"></span></div>
-          <div class="mode-switch" role="group" aria-label="Choose a health topic">
-            <button class="mode-button" type="button" data-mode="celiac" aria-pressed="false">Celiac</button>
-            <button class="mode-button is-active" type="button" data-mode="both" aria-pressed="true">In common</button>
-            <button class="mode-button" type="button" data-mode="hashimoto" aria-pressed="false">Hashimoto’s</button>
-          </div>
-          <p class="mode-kicker" id="mode-kicker">THE OVERLAP</p>
-          <h2 id="mode-title">See the bigger picture.</h2>
-          <p class="mode-copy" id="mode-copy">Make sense of shared symptoms, food choices, and the small details that connect your care.</p>
-          <a class="card-action" id="mode-link" href="#in-common">Explore the overlap <span aria-hidden="true">↗</span></a>
-        </div>
-        <span class="orbit-note note-top" aria-hidden="true">ONE BODY</span>
-        <span class="orbit-note note-bottom" aria-hidden="true">A MORE WHOLE VIEW</span>
-      </div>
     </section>
 
-    <footer class="hero-footer" id="how-it-works">
-      <span>LESS FRAGMENTED. MORE YOU.</span>
-      <button class="question-button" id="question-button" type="button" aria-expanded="false" aria-controls="research-question">The question behind it <span aria-hidden="true">＋</span></button>
-      <p id="research-question" class="research-question" hidden>How might one digital platform connect celiac disease and Hashimoto’s care to make food decisions, symptom tracking, and daily management feel simpler?</p>
+    <footer class="hero-footer hero-footer-question">
+      <span class="hq-label">THE QUESTION</span>
+      <p class="hq-text">How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p>
     </footer>
   </section>
 
@@ -96,8 +76,8 @@
     <div class="story-wrap">
       <div class="story-heading">
         <p class="story-kicker"><span class="eyebrow-dot"></span> 00 / WHERE THIS COMES FROM</p>
-        <h2 id="story-title">Built from<br><em>lived experience.</em></h2>
-        <p class="story-lede">In Common grew out of years of living with celiac disease and Hashimoto’s. These are a few moments from that story — hover or tap a card to open it.</p>
+        <h2 id="story-title">Built<br><em>over the years.</em></h2>
+        <p class="story-lede">In Common grew out of years of living with celiac disease and Hashimoto’s. These are a few moments from that story. Hover or tap a card to open it.</p>
       </div>
       <div class="story-timeline">
         <svg class="story-line" viewBox="0 0 200 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -159,11 +139,11 @@
       <div class="explain-copy">
         <div class="explain-intro">
           <h2 class="explain-title" id="celiac-explain-title">What is celiac disease?</h2>
-          <p class="explain-lede">An autoimmune condition. When someone with celiac disease eats gluten — a protein in wheat, barley and rye — their immune system attacks the lining of their own small intestine.</p>
+          <p class="explain-lede">An autoimmune condition. When someone with celiac disease eats gluten, a protein in wheat, barley and rye, their immune system attacks the lining of their own small intestine.</p>
         </div>
         <ol class="explain-facts">
           <li><b>About 1 in 100 people</b> has it, and many don’t know yet. It runs in families and often travels with other autoimmune conditions, like Hashimoto’s.</li>
-          <li><b>The villi flatten.</b> These tiny folds absorb food. When they’re damaged, iron, B12, vitamin D — and medicines — get through less well.</li>
+          <li><b>The villi flatten.</b> These tiny folds absorb food. When they’re damaged, iron, B12, vitamin D and medicines get through less well.</li>
           <li><b>The only treatment is a strict, lifelong gluten-free diet.</b> Without gluten the attack stops and the lining slowly heals.</li>
         </ol>
         <div class="absorb-toggle" role="group" aria-label="Choose what happens in the gut">
@@ -288,7 +268,7 @@
         <div class="explain-copy">
           <div class="explain-intro">
             <h2 class="explain-title" id="hashi-explain-title">What is Hashimoto’s?</h2>
-            <p class="explain-lede">An autoimmune condition. The immune system slowly attacks the thyroid — the butterfly-shaped gland at the front of the neck that makes the hormones setting the body’s pace.</p>
+            <p class="explain-lede">An autoimmune condition. The immune system slowly attacks the thyroid. That is the butterfly-shaped gland at the front of the neck that makes the hormones setting the body’s pace.</p>
           </div>
           <ol class="explain-facts">
             <li><b>Thyroid hormones (T4 and T3)</b> travel in the blood and help set energy, body temperature, heart rate, digestion and mood.</li>
@@ -398,7 +378,7 @@
         <div class="explain-copy">
           <div class="explain-intro">
             <h2 class="explain-title" id="link-explain-title">What do they have in common?</h2>
-            <p class="explain-lede">Two different organs, one shared story. Celiac disease and Hashimoto’s are both cases of the immune system turning on the body — and they often show up in the same person.</p>
+            <p class="explain-lede">Two different organs, one shared story. Celiac disease and Hashimoto’s are both cases of the immune system turning on the body. They often show up in the same person.</p>
           </div>
           <ol class="explain-facts">
             <li><b>Shared genes.</b> Some of the same immune genes, such as HLA-DQ2 and HLA-DQ8, are linked to both. Having one condition raises the chance of the other.</li>
@@ -452,7 +432,7 @@
           <div class="nb-copy">
             <p class="nb-kicker">IN NUMBERS</p>
             <p class="nb-big" aria-hidden="true"><span class="nb-one">1</span><span class="nb-in">in</span><span class="nb-62">62</span></p>
-            <h3 id="numbers-title">About 1 in 62 people with autoimmune thyroid disease also has celiac disease — roughly two to three times more often than everyone else.</h3>
+            <h3 id="numbers-title">About 1 in 62 people with autoimmune thyroid disease also has celiac disease. That is two to three times more often than in everyone else.</h3>
           </div>
           <div class="nb-crowd" id="dot-grid" role="img" aria-label="A crowd of 62 people, one of them highlighted"></div>
           <div class="nb-compare">
@@ -466,7 +446,7 @@
           <div class="visit-intro">
             <p class="nb-kicker">BEFORE YOUR VISIT</p>
             <h3 id="check-title">A few things worth bringing up.</h3>
-            <p>Appointments go fast. Tick off what you want to remember — the list stays in this browser for next time.</p>
+            <p>Appointments go fast. Tick off what you want to remember. The list stays in this browser for next time.</p>
             <p class="check-progress"><b id="check-done">0</b> of <span id="check-total">0</span> ready <button type="button" class="check-reset" id="check-reset">Clear</button></p>
           </div>
           <div class="visit-paper">
@@ -474,7 +454,7 @@
             <p class="visit-paper-title">For my appointment</p>
             <ul class="check-list" id="check-list">
             <li><label><input type="checkbox" value="gluten"><span><b>Keep eating gluten until you are tested.</b> Celiac blood tests (tTG-IgA with total IgA) can miss it once gluten is gone.</span></label></li>
-            <li><label><input type="checkbox" value="thyroid"><span><b>Ask about thyroid tests</b> — TSH, free T4 and TPO antibodies — if they haven’t been checked recently.</span></label></li>
+            <li><label><input type="checkbox" value="thyroid"><span><b>Ask about thyroid tests</b> (TSH, free T4 and TPO antibodies) if they haven’t been checked recently.</span></label></li>
             <li><label><input type="checkbox" value="nutrients"><span><b>Ask about iron, ferritin, B12, folate and vitamin D.</b> Both conditions can lower them.</span></label></li>
             <li><label><input type="checkbox" value="timing"><span><b>Write down when you take levothyroxine</b> and what you eat, drink or take near it (coffee, calcium, iron).</span></label></li>
             <li><label><input type="checkbox" value="dose"><span><b>Mention any change in diet.</b> Starting or stopping gluten-free eating can change how much of the dose you absorb.</span></label></li>

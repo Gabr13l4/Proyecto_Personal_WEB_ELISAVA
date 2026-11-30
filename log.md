@@ -309,3 +309,218 @@ Styles appended at the end of style.css (plum blocks, leaf corners, sans-serif o
   - a short 1.6% vs ~0.7% comparison and the sources.
 - **Before your visit** is now a sheet of paper: slightly tilted, with a coral paperclip, faint ruled lines and a folded corner, titled "For my appointment". Ticked items get a coral strike-through. The intro and the "0 of 6 ready · Clear" counter sit beside the sheet. The checklist still saves in the browser.
 - Cache-bust version: `20261130-extras2`.
+
+## 2026-11-30 — Less "AI look": grain, fewer stars, no glows, new fonts
+
+- **Paper grain:** a fine grey noise texture (inline SVG `feTurbulence`) is fixed over the whole page at 8% opacity. It sits under pointer events and is hidden when printing.
+- **Stars:** each section keeps 3 of its 9 drifting stars, and they no longer move or twinkle. The ✦ next to headings no longer drifts.
+- **Glows removed:** the hero's orange halo and centre glow, the blurred circles behind the sections, the glowing drop-shadow on the orange story and page lines, the coral glow on "1 in 62", and the halo in the In Common animation. Hashimoto's and In Common are now plain plum backgrounds.
+- **Calmer pins:** glossary pins no longer pulse; they get a smaller hover and a softer shadow. The map's status dot no longer pulses.
+- **Fonts:** Manrope → **Bricolage Grotesque** (headings and numbers) and DM Sans → **Instrument Sans** (body and UI), both sans-serif from Google Fonts. Heading letter-spacing is slightly looser to suit them.
+- Cache-bust version: `20261130-grain`.
+
+## 2026-11-30 — Body font: Onest
+
+- Instrument Sans felt too close to Claude's interface, so the body and UI font is now **Onest** (Google Fonts, 400–700). Six sans-serif candidates were compared on the same text before choosing.
+- Headings stay in Bricolage Grotesque. Cache-bust version: `20261130-onest`.
+
+## 2026-11-30 — Feedback round: simpler landing, Jost, no em dashes
+
+Based on outside feedback ("very busy", "empty slogans", "the question behind it is the essence", "font gives away Claude").
+
+- **Landing page rebuilt around one message:**
+  - "Celiac disease and Hashimoto's often come together." plus two simple sentences (both autoimmune, both linked to the gut and gluten).
+  - The former hidden "question behind it" is now visible under the lede: "How can one place connect celiac and Hashimoto's care, so everyday life feels simpler?"
+  - Four keyword buttons that actually go somewhere: Food (gluten-free map), Symptoms (opens the Mind-body tracker tab), Medication (opens the Medication & meals tab), Daily life (Living with both).
+  - One "Scroll to begin ↓" link.
+  - Removed the slogans ("Your health is connected", "Two conditions. One whole you.", "Less fragmented. More you."), the orbit card with Celiac / In common / Hashimoto's tabs, and the footer.
+  - New simple visual: two overlapping circles (coral celiac with a wheat ear, lavender Hashimoto's with the thyroid) and "Gluten + the gut" in the overlap.
+- **Font:** everything is now **Jost**, a free Futura-style geometric sans. Bricolage Grotesque and Onest are gone.
+- **"Built from lived experience" → "Built over the years."**
+- **Em dashes removed** from all visible copy (explainers, glossary, Living with both, checklist, summary text, page title). Only two code comments still contain one.
+- **Alignment:** the "Inside the gut" label in the villi animation now lines up with the text column at every width.
+- Cache-bust version: `20261130-simple`.
+
+## 2026-11-30 — Landing v3: the line starts on the home page
+
+- Replaced the two-circle landing (not liked) with the direction chosen from four options: the orange line from the story section now starts on the home page.
+- **Right side:** a single orange line draws itself over about 3 seconds on load. It comes down from the top, loops into a thyroid (butterfly) shape, winds down into a wheat ear with three pairs of grains, and runs off the bottom of the screen. A faint dashed guide shows the full path, and the labels "THYROID" and "GLUTEN" fade in once it is drawn. It appears instantly with reduced motion.
+- **Left side, short and simple:**
+  - "Celiac disease and Hashimoto's."
+  - One plain lede: two autoimmune conditions that often come together; one reacts to gluten in the gut, the other affects the thyroid.
+  - The question in lavender.
+  - Four keywords as plain text links: Food · Symptoms · Medication · Daily life. They go to the map, the tracker tab, the medication tab and Living with both.
+  - "Follow the line ↓".
+- On phones the line sits under the text.
+- Cache-bust version: `20261130-line`.
+
+## 2026-11-30 — Landing v4: back to the original orbit + card, clearer words
+
+- The line-drawing landing didn't work for her; going back to the original layout (orbits, Celiac / Hashimoto's nodes, central card) while keeping the feedback fixes.
+- **Text:**
+  - Eyebrow "CELIAC DISEASE · HASHIMOTO'S · GLUTEN"; headline "Two conditions, connected."
+  - One plain lede: they often come together; one reacts to gluten in the gut, the other affects the thyroid; the site puts both in one place.
+  - "Explore the connection ↓" now goes to the celiac explainer. "Why I made this ↓" is kept.
+- **Card "Where do you want to start?":**
+  - The tabs Celiac / Both / Hashimoto's now only switch the card's content. Before, they jumped down the page at once, which is why they seemed to "do nothing".
+  - Each tab has concrete copy: "Gluten damages the gut." / "The same immune system, the same gut." / "The thyroid slows down."
+  - The card's link goes to the matching explainer.
+- **Footer:** the question is now always visible across the bottom ("THE QUESTION · How can one place connect…"). "Less fragmented. More you." and the hidden toggle are gone.
+- Cache-bust version: `20261130-orbit2`.
+
+## 2026-11-30 — Landing v5: huge left-aligned title + plain description
+
+- The title "Two conditions, connected." is now huge and runs across almost the full width, left-aligned, on two lines ("connected." in coral, about 9.4vw).
+- Below it, on the left: the "CELIAC DISEASE · HASHIMOTO'S · GLUTEN" label and a plain description of what the site is:
+  - who it's for (people living with both conditions);
+  - how the two relate (one reacts to gluten in the gut, the other affects the thyroid);
+  - what you can do here (learn how they are linked, find gluten-free places, track symptoms and medication, bring a summary to the doctor);
+  - plus the two links.
+- On the right, the "Where do you want to start?" card stays, with the orbits behind it. The question stays in the footer.
+- Phones: the title wraps to fit, and the card sits under the description.
+- Cache-bust version: `20261130-bigtitle`.
+
+## 2026-11-30 — Landing: start card removed
+
+- Removed the "Where do you want to start?" card together with its orbits and Celiac / Hashimoto's nodes; it felt useless. The landing is now just the huge title, the description with its two links, and the question in the footer. The unused card script is harmless.
+- Cache-bust version: `20261130-nocard`.
+
+## 2026-11-30 — Landing: title lower + cut-out stars preview
+
+- The big title now sits lower, right above the description: the grid content is pushed to the bottom and the row gap between title and text is removed.
+- **Preview version (`index.html?stars`):** paper cut-out stars on the landing, in the site palette, with flat hard shadows as if cut from paper and laid on the page:
+  - a big lavender five-point star half off the right edge;
+  - a paper four-point star with a cut-out hole;
+  - small coral and lavender sparkles;
+  - a coral sparkle "sticker" right after "connected." in the title.
+
+  The small drifting stars are hidden in this version. On phones only the title star, the big star near the bottom and one small sparkle remain. The normal `index.html` has no cut-out stars.
+- Cache-bust version: `20261130-cutout`.
+
+## 2026-11-30 — Preview: condition-related cut-outs instead of stars
+
+- The cut-out preview (`index.html?stars`, or `?cutouts`) now uses shapes tied to the conditions instead of stars, in the same flat paper style with hard shadows and only site colours:
+  - a big lavender **thyroid** butterfly (two lobes and an isthmus) on the right;
+  - a paper **wheat ear**;
+  - a half-paper, half-lavender **levothyroxine pill**;
+  - a round **gluten-free sign** (purple wheat crossed out in coral);
+  - a small coral **wheat ear** right after "connected." in the title.
+- Phones: the title wheat, the thyroid near the bottom right and the pill near the bottom left.
+- Cache-bust version: `20261130-cutouts2`.
+
+## 2026-11-30 — Space theme across the whole page
+
+- The condition cut-outs (thyroid, wheat, pill, gluten-free sign) are removed; she didn't like them. The paper cut-out stars are back, now **by default** on the landing (no `?stars` needed):
+  - a big lavender five-point star;
+  - a paper sparkle with a hole;
+  - small coral and lavender sparkles;
+  - a coral sparkle after "connected." in the title.
+- **A starfield behind every section** (hero, story, Celiac, Hashimoto's, In Common), generated in JavaScript with a fixed seed so it looks the same on every visit:
+  - tiny dots like distant stars (light on dark sections, faint plum on the light Celiac section);
+  - a handful of small four-point sparkles in the palette, about a third of which twinkle very slowly;
+  - one larger cut-out star with a hard paper shadow near a side edge of each section.
+
+  It sits behind the content and does not catch clicks.
+- The old drifting ✦ characters are hidden, since the new starfield replaces them. Twinkling stops with reduced motion.
+- Cache-bust version: `20261130-space`.
+
+## 2026-11-30 — Stars off the text, plus constellations
+
+- **Landing:** only two cut-out stars remain. The big lavender star is smaller (about 140–220 px) and tucked half off the bottom-right corner, away from the text; the coral sparkle after "connected." stays. The paper-with-hole and small sparkles were removed from the landing.
+- **Section starfields:** sparkles now sit only in the side margins (0–5% and 95–99% of the width), and the bigger paper star in each section hangs half off the edge, so nothing blends into text. Tiny dots stay everywhere.
+- **Constellations** (stars joined by thin lines, like the Little Dipper). Their lines draw in when scrolled into view, then the stars and a small label fade in:
+  - **The Wheat Ear:** landing, right side next to the description (wide screens only);
+  - **The Thyroid:** top left of the "Built over the years" story section (wide screens only);
+  - **The Pill:** centred at the very end of the page under "Back to the beginning" (all sizes).
+- Cache-bust version: `20261130-constellations`.
+
+## 2026-11-30 — Constellations visible at every width
+
+- The Wheat Ear and The Thyroid were hidden below 1150 px, so she couldn't see them. They are now part of the layout instead of floating:
+  - **Wheat Ear:** second column of the landing grid, beside the description; under the links on phones.
+  - **Thyroid:** centred above "00 / Where this comes from" in the story heading.
+- Both scale with the screen, so they never overlap text. Cache-bust version: `20261130-constellations2`.
+
+## 2026-11-30 — Star trails instead of hairlines, circle-arrow links
+
+- The thin lines under the menu and above "The question" are now **star trails**: a repeating row of tiny dots at uneven spacing and brightness, with a small coral sparkle about every 240 px (inline SVG background, `--star-trail`).
+- Links no longer have underlines. "Explore the connection", "Why I made this", "Next" and "Back to the beginning" now show their arrow inside a **small coral circle**. On hover the circle fills coral and the arrow nudges in its direction.
+- Cache-bust version: `20261130-trails`.
+
+## 2026-11-30 — Calmer: less festive trails, In numbers line replaced
+
+- The star trails felt too festive. They are now just a few faint dots per 240 px (opacity about 0.2–0.35), with no coral sparkles.
+- Background sparkles no longer twinkle.
+- The line under the "1 in 62" crowd of people is replaced with the same faint dot trail.
+- Cache-bust version: `20261130-calm`.
+
+## 2026-11-30 — Dividers removed
+
+- The faint dot trails were barely visible and looked odd, so they are removed. The menu, "The question" and the "1 in 62" crowd are now separated by spacing only, with no lines. The circle-arrow links stay.
+- Cache-bust version: `20261130-nolines`.
+
+## 2026-11-30 — Simpler links
+
+- Removed the coral circles around link arrows across the whole site. Links are now plain text followed by a small coral arrow, with no circle or underline. On hover the text turns coral and the arrow nudges in its direction.
+- Cache-bust version: `20261130-arrows`.
+
+## 2026-11-30 — Version 2 preview (`index.html?v2`): "scrapbook in space"
+
+The normal page is unchanged; adding `?v2` to the address switches it on (a class on `<html>`, so the two can be compared side by side).
+
+1. **Stickers and tape**
+   - Small-caps labels become rotated pill stickers with a hard paper shadow, coloured per section: hero paper, story lavender, Celiac coral, Hashimoto's lavender, In Common a coral → lavender gradient.
+   - Story cards, the glossary card, the Living-with-both card and the doctor summary get a strip of tape on top.
+   - Giant outlined section numbers "00 / 01 / 02 / 03" sit behind each section's top right.
+2. **A colour world per section**
+   - Celiac is warm peach (#ffe8dc) with coral accents.
+   - Hashimoto's is deeper violet (#3b2e5e) with lavender number dots, meter and headings.
+   - In Common keeps plum with half-coral / half-lavender dots.
+   - The gradients between sections are matched so there are no seams.
+3. **Readability**
+   - Bigger type: body 14 → 17 px, UI 13 → 15, small print 12 → 14, labels 11 → 12.5, lede 17 → 19.
+   - Brighter small print on dark sections.
+   - The orange page line now carries vertical section names (CELIAC · HASHIMOTO'S · IN COMMON) next to its dots, as a "you are here".
+
+Cache-bust version: `20261130-v2`.
+
+## 2026-11-30 — V2: sharper shapes + the author's character as a guide
+
+- **Sharper (v2):**
+  - Stickers are now flat parallelogram tags (clip-path) instead of rounded pills.
+  - Tape strips are removed.
+  - Cards, panels, tabs and buttons go from rounded or leaf corners to about 2–3 px.
+  - Story cards, the glossary card, the Living-with-both card and the tool panels get one cut corner at the top right.
+- **Guide character (v2):** her own character from the "Character design" sheet (`assets/guide/character-sheet.jpg`).
+  - The page cuts it out in the browser: flood fill of the black background from the edges, then a 2 px grow to keep the black outlines. It is split into poses by empty columns (front, side, four walk frames).
+  - The character stands at the bottom left. While the page scrolls it cycles the walk frames (flipped when scrolling up); when scrolling stops it stands facing front.
+  - A sharp-cornered speech bubble with a coral border gives one tip per section: landing, story, celiac explainer, map, glossary, Hashimoto's explainer, tools, In Common, Living with both, checklist. It hides after about 6.5 s. × closes the tips; clicking the character shows them again.
+  - Smaller on phones; hidden when printing.
+- Cache-bust version: `20261130-v2guide`.
+
+## 2026-11-30 — Guide cut-out fixed
+
+- Black background was left in the gaps between the arm and the body, because those gaps are enclosed by the outline and the edge flood fill can't reach them. A second pass now also removes enclosed dark blobs larger than 500 px (and wider than 6 px), so details like pupils stay.
+- All six poses were checked on a light background with no black left.
+- Cache-bust version: `20261130-v2guide2`.
+
+## 2026-11-30 — Guide: pupils kept, steady 16 fps walk
+
+- The second cut-out pass was also removing the black pupils. It now only removes enclosed black areas that are long (more than 45 px in one direction), such as the gaps between arm and body, so the eyes keep their pupils.
+- Walking now runs on a fixed 16 frames-per-second timer while the page scrolls, instead of swapping frames on scroll events. It stops 0.3 s after scrolling ends and returns to the front pose.
+- Cache-bust version: `20261130-v2guide3`.
+
+## 2026-11-30 — Guide: black fringe parting, slower walk
+
+- The parting in the fringe at the top of the head was cut out, because it opens onto the outer background. The cut-out now closes narrow notches (up to about 14 px) in the outline, but only within 70 px of the top of each head, so gaps by the arms and hands stay transparent. The enclosed gaps removed earlier are protected from refilling.
+- The walk slowed from 16 to **8 frames per second**; at 16 it looked jerky.
+- Cache-bust version: `20261130-v2guide5`.
+
+## 2026-11-30 — Guide walks slower
+
+- Walk speed lowered from 8 to **5 frames per second**. Cache-bust version: `20261130-v2guide6`.
+
+## 2026-11-30 — Version 2 is now the default
+
+- She chose the version with the guide character. The `v2` class is now always added to `<html>`, so the scrapbook-in-space look (sharp tags, section colours, bigger text, thread labels) and the walking guide show at the normal address with no `?v2`.
+- Cache-bust version: `20261130-v2default`.

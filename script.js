@@ -1,23 +1,23 @@
 const modes = {
   celiac: {
-    kicker: "CELIAC CARE",
-    title: "Feel more sure about food.",
-    copy: "Explore gluten-aware choices and notice how everyday food decisions fit into your bigger health picture.",
-    action: "Explore celiac care", target: "#celiac",
+    kicker: "CELIAC DISEASE",
+    title: "Gluten damages the gut.",
+    copy: "See what happens to the gut, find gluten-free places near you, and learn the words you will hear.",
+    action: "Start with celiac", target: "#villi-band",
     color: "coral",
   },
   both: {
-    kicker: "THE OVERLAP",
-    title: "See the bigger picture.",
-    copy: "Make sense of shared symptoms, food choices, and the small details that connect your care.",
-    action: "Explore the overlap", target: "#in-common",
+    kicker: "WHAT THEY SHARE",
+    title: "The same immune system, the same gut.",
+    copy: "Shared genes, symptoms that add up, and why the gut matters for thyroid medication.",
+    action: "See what they share", target: "#link-band",
     color: "coral",
   },
   hashimoto: {
-    kicker: "HASHIMOTO’S CARE",
-    title: "Find a rhythm that fits.",
-    copy: "Bring symptoms, medication routines, and daily patterns into one clearer view.",
-    action: "Explore Hashimoto’s care", target: "#hashimoto",
+    kicker: "HASHIMOTO’S",
+    title: "The thyroid slows down.",
+    copy: "See how the thyroid works, track how you feel, and keep medication and lab results in one place.",
+    action: "Start with Hashimoto’s", target: "#thyroid-band",
     color: "lavender",
   },
 };
@@ -48,14 +48,14 @@ modeButtons.forEach((button) => {
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "↗";
     modeLink.append(arrow);
-    modeKicker.dataset.tone = mode.color; modeLink.href = mode.target; modeLink.click();
+    modeKicker.dataset.tone = mode.color; modeLink.href = mode.target; modeLink.querySelector("span").textContent = "↓";
   });
 });
 
 const questionButton = document.querySelector("#question-button");
 const researchQuestion = document.querySelector("#research-question");
 
-questionButton.addEventListener("click", () => {
+questionButton&&questionButton.addEventListener("click", () => {
   const expanded = questionButton.getAttribute("aria-expanded") === "true";
   questionButton.setAttribute("aria-expanded", String(!expanded));
   researchQuestion.hidden = expanded;
@@ -120,7 +120,7 @@ document.querySelector("#routine-form").addEventListener("submit",e=>{e.preventD
 const wellbeingKey="in-common-wellbeing-v1";
 let wellbeingLogs=[];try{wellbeingLogs=JSON.parse(localStorage.getItem(wellbeingKey)||"[]");if(!Array.isArray(wellbeingLogs))wellbeingLogs=[];}catch{wellbeingLogs=[];}
 const wellbeingInputs=[...document.querySelectorAll(".med-score-grid input")],wellbeingNote=document.querySelector("#med-daily-note"),wellbeingHistory=document.querySelector("#wellbeing-history"),wellbeingFeedback=document.querySelector("#med-day-feedback");
-function renderWellbeingHistory(){wellbeingHistory.replaceChildren();if(!wellbeingLogs.length){const empty=document.createElement("p");empty.className="journal-status";empty.textContent="Your saved daily logs will appear here.";wellbeingHistory.append(empty);return;}[...wellbeingLogs].sort((a,b)=>b.date.localeCompare(a.date)).forEach(log=>{const card=document.createElement("article");card.className="wellbeing-entry";const title=document.createElement("b");title.textContent=new Date(log.date+"T12:00:00").toLocaleDateString("en",{month:"long",day:"numeric",year:"numeric"});const scores=document.createElement("p");scores.textContent=wellbeingInputs.map(input=>input.id.replace("-score","")+": "+(log.scores?.[input.id]??"—")).join(" · ");card.append(title,scores);if(log.note){const note=document.createElement("p");note.textContent=log.note;card.append(note);}wellbeingHistory.append(card);});}
+function renderWellbeingHistory(){wellbeingHistory.replaceChildren();if(!wellbeingLogs.length){const empty=document.createElement("p");empty.className="journal-status";empty.textContent="Your saved daily logs will appear here.";wellbeingHistory.append(empty);return;}[...wellbeingLogs].sort((a,b)=>b.date.localeCompare(a.date)).forEach(log=>{const card=document.createElement("article");card.className="wellbeing-entry";const title=document.createElement("b");title.textContent=new Date(log.date+"T12:00:00").toLocaleDateString("en",{month:"long",day:"numeric",year:"numeric"});const scores=document.createElement("p");scores.textContent=wellbeingInputs.map(input=>input.id.replace("-score","")+": "+(log.scores?.[input.id]??"–")).join(" · ");card.append(title,scores);if(log.note){const note=document.createElement("p");note.textContent=log.note;card.append(note);}wellbeingHistory.append(card);});}
 function saveWellbeingLog(feedback=false){const date=localDateString(),entry={date,scores:Object.fromEntries(wellbeingInputs.map(input=>[input.id,Number(input.value)])),note:wellbeingNote.value.trim()};const index=wellbeingLogs.findIndex(log=>log.date===date);if(index>=0)wellbeingLogs[index]=entry;else wellbeingLogs.push(entry);wellbeingLogs.sort((a,b)=>a.date.localeCompare(b.date));try{localStorage.setItem(wellbeingKey,JSON.stringify(wellbeingLogs));}catch{wellbeingFeedback.textContent="This browser could not save the log. Check its storage settings.";return;}renderWellbeingHistory();if(feedback)wellbeingFeedback.textContent="Today’s log saved in this browser.";}
 const todayWellbeing=wellbeingLogs.find(log=>log.date===localDateString());if(todayWellbeing){wellbeingInputs.forEach(input=>{if(todayWellbeing.scores?.[input.id]!=null)input.value=todayWellbeing.scores[input.id];input.parentElement.querySelector("output").value=input.value;});wellbeingNote.value=todayWellbeing.note||"";wellbeingFeedback.textContent="Today’s log restored from this browser.";}else{wellbeingFeedback.textContent="Changes save automatically in this browser.";}
 wellbeingInputs.forEach(input=>input.addEventListener("input",()=>saveWellbeingLog()));
@@ -133,7 +133,7 @@ renderMedicationTimeline();loadJournalDate(journalDate);
 (()=>{const form=document.querySelector("#lab-form");if(!form)return;
 const KEY="inCommonLabs";const info={
   tsh:{name:"TSH",text:"Thyroid-stimulating hormone, made by the pituitary gland. It rises when the thyroid isn’t making enough hormone, which is why it’s usually the main number watched when thyroid medication is adjusted."},
-  ft4:{name:"Free T4",text:"The main hormone the thyroid makes — and the one levothyroxine replaces — measured in its free, active form."},
+  ft4:{name:"Free T4",text:"The main hormone the thyroid makes, and the one levothyroxine replaces. Measured in its free, active form."},
   ft3:{name:"Free T3",text:"The more active thyroid hormone, mostly made from T4 inside the body. Not every check-up includes it."},
   tpo:{name:"Anti-TPO",text:"Antibodies against thyroid peroxidase. Raised levels are the typical sign of Hashimoto’s autoimmunity. They describe the condition rather than guide the dose."},
   ferritin:{name:"Ferritin",text:"Your iron stores. Low iron is common with celiac disease and can cause tiredness that feels a lot like thyroid symptoms."},
@@ -311,7 +311,7 @@ function layout(){
   d+=" C"+f(swoop2)+" "+f(yHend+span2*.9)+" "+f(xI)+" "+f(yI-span2*.4)+" "+f(xI)+" "+f(yI);
   guide.setAttribute("d",d);draw.setAttribute("d",d);length=draw.getTotalLength();draw.style.strokeDasharray=length;
   samples=[];const steps=400;for(let i=0;i<=steps;i++){const l=length*i/steps,p=draw.getPointAtLength(l);samples.push([l,p.y]);}
-  nodesG.replaceChildren();nodes=[[xC,yC],[xH,yH],[xI,yI]].map(([x,y])=>{const halo=document.createElementNS(NS,"circle");halo.setAttribute("class","thread-node-halo");halo.setAttribute("cx",f(x));halo.setAttribute("cy",f(y));halo.setAttribute("r",W<650?11:15);const dot=document.createElementNS(NS,"circle");dot.setAttribute("class","thread-node");dot.setAttribute("cx",f(x));dot.setAttribute("cy",f(y));dot.setAttribute("r",W<650?4.5:6);nodesG.append(halo,dot);return {y,halo,dot};});
+  nodesG.replaceChildren();nodes=[[xC,yC,"CELIAC"],[xH,yH,"HASHIMOTO’S"],[xI,yI,"IN COMMON"]].map(([x,y,lab])=>{if(document.documentElement.classList.contains("v2")){const t=document.createElementNS(NS,"text");t.setAttribute("class","thread-label");t.setAttribute("x",f(x+5));t.setAttribute("y",f(y+24));t.setAttribute("transform","rotate(90 "+f(x+5)+" "+f(y+24)+")");t.textContent=lab;nodesG.append(t);}const halo=document.createElementNS(NS,"circle");halo.setAttribute("class","thread-node-halo");halo.setAttribute("cx",f(x));halo.setAttribute("cy",f(y));halo.setAttribute("r",W<650?11:15);const dot=document.createElementNS(NS,"circle");dot.setAttribute("class","thread-node");dot.setAttribute("cx",f(x));dot.setAttribute("cy",f(y));dot.setAttribute("r",W<650?4.5:6);nodesG.append(halo,dot);return {y,halo,dot};});
   update();
 }
 function lengthAtY(y){if(!samples.length)return 0;if(y<=samples[0][1])return 0;let best=0;for(const [l,py] of samples){if(py<=y)best=l;else break;}return best;}
@@ -376,11 +376,11 @@ renderMedicationTimeline=function(){const container=document.querySelector("#med
 /* Summary for the doctor */
 const summary=document.querySelector("#period-summary"),openBtn=document.querySelector("#open-summary"),body=document.querySelector("#summary-body");
 const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
-function buildSummary(){const P=window.hashiPeriod;document.querySelector("#summary-dates").textContent=fmt(P.from)+" – "+fmt(P.to);body.replaceChildren();const lines=["In Common — summary "+fmt(P.from)+" – "+fmt(P.to),""];
+function buildSummary(){const P=window.hashiPeriod;document.querySelector("#summary-dates").textContent=fmt(P.from)+" – "+fmt(P.to);body.replaceChildren();const lines=["In Common summary "+fmt(P.from)+" – "+fmt(P.to),""];
   const block=(title,items,empty)=>{const sec=document.createElement("div");sec.className="summary-block";const h=document.createElement("h4");h.textContent=title;sec.append(h);lines.push(title.toUpperCase());if(!items.length){const p=document.createElement("p");p.className="summary-empty";p.textContent=empty;sec.append(p);lines.push("  "+empty);}else{const ul=document.createElement("ul");items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);lines.push("  • "+t);});sec.append(ul);}lines.push("");body.append(sec);};
-  const cDays=Object.keys(journalEntries).filter(d=>inP(d)&&journalEntries[d].checkin);const cItems=cDays.length?[cDays.length+(cDays.length===1?" day":" days")+" with a check-in (1 = low, 5 = high)"].concat(checkinRows.map(r=>r.label+": average "+avg(cDays.map(d=>journalEntries[d].checkin[r.key])))):[];groupNotes(Object.keys(journalEntries).filter(d=>inP(d)&&journalEntries[d].note).map(d=>[d,journalEntries[d].note])).forEach(g=>cItems.push(g.label+" — "+g.note));block("Mind-body check-ins",cItems,"No check-ins in this period.");
-  const wl=wellbeingLogs.filter(l=>inP(l.date));const wItems=wl.length?[wl.length+(wl.length===1?" day":" days")+" logged (1 = low, 5 = high)"].concat(wellRows.map(r=>r.label+": average "+avg(wl.map(l=>l.scores?.[r.key]).filter(v=>v!=null)))):[];groupNotes(wl.filter(l=>l.note).map(l=>[l.date,l.note])).forEach(g=>wItems.push(g.label+" — "+g.note));block("Daily wellbeing",wItems,"No daily logs in this period.");
-  const meds=medicationPeriods.filter(m=>m.start&&m.start<=P.to&&(!m.end||m.end>=P.from)).map(m=>m.name+": "+fmt(m.start)+" – "+(m.end?fmt(m.end):"ongoing")+", "+m.dose+(m.days?.length&&m.days.length<7?" ("+m.days.join(", ")+")":"")+(m.question?" — "+m.question:""));block("Medication periods",meds,"No medication periods in this period.");
+  const cDays=Object.keys(journalEntries).filter(d=>inP(d)&&journalEntries[d].checkin);const cItems=cDays.length?[cDays.length+(cDays.length===1?" day":" days")+" with a check-in (1 = low, 5 = high)"].concat(checkinRows.map(r=>r.label+": average "+avg(cDays.map(d=>journalEntries[d].checkin[r.key])))):[];groupNotes(Object.keys(journalEntries).filter(d=>inP(d)&&journalEntries[d].note).map(d=>[d,journalEntries[d].note])).forEach(g=>cItems.push(g.label+": "+g.note));block("Mind-body check-ins",cItems,"No check-ins in this period.");
+  const wl=wellbeingLogs.filter(l=>inP(l.date));const wItems=wl.length?[wl.length+(wl.length===1?" day":" days")+" logged (1 = low, 5 = high)"].concat(wellRows.map(r=>r.label+": average "+avg(wl.map(l=>l.scores?.[r.key]).filter(v=>v!=null)))):[];groupNotes(wl.filter(l=>l.note).map(l=>[l.date,l.note])).forEach(g=>wItems.push(g.label+": "+g.note));block("Daily wellbeing",wItems,"No daily logs in this period.");
+  const meds=medicationPeriods.filter(m=>m.start&&m.start<=P.to&&(!m.end||m.end>=P.from)).map(m=>m.name+": "+fmt(m.start)+" – "+(m.end?fmt(m.end):"ongoing")+", "+m.dose+(m.days?.length&&m.days.length<7?" ("+m.days.join(", ")+")":"")+(m.question?". "+m.question:""));block("Medication periods",meds,"No medication periods in this period.");
   const labs=window.inCommonLabs?window.inCommonLabs.all().filter(e=>inP(e.date)).sort((a,b)=>a.test.localeCompare(b.test)||a.date.localeCompare(b.date)).map(e=>window.inCommonLabs.name(e.test)+" "+fmt(e.date,false)+": "+e.value+" "+window.inCommonLabs.unitOf(e.test)+(e.low!=null&&e.high!=null?" (lab range "+e.low+"–"+e.high+(e.value<e.low||e.value>e.high?", outside":"")+")":"")):[];block("Lab results",labs,"No lab results in this period.");
   lines.push("Made with In Common. A personal record, not a diagnosis.");summary.dataset.text=lines.join("\n");}
 openBtn.addEventListener("click",()=>{const open=summary.hidden;summary.hidden=!open;openBtn.setAttribute("aria-expanded",String(open));if(open){buildSummary();summary.scrollIntoView({behavior:"smooth",block:"start"});}});
@@ -418,13 +418,13 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://w
 const fill=band.querySelector("#absorb-fill"),pct=band.querySelector("#absorb-pct"),cap=band.querySelector("#absorb-caption");
 const states={
  healthy:{h:.38,k:[.9,.2],p:.8,g:0,w:"82%",t:"high",c:"Tall, finger-like villi give food and medicine a large surface to pass through."},
- gluten:{h:.09,k:[.55,.9],p:.3,g:.45,w:"32%",t:"low",c:"Gluten (gold) sets off an immune attack that flattens the villi. Much less gets through — iron, vitamins and levothyroxine too."},
- healing:{h:.27,k:[.7,.45],p:.6,g:0,w:"60%",t:"recovering",c:"Without gluten the attack stops and the villi slowly grow back — usually over months, sometimes a couple of years."}};
+ gluten:{h:.09,k:[.55,.9],p:.3,g:.45,w:"32%",t:"low",c:"Gluten (gold) sets off an immune attack that flattens the villi. Much less gets through, including iron, vitamins and levothyroxine."},
+ healing:{h:.27,k:[.7,.45],p:.6,g:0,w:"60%",t:"recovering",c:"Without gluten the attack stops and the villi slowly grow back. This usually takes months, sometimes a couple of years."}};
 let gut="healthy",W=0,H=0,base=0,blood=0,step=34,villi,dots,parts=[],hs=[],ts=[];
 const targets=()=>{const s=states[gut];ts=hs.map((_,i)=>Math.max(7,H*s.h*(s.k[0]+s.k[1]*((i*37)%7)/7)));};
 function path(){let d=`M0 ${H} L0 ${base}`;hs.forEach((hh,i)=>{const x=i*step,r=step*.32;d+=` L${x+step*.18} ${base} L${x+step*.18} ${base-Math.max(hh,r)+r} A${r} ${r} 0 0 1 ${x+step*.82} ${base-Math.max(hh,r)+r} L${x+step*.82} ${base}`;});return d+` L${W} ${base} L${W} ${H} Z`;}
 function build(){W=Math.round(svg.clientWidth);H=Math.round(svg.clientHeight);if(!W||!H)return;base=Math.round(H*.72);blood=Math.round(H*.87);step=innerWidth<650?26:34;
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const lx=Math.max(22,(W-1120)/2);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const cp=band.querySelector(".explain-copy");const lx=cp?parseFloat(getComputedStyle(cp).paddingLeft)||22:22;
   svg.innerHTML=`<defs><linearGradient id="villi-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbbcff"/><stop offset=".7" stop-color="#a48cf0"/><stop offset="1" stop-color="#8765dd"/></linearGradient></defs><text x="${lx}" y="18" fill="#6b5e78" font-size="11" font-weight="700" letter-spacing="1.6">INSIDE THE GUT</text><path id="villi-path" fill="url(#villi-grad)"/><rect x="0" y="${blood-4}" width="${W}" height="8" rx="4" fill="#ff8552" fill-opacity=".35"/><text x="${lx}" y="${Math.min(H-6,blood+24)}" fill="#fbf5f3" fill-opacity=".85" font-size="11" font-weight="700" letter-spacing="1.6">BLOODSTREAM</text><g id="villi-dots"></g>`;
   villi=svg.querySelector("#villi-path");dots=svg.querySelector("#villi-dots");parts=[];
   const n=Math.ceil(W/step);hs=new Array(n).fill(0);targets();hs=ts.slice();villi.setAttribute("d",path());if(reduce)still();}
@@ -510,7 +510,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://w
 const cap=band.querySelector("#link-caption"),legend=band.querySelector("#link-legend");
 const modes={
  genes:{label:"SHARED GENES",c:"The same immune genes (HLA-DQ2, HLA-DQ8) sit behind both conditions, which is why one often follows the other.",l:'<span><i class="lg-gene"></i>Shared immune genes</span>'},
- immune:{label:"IMMUNE SYSTEM",c:"In both conditions immune cells leave the same source and attack healthy tissue — the gut on one side, the thyroid on the other.",l:'<span><i class="lg-immune"></i>Immune cells</span>'},
+ immune:{label:"IMMUNE SYSTEM",c:"In both conditions immune cells leave the same source and attack healthy tissue: the gut on one side, the thyroid on the other.",l:'<span><i class="lg-immune"></i>Immune cells</span>'},
  absorb:{label:"GUT → THYROID",c:"Levothyroxine, iron and selenium all pass through the gut. When it is inflamed some are lost on the way, so the thyroid side gets less.",l:'<span><i class="lg-nutrient"></i>Levothyroxine &amp; nutrients</span><span><i class="lg-lost"></i>Lost on the way</span>'}};
 let mode="genes",W=0,H=0,S=1,L,R,C,dots,helix,centreLabel,gutG,thyG,parts=[],tHelix=0;
 const q=(a,c,b,t)=>({x:(1-t)*(1-t)*a.x+2*(1-t)*t*c.x+t*t*b.x,y:(1-t)*(1-t)*a.y+2*(1-t)*t*c.y+t*t*b.y});
@@ -570,7 +570,7 @@ if(!reduce){if("IntersectionObserver" in window)new IntersectionObserver(e=>e[0]
 const cats={food:"FOOD & KITCHEN",body:"BODY & TESTS",other:"LOOKS SIMILAR, BUT ISN’T CELIAC"};
 const terms=[
 ["kitchen",60,60.8,"food","Gluten","A protein found in wheat, barley and rye (and spelt, kamut and triticale). It is what triggers the immune reaction in celiac disease."],
-["kitchen",39.7,69.6,"food","Cross-contact","When gluten-free food picks up gluten from something else — a shared toaster, fryer oil, a knife, a chopping board or flour in the air. Often called cross-contamination. Even crumbs can matter."],
+["kitchen",39.7,69.6,"food","Cross-contact","When gluten-free food picks up gluten from something else: a shared toaster, fryer oil, a knife, a chopping board or flour in the air. Often called cross-contamination. Even crumbs can matter."],
 ["kitchen",94.8,49,"food","Dedicated gluten-free","A kitchen, fryer, bakery or factory line that never handles gluten. It carries the lowest risk of cross-contact."],
 ["kitchen",60.6,31.3,"food","“May contain”","A precautionary label meaning a product could have picked up gluten during production. It is voluntary and used differently by different brands."],
 ["kitchen",63.2,17.5,"food","20 ppm","The legal limit for a “gluten-free” label in the EU, UK and US: less than 20 parts per million of gluten."],
@@ -582,7 +582,7 @@ const terms=[
 ["doctor",83.2,49.2,"body","Endoscopy & biopsy","A thin camera passed into the small intestine to take tiny samples, so the villi can be checked under a microscope. Often used to confirm the diagnosis in adults."],
 ["doctor",61.3,68.3,"body","Gluten challenge","Eating gluten again for several weeks before testing, if you had already stopped. Tests can miss celiac disease on a gluten-free diet. Only do it with medical guidance."],
 ["doctor",24.2,82.9,"body","Dermatitis herpetiformis","An itchy, blistering skin rash that is the skin form of celiac disease. It also improves on a gluten-free diet."],
-["doctor",56.8,22.9,"body","Malabsorption","When the gut cannot take in enough nutrients — such as iron, B12, folate, calcium or vitamin D — and medicines like levothyroxine."],
+["doctor",56.8,22.9,"body","Malabsorption","When the gut cannot take in enough nutrients, such as iron, B12, folate, calcium or vitamin D, or medicines like levothyroxine."],
 ["doctor",69.4,8.3,"other","Gluten sensitivity","Non-coeliac gluten sensitivity: symptoms after eating gluten, but without the antibodies or gut damage of celiac disease."],
 ["doctor",96.1,8.3,"other","Wheat allergy","An allergic reaction to wheat proteins that can cause hives, swelling or breathing problems. A different mechanism from celiac disease."]];
 const card=root.querySelector("#gl-card"),scenes=root.querySelector(".gl-scenes"),$=id=>root.querySelector(id);
@@ -602,13 +602,13 @@ show(0,false);})();
 /* In Common: living with both — symptoms that add up or pull apart */
 (()=>{const root=document.querySelector("#both-explorer");if(!root)return;
 const items=[
-{n:"Weight",k:"pull",ax:["Lose","Gain"],h:[.7,"A slower metabolism makes weight easier to gain and harder to lose."],c:[-.7,"Poor absorption can make it hard to keep weight on. Many people gain once they go gluten-free and the gut heals."],r:"The two can cancel each other out, so the scale may look “normal” while both are active — then swing when one is treated.",help:"Watch the trend, not single days. A change after going gluten-free or a new dose is common and worth mentioning."},
-{n:"Energy",k:"adds",ax:["Drained","Energised"],h:[-.6,"Low thyroid hormone slows the whole body down."],c:[-.55,"Low iron, B12 and folate from poor absorption add their own tiredness."],r:"Tiredness stacks. It is real, not laziness — and it often lifts once both are treated and nutrients are topped up.",help:"Ask for ferritin, B12, folate and vitamin D alongside your thyroid tests."},
-{n:"Digestion",k:"pull",ax:["Constipation","Diarrhoea"],h:[-.6,"A slower gut often means constipation."],c:[.6,"Gluten damage often causes diarrhoea, bloating or pain — though some people get constipation instead."],r:"The signals can alternate or blur together, so it is hard to tell which condition is speaking.",help:"A short note of what, when and what you ate helps your doctor untangle it."},
-{n:"Iron",k:"adds",ax:["Low","Healthy"],h:[-.35,"Hypothyroidism is linked with anaemia, and low iron can slow thyroid hormone production."],c:[-.75,"Iron is absorbed in the very part of the gut that celiac disease affects most."],r:"Low iron is very common with both — and it can make the thyroid side harder to settle.",help:"If iron tablets don’t seem to work, mention celiac disease. Take them at least 4 hours apart from levothyroxine."},
-{n:"Mood & focus",k:"adds",ax:["Foggy, low","Clear"],h:[-.55,"Low thyroid hormone is linked with low mood and brain fog."],c:[-.45,"Nutrient gaps and inflammation can affect mood and concentration."],r:"Brain fog can feel stronger with both. It usually clears as levels settle — you are not imagining it.",help:"Note the days it is worst. Patterns are easier to discuss than a general “I feel off”."},
+{n:"Weight",k:"pull",ax:["Lose","Gain"],h:[.7,"A slower metabolism makes weight easier to gain and harder to lose."],c:[-.7,"Poor absorption can make it hard to keep weight on. Many people gain once they go gluten-free and the gut heals."],r:"The two can cancel each other out, so the scale may look “normal” while both are active, then swing when one is treated.",help:"Watch the trend, not single days. A change after going gluten-free or a new dose is common and worth mentioning."},
+{n:"Energy",k:"adds",ax:["Drained","Energised"],h:[-.6,"Low thyroid hormone slows the whole body down."],c:[-.55,"Low iron, B12 and folate from poor absorption add their own tiredness."],r:"Tiredness stacks. It is real, not laziness, and it often lifts once both are treated and nutrients are topped up.",help:"Ask for ferritin, B12, folate and vitamin D alongside your thyroid tests."},
+{n:"Digestion",k:"pull",ax:["Constipation","Diarrhoea"],h:[-.6,"A slower gut often means constipation."],c:[.6,"Gluten damage often causes diarrhoea, bloating or pain, though some people get constipation instead."],r:"The signals can alternate or blur together, so it is hard to tell which condition is speaking.",help:"A short note of what, when and what you ate helps your doctor untangle it."},
+{n:"Iron",k:"adds",ax:["Low","Healthy"],h:[-.35,"Hypothyroidism is linked with anaemia, and low iron can slow thyroid hormone production."],c:[-.75,"Iron is absorbed in the very part of the gut that celiac disease affects most."],r:"Low iron is very common with both, and it can make the thyroid side harder to settle.",help:"If iron tablets don’t seem to work, mention celiac disease. Take them at least 4 hours apart from levothyroxine."},
+{n:"Mood & focus",k:"adds",ax:["Foggy, low","Clear"],h:[-.55,"Low thyroid hormone is linked with low mood and brain fog."],c:[-.45,"Nutrient gaps and inflammation can affect mood and concentration."],r:"Brain fog can feel stronger with both. It usually clears as levels settle. You are not imagining it.",help:"Note the days it is worst. Patterns are easier to discuss than a general “I feel off”."},
 {n:"Bones",k:"adds",ax:["Weaker","Stronger"],h:[-.3,"Too high a levothyroxine dose over a long time can thin the bones."],c:[-.7,"Less calcium and vitamin D are absorbed while the villi are damaged."],r:"Bone strength is worth keeping an eye on, especially if celiac disease went undiagnosed for years.",help:"Ask whether vitamin D, calcium or a bone density scan makes sense for you."},
-{n:"Hair & skin",k:"adds",ax:["Dry, thinning","Healthy"],h:[-.55,"Dry skin and thinning hair are classic signs of low thyroid hormone."],c:[-.4,"Low iron and zinc can thin hair, and celiac disease has its own itchy rash."],r:"Hair changes can have two causes at once — which also means two things that can be fixed.",help:"Hair often takes a few months to recover after levels improve. Be patient with it."},
+{n:"Hair & skin",k:"adds",ax:["Dry, thinning","Healthy"],h:[-.55,"Dry skin and thinning hair are classic signs of low thyroid hormone."],c:[-.4,"Low iron and zinc can thin hair, and celiac disease has its own itchy rash."],r:"Hair changes can have two causes at once, which also means two things that can be fixed.",help:"Hair often takes a few months to recover after levels improve. Be patient with it."},
 {n:"Feeling cold",k:"adds",ax:["Always cold","Comfortable"],h:[-.7,"Thyroid hormone sets how much heat the body makes."],c:[-.3,"Anaemia from low iron can make you feel cold too."],r:"Two reasons to reach for a jumper. Worth mentioning if it is new or getting worse.",help:"Feeling cold despite a “normal” TSH can be a reason to check iron as well."}];
 const list=root.querySelector(".both-list"),$=id=>root.querySelector(id);
 list.innerHTML=items.map((it,i)=>`<button type="button" role="tab" class="both-tab${i?"":" is-active"}" aria-selected="${!i}" data-i="${i}"><span>${it.n}</span><small>${it.k==="pull"?"pulls apart":"adds up"}</small></button>`).join("");
@@ -639,4 +639,111 @@ menu.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.tool){e.preventDefault();const tab=document.querySelector(`.tool-tab[data-tool="${a.dataset.tool}"]`);tab&&tab.click();const target=document.querySelector("#hashimoto-tools")||document.querySelector(".tool-tabs");window.scrollTo({top:target.getBoundingClientRect().top+scrollY-28,behavior:"smooth"});history.replaceState(null,"",a.getAttribute("href"));}
   else if(a.dataset.summary){e.preventDefault();const sum=document.querySelector("#period-summary"),btn=document.querySelector("#open-summary");if(sum&&sum.hidden&&btn)btn.click();else sum&&sum.scrollIntoView({behavior:"smooth",block:"start"});}
   closeMenu();a.blur();});
+})();
+/* Landing keywords: Symptoms / Medication open the right Hashimoto's tool */
+document.querySelectorAll(".hero-keys a[data-tool],.hero-words a[data-tool]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const tab=document.querySelector(`.tool-tab[data-tool="${a.dataset.tool}"]`);tab&&tab.click();const t=document.querySelector("#hashimoto-tools");t&&window.scrollTo({top:t.getBoundingClientRect().top+scrollY-28,behavior:"smooth"});}));
+/* Landing: the orange line draws itself on load (thyroid, then a wheat ear) */
+(()=>{const svg=document.querySelector(".hero-thread"),path=svg&&svg.querySelector(".ht-draw");if(!path)return;
+const L=path.getTotalLength();path.style.strokeDasharray=L;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.strokeDashoffset=0;svg.classList.add("is-drawn");return;}
+path.style.strokeDashoffset=L;const dur=2800,t0=performance.now();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function f(t){const k=Math.min(1,(t-t0)/dur);path.style.strokeDashoffset=String(L*(1-ease(k)));if(k<1)requestAnimationFrame(f);else svg.classList.add("is-drawn");}
+setTimeout(()=>requestAnimationFrame(f),300);})();
+/* Space theme: paper cut-out stars on the landing + a quiet starfield behind every section */
+(()=>{const four=c=>`<svg viewBox="0 0 100 100"><path d="M50 3 C55 33 66 44 97 50 C66 56 55 67 50 97 C45 67 34 56 3 50 C34 44 45 33 50 3Z" fill="${c}"/></svg>`;
+const five=c=>`<svg viewBox="0 0 100 100"><path d="M50 4 L61.5 36.5 L96 37.8 L68.8 59 L78.4 92 L50 72.6 L21.6 92 L31.2 59 L4 37.8 L38.5 36.5Z" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const hole=c=>`<svg viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 3 C55 33 66 44 97 50 C66 56 55 67 50 97 C45 67 34 56 3 50 C34 44 45 33 50 3Z M50 34 C52 45 55 48 66 50 C55 52 52 55 50 66 C48 55 45 52 34 50 C45 48 48 45 50 34Z" fill="${c}"/></svg>`;
+document.body.classList.add("cutout");
+/* landing stars */
+const hero=document.querySelector(".hero");
+if(hero){hero.insertAdjacentHTML("beforeend",`<span class="cut-star cs-a" aria-hidden="true">${five("#b9a4ff")}</span>`);
+  const em=document.querySelector(".hero-big em");if(em)em.insertAdjacentHTML("beforeend",`<span class="cut-star in-title" aria-hidden="true">${four("#ff8552")}</span>`);}
+/* starfield behind each section (seeded, so it looks the same every visit) */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const sections=[[".hero",0,"dark"],[".story-section",1,"dark"],[".celiac-section",2,"light"],[".tool-section",3,"dark"],[".intersection-section",4,"dark"]];
+sections.forEach(([sel,k,tone])=>{const s=document.querySelector(sel);if(!s)return;
+  const layer=document.createElement("div");layer.className="space-layer is-"+tone;layer.setAttribute("aria-hidden","true");
+  const dark=tone==="dark",cols=dark?["#fbf5f3","#b9a4ff","#ff8552"]:["#b9a4ff","#ff8552","#8765dd"];
+  let html="";const dots=Math.round(s.offsetHeight/18);
+  for(let i=0;i<dots;i++){const sz=(rnd()<.85?1.5:2.6).toFixed(1);html+=`<i class="sp-dot" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;opacity:${(dark?.25+rnd()*.5:.12+rnd()*.2).toFixed(2)}"></i>`;}
+  const sparks=Math.max(4,Math.round(s.offsetHeight/260));
+  for(let i=0;i<sparks;i++){const sz=Math.round(8+rnd()*16),c=cols[Math.floor(rnd()*cols.length)];const sx=rnd()<.5?(.5+rnd()*4.5):(95+rnd()*4);html+=`<span class="sp-star${rnd()<.3?" is-tw":""}" style="left:${sx.toFixed(1)}%;top:${(2+rnd()*96).toFixed(1)}%;width:${sz}px;height:${sz}px;transform:rotate(${Math.round(rnd()*40-20)}deg);opacity:${dark?.75:.55};animation-delay:-${(rnd()*6).toFixed(1)}s">${four(c)}</span>`;}
+  if(sel!==".hero"){const big=Math.round(46+rnd()*40),side=k%2?"left":"right",c=cols[k%cols.length];html+=`<span class="sp-big" style="${side}:-${Math.round(big*.35)}px;top:${(8+rnd()*30).toFixed(1)}%;width:${big}px;height:${big}px;transform:rotate(${Math.round(rnd()*50-25)}deg)">${k%3===0?five(c):four(c)}</span>`;}
+  layer.innerHTML=html;s.prepend(layer);});
+})();
+/* Constellations: wheat, thyroid and pill drawn as star patterns in free space */
+(()=>{const C={
+ wheat:{w:200,h:270,label:"THE WHEAT EAR",pts:[[100,258],[100,200],[100,150],[100,110],[100,70],[100,32],[100,10],[68,128],[132,128],[68,88],[132,88],[72,50],[128,50],[138,184]],
+   lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[7,2],[8,2],[9,3],[10,3],[11,4],[12,4],[1,13]],big:[6,7,10,13]},
+ thyroid:{w:250,h:170,label:"THE THYROID",pts:[[112,40],[80,16],[44,32],[32,80],[48,126],[86,138],[112,112],[138,112],[164,138],[202,126],[218,80],[206,32],[170,16],[138,40]],
+   lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,7]],big:[1,3,10,12]},
+ pill:{w:230,h:120,label:"THE PILL",pts:[[42,30],[115,30],[188,30],[214,60],[188,90],[115,90],[42,90],[16,60]],
+   lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[1,5]],big:[3,7]}};
+const star=(x,y,r)=>`<path d="M${x} ${y-r*2.2} C${x+r*.35} ${y-r*.6} ${x+r*.6} ${y-r*.35} ${x+r*2.2} ${y} C${x+r*.6} ${y+r*.35} ${x+r*.35} ${y+r*.6} ${x} ${y+r*2.2} C${x-r*.35} ${y+r*.6} ${x-r*.6} ${y+r*.35} ${x-r*2.2} ${y} C${x-r*.6} ${y-r*.35} ${x-r*.35} ${y-r*.6} ${x} ${y-r*2.2}Z"/>`;
+function build(key,where,cls,first){const c=C[key],host=document.querySelector(where);if(!host)return;
+  const lines=c.lines.map(([a,b])=>`<line x1="${c.pts[a][0]}" y1="${c.pts[a][1]}" x2="${c.pts[b][0]}" y2="${c.pts[b][1]}"/>`).join("");
+  const stars=c.pts.map((p,i)=>c.big.includes(i)?star(p[0],p[1],3.4):`<circle cx="${p[0]}" cy="${p[1]}" r="${(1.8+((i*7)%4)*.4).toFixed(1)}"/>`).join("");
+  const el=document.createElement("div");el.className="constellation "+cls;el.setAttribute("aria-hidden","true");
+  el.innerHTML=`<svg viewBox="-10 -10 ${c.w+20} ${c.h+40}" width="${c.w}" height="${c.h+30}"><g class="cn-lines">${lines}</g><g class="cn-stars">${stars}</g><text x="${c.w/2}" y="${c.h+24}" text-anchor="middle">${c.label}</text></svg>`;
+  first?host.prepend(el):host.appendChild(el);
+  el.querySelectorAll("line").forEach(l=>{const L=Math.hypot(l.x2.baseVal.value-l.x1.baseVal.value,l.y2.baseVal.value-l.y1.baseVal.value);l.style.strokeDasharray=L;l.style.strokeDashoffset=L;});
+  const go=()=>el.classList.add("is-drawn");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))go();else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();io.disconnect();}},{threshold:.4});io.observe(el);}}
+build("wheat",".hero-bigtitle","cn-hero");
+build("thyroid",".story-heading","cn-story",true);
+build("pill",".intersection-wrap","cn-common");
+})();
+/* v2 guide: the author's character walks along the page and gives a tip per section.
+   The sprite sheet has a black background; it is removed here in the browser
+   (flood fill from the edges, then a 2px grow so the black outlines stay). */
+(()=>{if(!document.documentElement.classList.contains("v2"))return;
+const img=new Image();img.src="assets/guide/character-sheet.jpg";
+img.onload=()=>{const W=img.naturalWidth,H=930,cv=document.createElement("canvas");cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.drawImage(img,0,0);
+  const id=cx.getImageData(0,0,W,H),d=id.data,N=W*H,bg=new Uint8Array(N),dark=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2])<46;
+  const st=[];for(let x=0;x<W;x++){st.push(x,(H-1)*W+x);}for(let y=0;y<H;y++){st.push(y*W,y*W+W-1);}
+  while(st.length){const p=st.pop();if(bg[p]||!dark(p))continue;bg[p]=1;const x=p%W;if(x>0)st.push(p-1);if(x<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<N-W)st.push(p+W);}
+  /* enclosed black gaps (e.g. between arm and body): big dark blobs that the edge fill could not reach */
+  const hole=new Uint8Array(N),seen=new Uint8Array(N);for(let p0=0;p0<N;p0++){if(bg[p0]||seen[p0]||!dark(p0))continue;const comp=[];const q=[p0];seen[p0]=1;let x0=W,x1=0,y0=H,y1=0;
+    while(q.length){const p=q.pop();comp.push(p);const x=p%W,y=(p/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      const nb=[x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p<N-W?p+W:-1];for(const n of nb){if(n>=0&&!seen[n]&&!bg[n]&&dark(n)){seen[n]=1;q.push(n);}}}
+    if(comp.length>500&&Math.min(x1-x0,y1-y0)>6&&Math.max(x1-x0,y1-y0)>45)comp.forEach(p=>{bg[p]=1;hole[p]=1;});}
+  /* close narrow notches in the silhouette (e.g. the parting in the fringe) so they stay black */
+  const R=7,box=(src,erode)=>{const t=new Uint8Array(N),o=new Uint8Array(N);
+    for(let y=0;y<H;y++){let s=0;const b=y*W;for(let x=-R;x<W;x++){const add=x+R<W?src[b+x+R]:0,sub=x-R-1>=0?src[b+x-R-1]:0;s+=add-sub;if(x>=0){const n=Math.min(W-1,x+R)-Math.max(0,x-R)+1;t[b+x]=erode?(s===n?1:0):(s>0?1:0);}}}
+    for(let x=0;x<W;x++){let s=0;for(let y=-R;y<H;y++){const add=y+R<H?t[(y+R)*W+x]:0,sub=y-R-1>=0?t[(y-R-1)*W+x]:0;s+=add-sub;if(y>=0){const n=Math.min(H-1,y+R)-Math.max(0,y-R)+1;o[y*W+x]=erode?(s===n?1:0):(s>0?1:0);}}}
+    return o;};
+  const solid=new Uint8Array(N);for(let p=0;p<N;p++)solid[p]=bg[p]?0:1;
+  const closed=box(box(solid,false),true);
+  /* only at the top of each head: find each column's first solid row, take the highest nearby, allow 70px below it */
+  const colTop=new Int32Array(W).fill(H);for(let x=0;x<W;x++){for(let y=0;y<H;y++)if(solid[y*W+x]){colTop[x]=y;break;}}
+  const headTop=new Int32Array(W);for(let x=0;x<W;x++){let m=H;for(let k=Math.max(0,x-40);k<=Math.min(W-1,x+40);k++)if(colTop[k]<m)m=colTop[k];headTop[x]=m;}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(closed[p]&&!hole[p]&&y<headTop[x]+70)bg[p]=0;}
+  const keep=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(!bg[p]){for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const yy=y+dy,xx=x+dx;if(yy>=0&&yy<H&&xx>=0&&xx<W)keep[yy*W+xx]=1;}}}
+  for(let p=0;p<N;p++)if(!keep[p])d[p*4+3]=0;cx.putImageData(id,0,0);
+  /* split into figures by empty columns */
+  const col=new Uint8Array(W);for(let x=0;x<W;x++){for(let y=0;y<H;y++)if(keep[y*W+x]){col[x]=1;break;}}
+  const segs=[];let s=-1;for(let x=0;x<=W;x++){if(x<W&&col[x]){if(s<0)s=x;}else if(s>=0){if(x-s>40)segs.push([s,x]);s=-1;}}
+  const frames=segs.map(([a,b])=>{let t=H,bt=0;for(let y=0;y<H;y++)for(let x=a;x<b;x++)if(keep[y*W+x]){if(y<t)t=y;if(y>bt)bt=y;break;}
+    const fc=document.createElement("canvas");fc.width=b-a;fc.height=bt-t+1;fc.getContext("2d").drawImage(cv,a,t,b-a,bt-t+1,0,0,b-a,bt-t+1);return fc.toDataURL("image/png");});
+  if(frames.length<6)return;build(frames[0],frames.slice(2,6));};
+function build(front,walk){
+  const g=document.createElement("div");g.className="guide";g.innerHTML=`<div class="guide-bubble" role="status" aria-live="polite"><p id="guide-text"></p><button type="button" class="guide-x" aria-label="Hide the tip">×</button></div><button type="button" class="guide-body" aria-label="Show a tip"><img alt="" src="${front}"></button>`;
+  document.body.append(g);const pic=g.querySelector("img"),text=g.querySelector("#guide-text"),bubble=g.querySelector(".guide-bubble");
+  walk.forEach(src=>{const i=new Image();i.src=src;});
+  /* walk while scrolling, stand when still */
+  /* steady 16 frames per second while the page is scrolling */
+  let lastY=scrollY,f=0,timer,anim=null;const FPS=5;
+  const step=()=>{f=(f+1)%walk.length;pic.src=walk[f];};
+  addEventListener("scroll",()=>{const dy=scrollY-lastY;lastY=scrollY;if(dy)g.classList.toggle("is-back",dy<0);
+    if(!anim){g.classList.add("is-walking");step();anim=setInterval(step,1000/FPS);}
+    clearTimeout(timer);timer=setTimeout(()=>{clearInterval(anim);anim=null;pic.src=front;g.classList.remove("is-walking","is-back");},300);},{passive:true});
+  /* tips per section */
+  const tips=[["#top","Hi. I’m tired too. Scroll and I’ll walk you through it."],["#my-story","This is where it started. Tap a card to open it."],["#villi-band","Celiac: gluten hurts the gut. Try the buttons above the animation."],["#gf-map","Hungry? Search a city and find gluten-free places."],["#gf-glossary","New words? Tap the numbers on the drawing."],["#thyroid-band","Hashimoto’s: the thyroid slows down. Kind of like me."],["#hashimoto-tools","Track how you feel. Everything stays on your device."],["#link-band","Here’s what the two have in common."],["#both-explorer","Pick a symptom to see if it adds up or pulls apart."],["#visit-checklist","Seeing a doctor soon? Tick these off first."]];
+  let hideT,closed=false;const say=t=>{if(closed||text.textContent===t)return;text.textContent=t;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=tips.find(x=>document.querySelector(x[0])===e.target);t&&say(t[1]);}});},{rootMargin:"-40% 0px -50% 0px"});
+  tips.forEach(([sel])=>{const el=document.querySelector(sel);el&&io.observe(el);});
+  g.querySelector(".guide-x").addEventListener("click",()=>{closed=true;bubble.classList.remove("is-on");});
+  g.querySelector(".guide-body").addEventListener("click",()=>{closed=false;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);});
+  setTimeout(()=>say(tips[0][1]),900);}
 })();

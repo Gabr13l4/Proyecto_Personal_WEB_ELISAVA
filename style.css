@@ -2037,3 +2037,78 @@ html.v2 .tool-panel{clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100
 @media(max-width:760px){.guide-body img{height:92px}.guide-bubble{max-width:62vw;margin-bottom:56px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.guide-bubble{transition:none}}
 @media print{.guide{display:none}}
+
+/* ==========================================================
+   ACCOUNT (prototype): profile button + dialog
+   ========================================================== */
+.profile-btn{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;margin-left:6px;padding:0;border:1.5px solid rgba(251,245,243,.35);border-radius:50%;background:transparent;color:#fbf5f3;cursor:pointer;transition:border-color .2s,background-color .2s}
+.profile-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.profile-btn:hover{border-color:#ff8552}
+.profile-btn:focus-visible{outline:3px solid #b9a4ff;outline-offset:3px}
+.profile-initial{display:none;font:800 16px/1 Jost,sans-serif}
+.profile-btn.is-in{background:#ff8552;border-color:#ff8552;color:#31263e}
+.profile-btn.is-in svg{display:none}
+.profile-btn.is-in .profile-initial{display:block}
+html.v2 .profile-btn{border-radius:2px}
+@media(max-width:680px){.profile-btn{width:38px;height:38px;margin-left:8px}}
+.account-layer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(20,12,30,.66)}
+.account-layer[hidden]{display:none}
+body.account-open{overflow:hidden}
+.account-dialog{position:relative;width:min(100%,440px);max-height:calc(100svh - 40px);overflow:auto;padding:30px 30px 20px;background:#31263e;color:#fbf5f3;border:2px solid #ff8552;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.account-x{position:absolute;top:10px;right:30px;width:32px;height:32px;padding:0;border:0;background:none;color:#ff8552;font-size:24px;line-height:1;cursor:pointer}
+.account-kicker{display:inline-block;margin:0 0 12px;padding:6px 16px;background:#ff8552;color:#5a230d;font:800 12px/1 Jost,sans-serif;letter-spacing:.12em;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.account-dialog h2{margin:0 0 6px;font:700 30px/1.1 Jost,sans-serif;letter-spacing:-.02em}
+.account-sub{margin:0 0 18px;color:#d5c9df;font-size:16px;line-height:1.5}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px;border:1.5px solid rgba(251,245,243,.25)}
+.account-tabs button{padding:10px;border:0;background:transparent;color:#d5c9df;font:600 15px Jost,sans-serif;cursor:pointer}
+.account-tabs button[aria-selected="true"]{background:#fbf5f3;color:#31263e}
+.account-form{display:grid;gap:12px}
+.account-form label{display:grid;gap:6px;color:#e3d8ec;font:600 14px Jost,sans-serif}
+.account-form input:not([type=checkbox]){padding:12px 14px;border:1.5px solid rgba(251,245,243,.3);border-radius:2px;background:#45385a;color:#fbf5f3;font:500 16px Jost,sans-serif}
+.account-form input:focus{outline:2px solid #ff8552;outline-offset:1px}
+.account-check{grid-template-columns:auto 1fr!important;align-items:center;font-weight:500!important}
+.account-check input{width:18px;height:18px;accent-color:#ff8552}
+.account-error{min-height:1.2em;margin:0;color:#ffb38f;font-size:14px}
+.account-primary{display:inline-flex;justify-content:center;align-items:center;padding:13px 20px;border:0;background:#ff8552;color:#31263e;font:700 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.account-primary:hover{background:#ffb38f}
+.account-secondary{padding:12px 18px;border:1.5px solid rgba(251,245,243,.35);background:transparent;color:#fbf5f3;font:600 15px Jost,sans-serif;cursor:pointer}
+.account-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.account-link{padding:0;border:0;background:none;color:#b6a8c4;font:500 14px Jost,sans-serif;text-decoration:underline;cursor:pointer}
+.account-label{margin:4px 0 8px;color:#b9a4ff;font:700 12.5px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.account-stats{margin:0;padding:0;list-style:none;border-top:1px solid rgba(251,245,243,.14)}
+.account-stats li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(251,245,243,.14);font-size:16px;color:#e3d8ec}
+.account-stats b{color:#ff8552;font-size:18px}
+.account-saved{margin:12px 0 0;color:#b6a8c4;font-size:14px;line-height:1.45}
+.account-note{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(251,245,243,.12);color:#9d90ad;font-size:13px}
+/* Bordered boxes: no cut corner (the border can't follow the diagonal) */
+.account-dialog,.guide-bubble{clip-path:none!important}
+.account-x{right:12px}
+.account-dialog{box-sizing:border-box}
+.account-form,.account-form label{min-width:0}
+.account-form input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}
+.account-primary{box-sizing:border-box;max-width:100%}
+@media(max-width:480px){.account-dialog{padding:26px 20px 18px}}
+
+/* Guide: walks across the screen with the scroll; can be dragged */
+.guide{left:0!important;display:block!important;gap:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);will-change:transform}
+.guide.is-held{transition:none}
+.guide-body{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.guide-body img{pointer-events:none;-webkit-user-drag:none;transform-origin:50% 10%}
+.guide.is-held .guide-body{cursor:grabbing}
+.guide.is-held .guide-body img{transform:rotate(-7deg)}
+.guide.is-held.is-back .guide-body img{transform:scaleX(-1) rotate(-7deg)}
+.guide.is-landed .guide-body img{transform:scaleY(.94);transform-origin:50% 100%}
+.guide-bubble{position:absolute!important;left:0;bottom:calc(100% + 8px);margin:0!important;width:max-content;max-width:260px}
+.guide.is-right .guide-bubble{left:auto;right:0}
+@media(max-width:760px){.guide-bubble{max-width:62vw}}
+
+/* Account picture: the guide character's face */
+.profile-btn.has-face{background:#45385a var(--face) center/cover no-repeat;border-color:rgba(251,245,243,.45);overflow:hidden}
+.profile-btn.has-face svg,.profile-btn.has-face .profile-initial{display:none!important}
+.profile-btn.has-face:hover{border-color:#ff8552}
+.profile-btn.has-face.is-in{background:#45385a var(--face) center/cover no-repeat;border:2px solid #ff8552;box-shadow:0 0 0 3px rgba(255,133,82,.25)}
+.account-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.account-face{display:block;width:72px;height:72px;flex:none;background:#45385a;border:2px solid #ff8552;border-radius:2px;object-fit:cover}
+.account-face-top{width:56px;height:56px;margin-bottom:12px}
+.account-head h2{margin-bottom:2px}
+.account-head .account-sub{margin-bottom:0}

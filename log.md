@@ -524,3 +524,81 @@ Cache-bust version: `20261130-v2`.
 
 - She chose the version with the guide character. The `v2` class is now always added to `<html>`, so the scrapbook-in-space look (sharp tags, section colours, bigger text, thread labels) and the walking guide show at the normal address with no `?v2`.
 - Cache-bust version: `20261130-v2default`.
+
+## 2026-12-02 — Accounts (prototype)
+
+- **Profile button** at the top right of the menu bar: a person icon when logged out; the user's initial on coral when logged in.
+- **Account dialog** (sharp v2 style, Esc / × / click outside to close):
+  - **Log in** and **Create account** tabs. Create account asks for name, email and password (at least 6 characters), with clear error messages.
+  - If data was already saved in the browser, an option (on by default) moves it into the new account.
+  - When logged in, the dialog shows "Hi, {name}", the email, and counts of what is saved on the account: check-ins, daily logs, medication periods, lab results and ticked checklist items. It also shows the last-saved time, plus "Open my tracker", "Log out" and "Delete account".
+- **What is saved to the account:** all tool data, i.e. the localStorage keys `in-common-journal-v1`, `in-common-wellbeing-v1`, `in-common-medication-periods-v1`, `inCommonLabs` and `in-common-visit-checklist-v1`.
+  - While logged in, it syncs every 2 s and when the page is hidden or closed.
+  - Logging out saves, clears the tools and reloads, so the next person sees nothing.
+  - Logging in restores that account's data and reloads. Guest data that was there is kept aside in `in-common-guest-backup-v1`.
+- **Prototype only:** accounts live in `in-common-accounts-v1` in this browser, with passwords salted and hashed (SHA-256) but not truly secure. A real version needs a backend (e.g. Supabase in an EU region) for login across devices.
+- Tested sign up, auto-save, log out, wrong password, log in (data restored) and delete. Test data was removed afterwards. Cache-bust version: `20261202-accounts2`.
+
+## 2026-12-02 — No cut corner on bordered boxes
+
+- The account dialog and the guide's speech bubble lost their cut corner: the clipped corner left the coral border broken on the diagonal. Both now have plain sharp corners with a full border, and the × moved into the corner. Cache-bust version: `20261202-accounts3`.
+
+## 2026-12-02 — Version 3 preview (`index.html?v3`): the "Salvatore" look
+
+Based on frames from her animation *Salvatore*: electric indigo and deep violet, near-black, hot magenta backgrounds, stark white; flat shapes without outlines, brush hatching, tired eyes with black slit pupils, and a glowing magenta orb with a lens-flare streak. Normal `index.html` is unchanged; `?v3` adds a `v3` class on top of v2.
+
+- **Section worlds:**
+  - landing: electric-indigo glow fading to night;
+  - story: misty night violet;
+  - Celiac: hot magenta (all text switched to light, tags and toggles in deep indigo);
+  - Hashimoto's: ultramarine;
+  - In Common: night with a magenta glow.
+- **Accents:** hot pink #ff3d8b replaces coral for headings' emphasis, the page line, links, buttons, pins, the Home button and number dots.
+- **Texture:** diagonal brush-stroke hatching over the page plus stronger grain. The paper stars, starfield and constellations are hidden in this version.
+- **Cards:** flat solid indigo or violet shapes with no borders.
+- **Landing art:**
+  - a tired face with two white almond eyes, black slit pupils, brush hatching under the eyes and a dark fringe. It blinks every 7 s and its edges fade into the background like mist.
+  - a glowing magenta orb with a horizontal flare, slowly pulsing.
+- The guide character and account dialog are recoloured to match.
+- Cache-bust version: `20261202-v3`.
+
+## 2026-12-02 — V3 reworked into a cut-paper look
+
+Studied the blinking-eyes shots (around 0:10–0:12) and the later part of *Salvatore* (0:40–0:70): everything is built from flat paper layers stacked on top of each other, with slightly uneven hand-cut edges. The hair is overlapping blobs in several indigo tones; the eyes are white almonds with black slit pupils and a hatched nose between them; 0:48 shows rows of rounded capsules in violet tones with one in magenta; pink scenes have indigo blobs laid over them.
+
+- **Hand-cut edges:** an SVG displacement filter (`#cutEdge`, fractal noise, scale 7) gives every paper shape a slightly irregular edge.
+- **Landing close-up:**
+  - bumpy hair in three layered indigo tones over a face;
+  - a hatched nose bridge between the two white eyes with black slit pupils, and brush strokes under the eyes;
+  - eyelids drop as a paper layer to blink every 7 s;
+  - on phones it sits under the text.
+- **Section edges:** each section starts with three stacked rows of round blobs in the previous section's colours, with a hard paper shadow (indigo over hot pink for Celiac, pinks over ultramarine for Hashimoto's, and so on). Sections are now solid colours instead of gradients.
+- **Capsule band:** three rows of rounded capsules (darker end bands, small tabs) in violet tones, with one magenta, slide slowly in alternating directions between Hashimoto's and In Common.
+- **Cards and tags** get a hard offset paper shadow, like stacked cut-outs.
+- Removed from v3: the diagonal hatching overlay, the glowing orb and the misty eyes from the first v3.
+- Cache-bust version: `20261202-v3cut`.
+
+## 2026-12-02 — V3: muted palette, one cut-out rule
+
+- The colours were too bright for the topic. The palette is now muted: night #16121f, muted indigo #2a2347 / #2f2752, dusty violet #3a3160 / #4a3f7a / #8b7fc0, deep mauve #6e3b55 for Celiac (instead of hot pink), dusty rose #d99ab3 as the accent (instead of neon pink), and cream #ece3de instead of pure white.
+- The explainer animations, glossary drawings and menu colours are toned down to match; the leftover coral bits are now rose.
+- **One rule for cut-outs:** only the decorative layers are paper. These are the eyes close-up, the blob edges between sections and the capsules. They all share the same hand-cut edge (`#cutEdge`) and the same soft shadow (0 6 px, 38% night). Cards and tags are now flat, with no paper shadows, so the two kinds don't mix.
+- Cache-bust version: `20261202-v3muted2`.
+
+## 2026-12-02 — Version 3 removed
+
+- She didn't like the "Salvatore"-style v3, so it is removed completely: all v3 CSS, the v3 script (eyes close-up, section blob edges, capsule band, cut-edge filter) and the `?v3` switch. The site is back to the v2 version with the guide character. Cache-bust version: `20261202-nov3`.
+
+## 2026-12-02 — Guide walks across the screen and can be dragged
+
+- **Walking across:** the guide's horizontal position follows how far down the page you are. At the top she stands at the left; at the bottom she reaches the right, stopping short of the Home button. Moves ease smoothly. Scrolling back up walks her left and she faces left.
+- **Drag and drop:** press and hold on the character (mouse or finger) and drag her anywhere. She tilts as if held. On release she falls back to the bottom with gravity and a small squash on landing, then keeps walking from where she landed: the drop position is kept as an offset to the scroll position. A drag does not open the tip; a plain click still does.
+- The speech bubble now sits above her head and flips to her left side when she is on the right half of the screen.
+- Tested on desktop: 10 → 1077 px from top to bottom of the page; dragged up 300 px and right 400 px, fell back to the bottom and kept the offset. On a 375 px phone she walks 10 → 257 px with no horizontal overflow. Cache-bust version: `20261202-guidewalk`.
+
+## 2026-12-02 — Character's face as the account picture
+
+- The guide script now also crops the character's head and shoulders from the front pose (a 160 px square) and shares it as `window.__guideFace` with a `guideface` event.
+- **Profile button:** shows the face instead of the person icon. When logged in it gets a coral border and glow; the initial letter is no longer used.
+- **Account dialog:** the face sits above "Welcome back" / "New here" when logged out, and beside "Hi, {name}" in the account view.
+- Tested logged out and logged in; the test account was removed afterwards. Cache-bust version: `20261202-pfp`.

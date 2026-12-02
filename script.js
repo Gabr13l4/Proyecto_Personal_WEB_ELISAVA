@@ -726,7 +726,11 @@ img.onload=()=>{const W=img.naturalWidth,H=930,cv=document.createElement("canvas
   const segs=[];let s=-1;for(let x=0;x<=W;x++){if(x<W&&col[x]){if(s<0)s=x;}else if(s>=0){if(x-s>40)segs.push([s,x]);s=-1;}}
   const frames=segs.map(([a,b])=>{let t=H,bt=0;for(let y=0;y<H;y++)for(let x=a;x<b;x++)if(keep[y*W+x]){if(y<t)t=y;if(y>bt)bt=y;break;}
     const fc=document.createElement("canvas");fc.width=b-a;fc.height=bt-t+1;fc.getContext("2d").drawImage(cv,a,t,b-a,bt-t+1,0,0,b-a,bt-t+1);return fc.toDataURL("image/png");});
-  if(frames.length<6)return;build(frames[0],frames.slice(2,6));};
+  if(frames.length<6)return;build(frames[0],frames.slice(2,6));
+  /* the character's face, used as the account picture */
+  const fi=new Image();fi.onload=()=>{const s=Math.round(fi.width*.86),c=document.createElement("canvas");c.width=c.height=160;
+    c.getContext("2d").drawImage(fi,Math.round((fi.width-s)/2),Math.round(fi.height*.02),s,s,0,0,160,160);
+    window.__guideFace=c.toDataURL("image/png");document.dispatchEvent(new CustomEvent("guideface"));};fi.src=frames[0];};
 function build(front,walk){
   const g=document.createElement("div");g.className="guide";g.innerHTML=`<div class="guide-bubble" role="status" aria-live="polite"><p id="guide-text"></p><button type="button" class="guide-x" aria-label="Hide the tip">×</button></div><button type="button" class="guide-body" aria-label="Show a tip"><img alt="" src="${front}"></button>`;
   document.body.append(g);const pic=g.querySelector("img"),text=g.querySelector("#guide-text"),bubble=g.querySelector(".guide-bubble");
@@ -738,12 +742,102 @@ function build(front,walk){
   addEventListener("scroll",()=>{const dy=scrollY-lastY;lastY=scrollY;if(dy)g.classList.toggle("is-back",dy<0);
     if(!anim){g.classList.add("is-walking");step();anim=setInterval(step,1000/FPS);}
     clearTimeout(timer);timer=setTimeout(()=>{clearInterval(anim);anim=null;pic.src=front;g.classList.remove("is-walking","is-back");},300);},{passive:true});
+  /* position: walks from left to right as the page scrolls; can be picked up, dragged and dropped */
+  const body=g.querySelector(".guide-body");let offset=0,gx=0,gy=0,dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0,falling=null;
+  const reserve=()=>innerWidth<=760?70:130,w=()=>body.offsetWidth||60;
+  const baseX=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));return 10+p*Math.max(0,innerWidth-w()-20-reserve());};
+  const clampX=x=>Math.min(Math.max(4,x),innerWidth-w()-4);
+  const place=()=>{g.style.transform=`translate(${gx.toFixed(1)}px,${(-gy).toFixed(1)}px)`;g.classList.toggle("is-right",gx+w()/2>innerWidth/2);};
+  const follow=()=>{if(dragging||falling)return;gx=clampX(baseX()+offset);place();};
+  addEventListener("scroll",()=>requestAnimationFrame(follow),{passive:true});addEventListener("resize",follow);
+  body.addEventListener("pointerdown",e=>{dragging=true;moved=false;sx=e.clientX;sy=e.clientY;ox=gx;oy=gy;if(falling){cancelAnimationFrame(falling);falling=null;}
+    try{body.setPointerCapture(e.pointerId);}catch{}g.classList.add("is-held");e.preventDefault();});
+  body.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+    gx=clampX(ox+dx);gy=Math.min(Math.max(0,oy-dy),innerHeight-(body.offsetHeight||150)-4);if(Math.abs(dx)>2)g.classList.toggle("is-back",dx<0);place();});
+  const drop=()=>{if(!dragging)return;dragging=false;offset=gx-baseX();
+    let v=0;const fall=()=>{v+=1.4;gy=Math.max(0,gy-v);place();if(gy>0)falling=requestAnimationFrame(fall);else{falling=null;g.classList.remove("is-held","is-back");g.classList.add("is-landed");setTimeout(()=>g.classList.remove("is-landed"),260);}};
+    if(gy>0)falling=requestAnimationFrame(fall);else g.classList.remove("is-held","is-back");};
+  body.addEventListener("pointerup",drop);body.addEventListener("pointercancel",drop);
+  follow();
   /* tips per section */
   const tips=[["#top","Hi. I’m tired too. Scroll and I’ll walk you through it."],["#my-story","This is where it started. Tap a card to open it."],["#villi-band","Celiac: gluten hurts the gut. Try the buttons above the animation."],["#gf-map","Hungry? Search a city and find gluten-free places."],["#gf-glossary","New words? Tap the numbers on the drawing."],["#thyroid-band","Hashimoto’s: the thyroid slows down. Kind of like me."],["#hashimoto-tools","Track how you feel. Everything stays on your device."],["#link-band","Here’s what the two have in common."],["#both-explorer","Pick a symptom to see if it adds up or pulls apart."],["#visit-checklist","Seeing a doctor soon? Tick these off first."]];
   let hideT,closed=false;const say=t=>{if(closed||text.textContent===t)return;text.textContent=t;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);};
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=tips.find(x=>document.querySelector(x[0])===e.target);t&&say(t[1]);}});},{rootMargin:"-40% 0px -50% 0px"});
   tips.forEach(([sel])=>{const el=document.querySelector(sel);el&&io.observe(el);});
   g.querySelector(".guide-x").addEventListener("click",()=>{closed=true;bubble.classList.remove("is-on");});
-  g.querySelector(".guide-body").addEventListener("click",()=>{closed=false;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);});
+  g.querySelector(".guide-body").addEventListener("click",()=>{if(moved){moved=false;return;}closed=false;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);});
   setTimeout(()=>say(tips[0][1]),900);}
+})();
+/* ==========================================================
+   ACCOUNTS (prototype): sign up / log in, and every tool's data
+   is saved to the account. Everything stays in this browser.
+   ========================================================== */
+(()=>{const btn=document.querySelector("#profile-btn");if(!btn)return;
+const ACC="in-common-accounts-v1",SES="in-common-session-v1",GUEST="in-common-guest-backup-v1";
+const KEYS=["in-common-journal-v1","in-common-wellbeing-v1","in-common-medication-periods-v1","inCommonLabs","in-common-visit-checklist-v1"];
+const ls={get:k=>{try{return localStorage.getItem(k);}catch{return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch{}},del:k=>{try{localStorage.removeItem(k);}catch{}}};
+const db=()=>{try{return JSON.parse(ls.get(ACC))||{users:{}};}catch{return {users:{}};}},save=d=>ls.set(ACC,JSON.stringify(d));
+const snapshot=()=>{const o={};KEYS.forEach(k=>{const v=ls.get(k);if(v!==null)o[k]=v;});return o;};
+const hasLocal=()=>KEYS.some(k=>ls.get(k)!==null);
+const hash=async(s)=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");};
+const current=()=>{const e=ls.get(SES);const d=db();return e&&d.users[e]?d.users[e]:null;};
+function sync(){const e=ls.get(SES);if(!e)return;const d=db();if(!d.users[e])return;d.users[e].data=snapshot();d.users[e].saved=Date.now();save(d);}
+function restore(user){KEYS.forEach(k=>ls.del(k));Object.entries(user.data||{}).forEach(([k,v])=>ls.set(k,v));}
+const count=k=>{try{const v=JSON.parse(ls.get(k));if(Array.isArray(v))return v.length;if(v&&typeof v==="object")return Object.keys(v).length;}catch{}return 0;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* dialog */
+const dlg=document.createElement("div");dlg.className="account-layer";dlg.hidden=true;
+dlg.innerHTML=`<div class="account-dialog" id="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title"><button type="button" class="account-x" aria-label="Close">×</button><div class="account-body"></div><p class="account-note">Prototype: accounts and data are kept only in this browser.</p></div>`;
+document.body.append(dlg);const body=dlg.querySelector(".account-body");let mode="login",lastFocus=null;
+function open(){lastFocus=document.activeElement;render();dlg.hidden=false;document.body.classList.add("account-open");setTimeout(()=>{(dlg.querySelector("input")||dlg.querySelector(".account-x")).focus();},30);}
+function close(){dlg.hidden=true;document.body.classList.remove("account-open");lastFocus&&lastFocus.focus();}
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".account-x"))close();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.hidden)close();});
+btn.addEventListener("click",open);
+
+function render(){const u=current();
+  if(u){sync();const saved=new Date(db().users[u.email].saved||Date.now());
+    const rows=[["Check-ins",count(KEYS[0])],["Daily logs",count(KEYS[1])],["Medication periods",count(KEYS[2])],["Lab results",count(KEYS[3])],["Checklist items ticked",count(KEYS[4])]];
+    body.innerHTML=`<div class="account-head">${window.__guideFace?`<img class="account-face" src="${window.__guideFace}" alt="">`:""}<div><p class="account-kicker">YOUR ACCOUNT</p><h2 id="account-title">Hi, ${esc(u.name)}.</h2><p class="account-sub">${esc(u.email)}</p></div></div>
+      <p class="account-label">Saved on your account</p><ul class="account-stats">${rows.map(([l,n])=>`<li><span>${l}</span><b>${n}</b></li>`).join("")}</ul>
+      <p class="account-saved">Last saved ${saved.toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}. Everything you add in the tools saves here automatically.</p>
+      <div class="account-actions"><a class="account-primary" href="#hashimoto-tools">Open my tracker</a><button type="button" class="account-secondary" data-act="logout">Log out</button></div>
+      <button type="button" class="account-link" data-act="delete">Delete account</button>`;
+    body.querySelector(".account-primary").addEventListener("click",close);
+    body.querySelector('[data-act="logout"]').addEventListener("click",logout);
+    body.querySelector('[data-act="delete"]').addEventListener("click",del);return;}
+  const signup=mode==="signup";
+  body.innerHTML=`${window.__guideFace?`<img class="account-face account-face-top" src="${window.__guideFace}" alt="">`:""}<p class="account-kicker">${signup?"NEW HERE":"WELCOME BACK"}</p><h2 id="account-title">${signup?"Create an account.":"Log in."}</h2>
+    <p class="account-sub">${signup?"Keep your check-ins, medication, lab results and checklist in one place, and come back to them any time.":"Pick up where you left off."}</p>
+    <div class="account-tabs" role="tablist"><button type="button" role="tab" aria-selected="${!signup}" data-mode="login">Log in</button><button type="button" role="tab" aria-selected="${signup}" data-mode="signup">Create account</button></div>
+    <form class="account-form" novalidate>
+      ${signup?`<label>Name<input name="name" autocomplete="name" required></label>`:""}
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="${signup?"new-password":"current-password"}" minlength="6" required></label>
+      ${signup&&hasLocal()?`<label class="account-check"><input type="checkbox" name="move" checked> Move what I already saved in this browser to my account</label>`:""}
+      <p class="account-error" role="alert"></p>
+      <button type="submit" class="account-primary">${signup?"Create account":"Log in"}</button></form>`;
+  body.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render();body.querySelector("input").focus();}));
+  body.querySelector("form").addEventListener("submit",e=>{e.preventDefault();(signup?doSignup:doLogin)(new FormData(e.target));});}
+const err=m=>{const p=body.querySelector(".account-error");if(p)p.textContent=m;};
+
+async function doSignup(f){const name=(f.get("name")||"").trim(),email=(f.get("email")||"").trim().toLowerCase(),pw=f.get("password")||"";
+  if(!name)return err("Please add your name.");if(!/^\S+@\S+\.\S+$/.test(email))return err("That email doesn’t look right.");if(pw.length<6)return err("Use at least 6 characters for the password.");
+  const d=db();if(d.users[email])return err("There’s already an account with this email. Try logging in.");
+  const salt=crypto.getRandomValues(new Uint32Array(2)).join("-"),move=f.get("move")==="on";
+  const moveAway=!move&&hasLocal();if(moveAway){ls.set(GUEST,JSON.stringify(snapshot()));KEYS.forEach(k=>ls.del(k));}
+  d.users[email]={name,email,salt,hash:await hash(salt+pw),created:Date.now(),data:move?snapshot():{},saved:Date.now()};save(d);ls.set(SES,email);
+  if(moveAway)location.reload();else{updateBtn();render();setInterval(sync,2000);addEventListener("pagehide",sync);}}
+async function doLogin(f){const email=(f.get("email")||"").trim().toLowerCase(),pw=f.get("password")||"";const d=db(),u=d.users[email];
+  if(!u||u.hash!==await hash(u.salt+pw))return err("Email or password is not right.");
+  if(hasLocal())ls.set(GUEST,JSON.stringify(snapshot()));restore(u);ls.set(SES,email);location.reload();}
+function logout(){sync();ls.del(SES);KEYS.forEach(k=>ls.del(k));location.reload();}
+function del(){const u=current();if(!u)return;if(!confirm("Delete this account and everything saved on it? This can’t be undone."))return;
+  const d=db();delete d.users[u.email];save(d);ls.del(SES);KEYS.forEach(k=>ls.del(k));location.reload();}
+const applyFace=()=>{const f=window.__guideFace;if(!f)return;btn.classList.add("has-face");btn.style.setProperty("--face",`url(${f})`);if(!dlg.hidden)render();};
+document.addEventListener("guideface",applyFace);setTimeout(applyFace,0);
+function updateBtn(){const u=current();btn.classList.toggle("is-in",!!u);btn.querySelector(".profile-initial").textContent=u?u.name.trim()[0].toUpperCase():"";btn.setAttribute("aria-label",u?`Your account (${u.name})`:"Log in or create an account");}
+updateBtn();
+if(current()){setInterval(sync,2000);addEventListener("pagehide",sync);document.addEventListener("visibilitychange",()=>{if(document.hidden)sync();});}
 })();

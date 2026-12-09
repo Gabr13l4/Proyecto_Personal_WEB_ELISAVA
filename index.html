@@ -12,10 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261202-pfp">
+  <link rel="stylesheet" href="style.css?v=20261209-lang">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="script.js?v=20261202-pfp" defer></script>
+  <script src="i18n.js?v=20261209-lang"></script>
+  <script src="script.js?v=20261209-stars" defer></script>
 </head>
 <body>
   <main>
@@ -47,8 +48,8 @@
               <li><a href="#link-band"><b>What do they share?</b><small>Genes, immune system, gut → thyroid</small></a></li>
               <li><a href="#both-explorer"><b>Living with both</b><small>Symptoms that add up or pull apart</small></a></li>
               
-              <li><a href="#in-numbers"><b>In numbers</b><small>1 in 62, one in a crowd</small></a></li>
-              <li><a href="#visit-checklist"><b>Before your visit</b><small>A checklist to bring along</small></a></li>
+              
+              <li><a href="#visit-checklist"><b>Before your visit</b><small>Plan questions, take notes</small></a></li>
             </ul></li>
         </ul>
       </nav>
@@ -443,26 +444,27 @@
           <p class="nb-source">Sources: Roy et al., <i>Thyroid</i> 2016 (meta-analysis, biopsy-confirmed); Singh et al., <i>Clin Gastroenterol Hepatol</i> 2018.</p>
         </section>
 
-        <section class="visit-note" id="visit-checklist" aria-labelledby="check-title">
+        <section class="visit-note planner" id="visit-checklist" aria-labelledby="check-title">
           <div class="visit-intro">
             <p class="nb-kicker">BEFORE YOUR VISIT</p>
-            <h3 id="check-title">A few things worth bringing up.</h3>
-            <p>Appointments go fast. Tick off what you want to remember. The list stays in this browser for next time.</p>
-            <p class="check-progress"><b id="check-done">0</b> of <span id="check-total">0</span> ready <button type="button" class="check-reset" id="check-reset">Clear</button></p>
+            <h3 id="check-title">Plan your appointment.</h3>
+            <p>Choose who you’re seeing. We’ll gather what’s worth mentioning from your notes.</p>
+            <p class="planner-label">Who are you seeing?</p>
+            <div class="planner-docs" role="radiogroup" aria-label="Type of appointment">
+              <button type="button" role="radio" data-doc="gp" aria-checked="false">GP / family doctor</button>
+              <button type="button" role="radio" data-doc="endo" aria-checked="true">Endocrinologist</button>
+              <button type="button" role="radio" data-doc="gastro" aria-checked="false">Gastroenterologist</button>
+              <button type="button" role="radio" data-doc="diet" aria-checked="false">Dietitian</button>
+            </div>
+            <label class="planner-date">When? <input type="date" id="plan-date"></label>
+            <p class="planner-feedback" id="plan-feedback" role="status" aria-live="polite"></p>
           </div>
           <div class="visit-paper">
             <span class="visit-clip" aria-hidden="true"></span>
-            <p class="visit-paper-title">For my appointment</p>
-            <ul class="check-list" id="check-list">
-            <li><label><input type="checkbox" value="gluten"><span><b>Keep eating gluten until you are tested.</b> Celiac blood tests (tTG-IgA with total IgA) can miss it once gluten is gone.</span></label></li>
-            <li><label><input type="checkbox" value="thyroid"><span><b>Ask about thyroid tests</b> (TSH, free T4 and TPO antibodies) if they haven’t been checked recently.</span></label></li>
-            <li><label><input type="checkbox" value="nutrients"><span><b>Ask about iron, ferritin, B12, folate and vitamin D.</b> Both conditions can lower them.</span></label></li>
-            <li><label><input type="checkbox" value="timing"><span><b>Write down when you take levothyroxine</b> and what you eat, drink or take near it (coffee, calcium, iron).</span></label></li>
-            <li><label><input type="checkbox" value="dose"><span><b>Mention any change in diet.</b> Starting or stopping gluten-free eating can change how much of the dose you absorb.</span></label></li>
-            <li><label><input type="checkbox" value="summary"><span><b>Bring your notes.</b> The “Summary for my doctor” in the Hashimoto’s tools prints your chosen period on one page.</span></label></li>
-          </ul>
-            <p class="visit-paper-foot">A prompt for a conversation, not medical advice.</p>
+            <div id="plan-body"></div>
+            <p class="plan-extra"><button type="button" id="plan-print">Print with my summary</button><span aria-hidden="true">·</span><button type="button" id="plan-copy">Copy</button></p>
           </div>
+          <details class="planner-history" id="plan-history"><summary>Past visits (<span class="ph-count">0</span>)</summary><div class="ph-list"></div></details>
         </section>
       </div>
       <a class="back-to-top" href="#top"><span aria-hidden="true">↑</span> Back to the beginning</a>

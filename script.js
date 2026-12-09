@@ -402,15 +402,6 @@ const grid=root.querySelector("#dot-grid");
 if(grid){grid.innerHTML=Array.from({length:62},(_,i)=>{const h=(.82+.3*((i*37)%9)/9).toFixed(2);return `<span class="nb-person${i===40?" is-one":""}" style="--i:${i};--h:${h}"><svg viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="7" r="6"/><path d="M1 44 V23 a9 9 0 0 1 18 0 V44Z"/></svg></span>`;}).join("");
   const lit=()=>{grid.classList.add("is-in");setTimeout(()=>grid.classList.add("is-lit"),reduce?0:62*18+500);};
   if(reduce||!("IntersectionObserver" in window))lit();else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){lit();io.disconnect();}},{threshold:.4});io.observe(grid);}}
-/* 03 Visit checklist */
-const KEY="in-common-visit-checklist-v1",boxes=[...root.querySelectorAll("#check-list input")],done=root.querySelector("#check-done");
-root.querySelector("#check-total").textContent=boxes.length;
-let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[];}catch{}
-boxes.forEach(b=>b.checked=saved.includes(b.value));
-const sync=()=>{const on=boxes.filter(b=>b.checked).map(b=>b.value);done.textContent=on.length;try{localStorage.setItem(KEY,JSON.stringify(on));}catch{}};
-boxes.forEach(b=>b.addEventListener("change",sync));
-root.querySelector("#check-reset").addEventListener("click",()=>{boxes.forEach(b=>b.checked=false);sync();});
-done.textContent=boxes.filter(b=>b.checked).length;
 })();
 /* Celiac explainer: full-width villi, three states */
 (()=>{const band=document.querySelector("#villi-band"),svg=band&&band.querySelector("#absorb-svg");if(!svg)return;
@@ -662,15 +653,18 @@ if(hero){hero.insertAdjacentHTML("beforeend",`<span class="cut-star cs-a" aria-h
 /* starfield behind each section (seeded, so it looks the same every visit) */
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 const sections=[[".hero",0,"dark"],[".story-section",1,"dark"],[".celiac-section",2,"light"],[".tool-section",3,"dark"],[".intersection-section",4,"dark"]];
-sections.forEach(([sel,k,tone])=>{const s=document.querySelector(sel);if(!s)return;
+const buildSpace=()=>sections.forEach(([sel,k,tone])=>{const s=document.querySelector(sel);if(!s)return;seed=7+k*7919;s.querySelector(":scope > .space-layer")?.remove();
   const layer=document.createElement("div");layer.className="space-layer is-"+tone;layer.setAttribute("aria-hidden","true");
   const dark=tone==="dark",cols=dark?["#fbf5f3","#b9a4ff","#ff8552"]:["#b9a4ff","#ff8552","#8765dd"];
-  let html="";const dots=Math.round(s.offsetHeight/18);
+  let html="";const h=Math.min(s.offsetHeight,6000);const dots=Math.round(h/18);
   for(let i=0;i<dots;i++){const sz=(rnd()<.85?1.5:2.6).toFixed(1);html+=`<i class="sp-dot" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;opacity:${(dark?.25+rnd()*.5:.12+rnd()*.2).toFixed(2)}"></i>`;}
-  const sparks=Math.max(4,Math.round(s.offsetHeight/260));
+  const sparks=Math.min(16,Math.max(4,Math.round(h/260)));
   for(let i=0;i<sparks;i++){const sz=Math.round(8+rnd()*16),c=cols[Math.floor(rnd()*cols.length)];const sx=rnd()<.5?(.5+rnd()*4.5):(95+rnd()*4);html+=`<span class="sp-star${rnd()<.3?" is-tw":""}" style="left:${sx.toFixed(1)}%;top:${(2+rnd()*96).toFixed(1)}%;width:${sz}px;height:${sz}px;transform:rotate(${Math.round(rnd()*40-20)}deg);opacity:${dark?.75:.55};animation-delay:-${(rnd()*6).toFixed(1)}s">${four(c)}</span>`;}
   if(sel!==".hero"){const big=Math.round(46+rnd()*40),side=k%2?"left":"right",c=cols[k%cols.length];html+=`<span class="sp-big" style="${side}:-${Math.round(big*.35)}px;top:${(8+rnd()*30).toFixed(1)}%;width:${big}px;height:${big}px;transform:rotate(${Math.round(rnd()*50-25)}deg)">${k%3===0?five(c):four(c)}</span>`;}
   layer.innerHTML=html;s.prepend(layer);});
+/* build only once images and fonts are in, so the section heights (and the star count) are always the same */
+const go=()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(buildSpace));
+if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
 })();
 /* Constellations: wheat, thyroid and pill drawn as star patterns in free space */
 (()=>{const C={
@@ -760,12 +754,15 @@ function build(front,walk){
   body.addEventListener("pointerup",drop);body.addEventListener("pointercancel",drop);
   follow();
   /* tips per section */
-  const tips=[["#top","Hi. I’m tired too. Scroll and I’ll walk you through it."],["#my-story","This is where it started. Tap a card to open it."],["#villi-band","Celiac: gluten hurts the gut. Try the buttons above the animation."],["#gf-map","Hungry? Search a city and find gluten-free places."],["#gf-glossary","New words? Tap the numbers on the drawing."],["#thyroid-band","Hashimoto’s: the thyroid slows down. Kind of like me."],["#hashimoto-tools","Track how you feel. Everything stays on your device."],["#link-band","Here’s what the two have in common."],["#both-explorer","Pick a symptom to see if it adds up or pulls apart."],["#visit-checklist","Seeing a doctor soon? Tick these off first."]];
-  let hideT,closed=false;const say=t=>{if(closed||text.textContent===t)return;text.textContent=t;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);};
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=tips.find(x=>document.querySelector(x[0])===e.target);t&&say(t[1]);}});},{rootMargin:"-40% 0px -50% 0px"});
+  const tips=[["#top","Hi. I’m tired too. Scroll and I’ll walk you through it."],["#my-story","This is where it started. Tap a card to open it."],["#villi-band","Celiac: gluten hurts the gut. Try the buttons above the animation."],["#gf-map","Hungry? Search a city and find gluten-free places."],["#gf-glossary","New words? Tap the numbers on the drawing."],["#thyroid-band","Hashimoto’s: the thyroid slows down. Kind of like me."],["#hashimoto-tools","Track how you feel. Everything stays on your device."],["#link-band","Here’s what the two have in common."],["#both-explorer","Pick a symptom to see if it adds up or pulls apart."],["#visit-checklist","Seeing a doctor soon? Plan it here, and note what they say."]];
+  let hideT,closed=false,greeted=false;const phone=()=>matchMedia("(max-width:760px)").matches;
+  /* on phones only the greeting opens by itself; later tips light a small dot and open on tap */
+  const say=t=>{if(closed||text.textContent===t)return;text.textContent=t;
+    if(phone()&&greeted){g.classList.add("has-tip");return;}greeted=true;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),phone()?4500:6500);};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=tips.find(x=>document.querySelector(x[0])===e.target);t&&say(t[1]);}});},{rootMargin:"-35% 0px -55% 0px"});
   tips.forEach(([sel])=>{const el=document.querySelector(sel);el&&io.observe(el);});
   g.querySelector(".guide-x").addEventListener("click",()=>{closed=true;bubble.classList.remove("is-on");});
-  g.querySelector(".guide-body").addEventListener("click",()=>{if(moved){moved=false;return;}closed=false;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);});
+  g.querySelector(".guide-body").addEventListener("click",()=>{if(moved){moved=false;return;}g.classList.remove("has-tip");closed=false;bubble.classList.add("is-on");clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove("is-on"),6500);});
   setTimeout(()=>say(tips[0][1]),900);}
 })();
 /* ==========================================================
@@ -774,7 +771,7 @@ function build(front,walk){
    ========================================================== */
 (()=>{const btn=document.querySelector("#profile-btn");if(!btn)return;
 const ACC="in-common-accounts-v1",SES="in-common-session-v1",GUEST="in-common-guest-backup-v1";
-const KEYS=["in-common-journal-v1","in-common-wellbeing-v1","in-common-medication-periods-v1","inCommonLabs","in-common-visit-checklist-v1"];
+const KEYS=["in-common-journal-v1","in-common-wellbeing-v1","in-common-medication-periods-v1","inCommonLabs","in-common-visit-plan-v1","in-common-visits-v1"];
 const ls={get:k=>{try{return localStorage.getItem(k);}catch{return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch{}},del:k=>{try{localStorage.removeItem(k);}catch{}}};
 const db=()=>{try{return JSON.parse(ls.get(ACC))||{users:{}};}catch{return {users:{}};}},save=d=>ls.set(ACC,JSON.stringify(d));
 const snapshot=()=>{const o={};KEYS.forEach(k=>{const v=ls.get(k);if(v!==null)o[k]=v;});return o;};
@@ -798,7 +795,7 @@ btn.addEventListener("click",open);
 
 function render(){const u=current();
   if(u){sync();const saved=new Date(db().users[u.email].saved||Date.now());
-    const rows=[["Check-ins",count(KEYS[0])],["Daily logs",count(KEYS[1])],["Medication periods",count(KEYS[2])],["Lab results",count(KEYS[3])],["Checklist items ticked",count(KEYS[4])]];
+    const rows=[["Check-ins",count(KEYS[0])],["Daily logs",count(KEYS[1])],["Medication periods",count(KEYS[2])],["Lab results",count(KEYS[3])],["Questions planned",(()=>{try{return (JSON.parse(ls.get(KEYS[4]))||{}).questions?.length||0;}catch{return 0;}})()],["Visits saved",count(KEYS[5])]];
     body.innerHTML=`<div class="account-head">${window.__guideFace?`<img class="account-face" src="${window.__guideFace}" alt="">`:""}<div><p class="account-kicker">YOUR ACCOUNT</p><h2 id="account-title">Hi, ${esc(u.name)}.</h2><p class="account-sub">${esc(u.email)}</p></div></div>
       <p class="account-label">Saved on your account</p><ul class="account-stats">${rows.map(([l,n])=>`<li><span>${l}</span><b>${n}</b></li>`).join("")}</ul>
       <p class="account-saved">Last saved ${saved.toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}. Everything you add in the tools saves here automatically.</p>
@@ -840,4 +837,90 @@ document.addEventListener("guideface",applyFace);setTimeout(applyFace,0);
 function updateBtn(){const u=current();btn.classList.toggle("is-in",!!u);btn.querySelector(".profile-initial").textContent=u?u.name.trim()[0].toUpperCase():"";btn.setAttribute("aria-label",u?`Your account (${u.name})`:"Log in or create an account");}
 updateBtn();
 if(current()){setInterval(sync,2000);addEventListener("pagehide",sync);document.addEventListener("visibilitychange",()=>{if(document.hidden)sync();});}
+})();
+/* ==========================================================
+   APPOINTMENT PLANNER: who you see, points from your own tracking,
+   your questions, a visit mode for notes, print/copy and a reminder
+   ========================================================== */
+(()=>{const sec=document.querySelector("#visit-checklist.planner");if(!sec)return;
+const PLAN="in-common-visit-plan-v1",HIST="in-common-visits-v1",$=s=>sec.querySelector(s);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"}):"";
+const DOCS={gp:{name:"GP / family doctor",short:"GP",items:[["gp1","Describe your main symptoms and how long you have had them"],["gp2","Ask whether to test for celiac disease (tTG-IgA with total IgA) or the thyroid (TSH, TPO antibodies)"],["gp3","Ask about iron, ferritin, B12, folate and vitamin D"],["gp4","Ask for a referral if you need a specialist"]],remind:["Write down your main symptoms","Bring a list of the medicines and supplements you take"]},
+ endo:{name:"Endocrinologist",short:"endocrinologist",items:[["en1","Go through your latest TSH and free T4"],["en2","Ask whether your levothyroxine dose needs to change"],["en3","Check how to take the tablet: empty stomach, 30 to 60 minutes before food"],["en4","Mention coffee, calcium or iron taken near the tablet"],["en5","Ask whether to take the tablet before or after a blood test"],["en6","Mention any change in your diet, going gluten-free can change absorption"]],remind:["Ask the lab whether to take levothyroxine before the blood test","Bring your latest lab results"]},
+ gastro:{name:"Gastroenterologist",short:"gastroenterologist",items:[["ga1","Keep eating gluten until you are tested, tests can miss it otherwise"],["ga2","Ask about tTG-IgA and total IgA"],["ga3","Ask whether you need an endoscopy and biopsy"],["ga4","Describe your digestive symptoms and how long you have had them"],["ga5","Ask about bone density and nutrient tests"]],remind:["Keep eating gluten until you are tested","Note your digestive symptoms for the last weeks"]},
+ diet:{name:"Dietitian",short:"dietitian",items:[["di1","Ask how to avoid cross-contact at home"],["di2","Ask how to read labels and “may contain” warnings"],["di3","Ask about eating out and travelling"],["di4","Ask about iron, calcium, vitamin D and fibre on a gluten-free diet"],["di5","Ask how to time meals around levothyroxine"]],remind:["Bring a few labels of foods you eat often","Note a typical day of eating"]}};
+let plan=Object.assign({doctor:"endo",date:"",off:[],questions:[]},read(PLAN,{}));const save=()=>write(PLAN,plan);
+/* points from the person's own tracking, last 60 days */
+function fromNotes(){const out=[],since=new Date(Date.now()-60*864e5).toISOString().slice(0,10);
+  const logs=read("in-common-wellbeing-v1",[]).filter(l=>l.date>=since),journal=read("in-common-journal-v1",{});
+  const avg=(arr)=>arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;
+  const score=id=>avg(logs.map(l=>l.scores?.[id]).filter(v=>typeof v==="number"));
+  const checkEnergy=avg(Object.entries(journal).filter(([d,e])=>d>=since&&e.checkin).map(([,e])=>e.checkin[0]));
+  const energy=score("energy-score")??checkEnergy,n=logs.length;
+  const low=[["energy",energy,"Energy"],["sleep",score("sleep-score"),"Sleep"],["focus",score("focus-score"),"Focus"],["mood",score("mood-score"),"Mood"],["digestion",score("digestion-score"),"Digestion"]];
+  low.forEach(([k,v,l])=>{if(v!==null&&v<=2.5)out.push(["n-"+k,`${l} averaged ${v.toFixed(1)} out of 5 in your recent logs. Mention it.`]);});
+  const stress=score("stress-score");if(stress!==null&&stress>=3.5)out.push(["n-stress",`Stress averaged ${stress.toFixed(1)} out of 5 in your recent logs. Mention how it affects you.`]);
+  const labs=window.inCommonLabs?window.inCommonLabs.all():read("inCommonLabs",[]);const latest={};labs.forEach(e=>{if(!latest[e.test]||e.date>latest[e.test].date)latest[e.test]=e;});
+  Object.values(latest).forEach(e=>{const nm=window.inCommonLabs?window.inCommonLabs.name(e.test):e.test.toUpperCase(),u=window.inCommonLabs?window.inCommonLabs.unitOf(e.test):"";
+    if(e.high!=null&&e.value>e.high)out.push(["l-"+e.test,`Your last ${nm} was ${e.value} ${u} (${fmt(e.date)}), above the lab’s range. Ask what it means for you.`]);
+    else if(e.low!=null&&e.value<e.low)out.push(["l-"+e.test,`Your last ${nm} was ${e.value} ${u} (${fmt(e.date)}), below the lab’s range. Ask what it means for you.`]);});
+  const recent=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
+  read("in-common-medication-periods-v1",[]).forEach((m,i)=>{if(m.start&&m.start>=recent)out.push(["m-"+i,`You started ${m.name}${m.dose?` (${m.dose})`:""} on ${fmt(m.start)}. Say how it has been since.`]);if(m.question)out.push(["mq-"+i,m.question]);});
+  const notes=[...logs.filter(l=>l.note).map(l=>[l.date,l.note]),...Object.entries(journal).filter(([d,e])=>d>=since&&e.note).map(([d,e])=>[d,e.note])].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,2);
+  notes.forEach(([d,t])=>out.push(["t-"+d,`You noted on ${fmt(d)}: “${t}”`]));
+  return {out,n};}
+const included=id=>!plan.off.includes(id);
+plan.covered=plan.covered||[];const ckey=(id,text)=>id.startsWith("n-")||id.startsWith("l-")||id.startsWith("m-")||id.startsWith("mq-")||id.startsWith("t-")?id+"|"+text:id;const isCovered=(id,text)=>plan.covered.includes(ckey(id,text));
+function items(){const doc=DOCS[plan.doctor];const {out}=fromNotes();return [...out.filter(([id,t])=>included(id)&&!isCovered(id,t)).map(([k,t])=>({key:k,text:t})),...doc.items.filter(([id,t])=>included(id)&&!isCovered(id,t)).map(([k,t])=>({key:k,text:t})),...plan.questions.filter(q=>!q.off).map(q=>({key:"q"+q.id,text:q.text}))];}
+plan.notes=plan.notes||{};
+const noteUI=key=>{const v=plan.notes[key]||"";return `<button type="button" class="plan-note-btn${v?" has-note":""}" data-note="${key}" aria-expanded="${v?"true":"false"}" aria-label="${v?"Edit note":"Add a note"}" title="${v?"Edit note":"Add a note"}">✎</button><textarea class="plan-note" data-notekey="${key}" rows="2" placeholder="What did they say?" ${v?"":"hidden"}>${esc(v)}</textarea>`;};
+const openSec=new Set();const compact=(sec,html)=>{const lis=html.match(/<li[\s\S]*?<\/li>/g)||[];const vis=lis.filter(x=>!x.includes('class="is-covered"'));if(openSec.has(sec)||vis.length<=3)return html;let shown=0;const out=lis.map(x=>{if(x.includes('class="is-covered"'))return x;shown++;return shown<=3?x:x.replace("<li","<li hidden");}).join("");return out+`<li class="plan-more-li"><button type="button" class="plan-more" data-more="${sec}">+ ${vis.length-3} more</button></li>`;};
+function li(id,text,extra=""){if(isCovered(id,text))return plan.showCovered?`<li class="is-covered"><span class="pc-text">${esc(text)}</span><button type="button" class="pc-again" data-again="${esc(ckey(id,text))}">↺ ask again</button></li>`:"";return `<li><label><input type="checkbox" data-id="${id}" ${included(id)?"checked":""}><span>${esc(text)}</span></label>${extra}${noteUI(id)}</li>`;}
+function render(){sec.querySelectorAll(".planner-docs button").forEach(b=>{const on=b.dataset.doc===plan.doctor;b.classList.toggle("is-active",on);b.setAttribute("aria-checked",String(on));});
+  $("#plan-date").value=plan.date||"";const doc=DOCS[plan.doctor],{out}=fromNotes();
+  $("#plan-body").innerHTML=`<p class="visit-paper-title">For my appointment${plan.date?` · ${fmt(plan.date)}`:""}</p>
+   <h5 class="plan-h">From your notes</h5>${out.length?`<ul class="check-list plan-list">${compact("notes",out.map(([id,t])=>li(id,t)).join(""))}</ul>`:`<p class="plan-empty">Nothing tracked in the last weeks. Use the <a href="#hashimoto-tools">Mind-body tracker and Lab results</a>, and points to raise will appear here.</p>`}
+   <h5 class="plan-h">For your ${doc.short}</h5><ul class="check-list plan-list">${compact("doc",doc.items.map(([id,t])=>li(id,t)).join(""))}</ul>
+   <h5 class="plan-h">Your questions</h5>${plan.questions.length?`<ul class="check-list plan-list plan-own">${plan.questions.map((q,i)=>`<li><label><input type="checkbox" data-q="${q.id}" ${q.off?"":"checked"}><span>${esc(q.text)}</span></label><span class="plan-tools"><button type="button" data-up="${i}" aria-label="Move up" ${i?"":"disabled"}>↑</button><button type="button" data-down="${i}" aria-label="Move down" ${i<plan.questions.length-1?"":"disabled"}>↓</button><button type="button" data-del="${i}" aria-label="Delete question">×</button></span>${noteUI("q"+q.id)}</li>`).join("")}</ul>`:""}
+   <form class="plan-add"><label class="sr-only" for="plan-q">Add a question</label><input id="plan-q" maxlength="200" placeholder="Add your own question" autocomplete="off"><button type="submit">Add</button></form>
+   ${(()=>{const n=[...out.map(([id,t])=>isCovered(id,t)),...doc.items.map(([id,t])=>isCovered(id,t))].filter(Boolean).length;return n?`<p class="plan-covered">${n} point${n>1?"s":""} already covered at a past visit. <button type="button" id="plan-show-covered">${plan.showCovered?"Hide them":"Show them"}</button></p>`:"";})()}<div class="plan-save"><button type="button" id="plan-save-visit" class="account-primary">Save this visit</button></div>`;
+  $("#plan-body").querySelectorAll("ul.plan-list").forEach(u=>{if(!u.querySelector("li:not(.plan-more-li)"))u.outerHTML=`<p class="plan-empty">All covered at a past visit.</p>`;});
+  renderHistory();}
+sec.querySelector(".planner-docs").addEventListener("click",e=>{const b=e.target.closest("button[data-doc]");if(!b)return;plan.doctor=b.dataset.doc;save();render();});
+$("#plan-date").addEventListener("change",e=>{plan.date=e.target.value;save();render();});
+$("#plan-body").addEventListener("change",e=>{const c=e.target;if(c.dataset.id){plan.off=plan.off.filter(x=>x!==c.dataset.id);if(!c.checked)plan.off.push(c.dataset.id);}
+  if(c.dataset.q){const q=plan.questions.find(x=>String(x.id)===c.dataset.q);if(q)q.off=!c.checked;}save();});
+$("#plan-body").addEventListener("click",e=>{const nb=e.target.closest("[data-note]");if(nb){const ta=nb.nextElementSibling;ta.hidden=!ta.hidden;nb.setAttribute("aria-expanded",String(!ta.hidden));if(!ta.hidden)ta.focus();return;}
+  if(e.target.closest("#plan-save-visit")){saveVisit();return;}
+  const mo=e.target.closest("[data-more]");if(mo){openSec.add(mo.dataset.more);render();return;}
+  if(e.target.closest("#plan-show-covered")){plan.showCovered=!plan.showCovered;save();render();return;}
+  const ag=e.target.closest("[data-again]");if(ag){plan.covered=plan.covered.filter(k=>k!==ag.dataset.again);save();render();return;}
+  const b=e.target.closest("button");if(!b)return;const q=plan.questions;
+  if(b.dataset.up){const i=+b.dataset.up;[q[i-1],q[i]]=[q[i],q[i-1]];}else if(b.dataset.down){const i=+b.dataset.down;[q[i+1],q[i]]=[q[i],q[i+1]];}else if(b.dataset.del){q.splice(+b.dataset.del,1);}else return;save();render();});
+$("#plan-body").addEventListener("input",e=>{const t=e.target;if(!t.dataset.notekey)return;const v=t.value;if(v.trim())plan.notes[t.dataset.notekey]=v;else delete plan.notes[t.dataset.notekey];save();const nb=t.previousElementSibling;nb.classList.toggle("has-note",!!v.trim());});
+function saveVisit(){const list=items();if(!list.length){feedback("Tick at least one point first.");return;}
+  const hist=read(HIST,[]);hist.unshift({id:Date.now(),date:plan.date||new Date().toISOString().slice(0,10),doctor:plan.doctor,items:list.map(x=>({q:x.text,a:(plan.notes[x.key]||"").trim()}))});write(HIST,hist);
+  list.forEach(x=>{if(x.key.startsWith("q")){if((plan.notes[x.key]||"").trim())plan.questions=plan.questions.filter(q=>"q"+q.id!==x.key);}else{const k=ckey(x.key,x.text);if(!plan.covered.includes(k))plan.covered.push(k);}});
+  plan.notes={};plan.showCovered=false;save();render();const h=$("#plan-history");h.open=true;feedback("Visit saved. Points you raised won’t come up again, answered questions are moved to Past visits.");}
+$("#plan-body").addEventListener("submit",e=>{e.preventDefault();const inp=$("#plan-q"),t=inp.value.trim();if(!t)return;plan.questions.push({id:Date.now(),text:t});save();render();$("#plan-q").focus();});
+const feedback=t=>{const f=$("#plan-feedback");f.textContent=t;clearTimeout(f._t);f._t=setTimeout(()=>f.textContent="",4000);};
+/* text version of the plan */
+const planText=()=>{const doc=DOCS[plan.doctor];return ["In Common · Appointment plan",`${doc.name}${plan.date?` · ${fmt(plan.date)}`:""}`,"",...items().map(x=>"☐ "+x.text+(plan.notes[x.key]?"\n   → "+plan.notes[x.key]:""))].join("\n");};
+const summaryText=()=>{const s=document.querySelector("#period-summary"),open=document.querySelector("#open-summary");if(s&&s.hidden&&open){open.click();}return s?s.dataset.text||"":""};
+$("#plan-copy").addEventListener("click",async()=>{const y=scrollY,txt=planText()+"\n\n"+summaryText();scrollTo({top:y,behavior:"instant"});try{await navigator.clipboard.writeText(txt);feedback("Plan and summary copied.");}catch{feedback("Copying isn’t allowed here. Use Print instead.");}});
+$("#plan-print").addEventListener("click",()=>{const y=scrollY;summaryText();scrollTo({top:y,behavior:"instant"});const box=document.createElement("div");box.id="plan-printout";const doc=DOCS[plan.doctor];
+  box.innerHTML=`<h1>Appointment plan</h1><p class="pp-sub">${esc(doc.name)}${plan.date?` · ${fmt(plan.date)}`:""}</p><ol>${items().map(x=>`<li>${esc(x.text)}${plan.notes[x.key]?`<div class="pp-note">${esc(plan.notes[x.key])}</div>`:`<div class="pp-line"></div>`}</li>`).join("")}</ol>`;
+  const s=document.querySelector("#period-summary");if(s){const c=s.cloneNode(true);c.removeAttribute("id");c.hidden=false;c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));box.append(c);}
+  document.body.append(box);document.body.classList.add("print-plan");const done=()=>{document.body.classList.remove("print-plan");box.remove();removeEventListener("afterprint",done);};addEventListener("afterprint",done);window.print();setTimeout(()=>{if(document.body.contains(box))done();},1500);});
+
+/* past visits */
+function renderHistory(){const h=read(HIST,[]),box=$("#plan-history");box.querySelector(".ph-count").textContent=h.length;
+  box.querySelector(".ph-list").innerHTML=h.length?h.map(v=>`<article class="ph-visit"><h5>${esc(DOCS[v.doctor]?.name||"Visit")} · ${fmt(v.date)}<button type="button" data-delv="${v.id}" aria-label="Delete this visit">×</button></h5>${(()=>{const withA=v.items.filter(x=>x.a),rest=v.items.length-withA.length;return `<ul>${withA.map(x=>`<li><b>${esc(x.q)}</b><span>${esc(x.a)}</span></li>`).join("")}</ul>${rest?`<p class="ph-none">${withA.length?"+ ":""}${rest} other point${rest>1?"s":""} raised without a note</p>`:""}`;})()}</article>`).join(""):`<p class="plan-empty">No visits saved yet. Use visit mode during your next appointment.</p>`;}
+$("#plan-history").addEventListener("click",e=>{const b=e.target.closest("[data-delv]");if(!b)return;if(!confirm("Delete this visit and its notes?"))return;write(HIST,read(HIST,[]).filter(v=>String(v.id)!==b.dataset.delv));renderHistory();});
+render();document.addEventListener("periodchange",render);
+/* refresh the plan right after something is saved in the tools */
+["#lab-form","#routine-form"].forEach(s=>{const f=document.querySelector(s);f&&f.addEventListener("submit",()=>setTimeout(render,50));});
+["#save-med-day","#save-checkin"].forEach(s=>{const b=document.querySelector(s);b&&b.addEventListener("click",()=>setTimeout(render,50));});
 })();

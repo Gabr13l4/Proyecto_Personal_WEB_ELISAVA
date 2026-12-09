@@ -602,3 +602,102 @@ Studied the blinking-eyes shots (around 0:10–0:12) and the later part of *Salv
 - **Profile button:** shows the face instead of the person icon. When logged in it gets a coral border and glow; the initial letter is no longer used.
 - **Account dialog:** the face sits above "Welcome back" / "New here" when logged out, and beside "Hi, {name}" in the account view.
 - Tested logged out and logged in; the test account was removed afterwards. Cache-bust version: `20261202-pfp`.
+
+## 2026-12-04 — Phone pass
+
+Went through the whole page at 375 × 812. Nothing overflows sideways. Fixed:
+
+- **Guide on phones:**
+  - smaller (72 px tall instead of 92);
+  - only the greeting tip opens by itself; later tips light a small coral dot on the character (with a short ping) and open when she is tapped. Before, the bubble kept popping up mid-screen over text (checklist, Living with both, map panel).
+  - Section tips now switch a little earlier (observer margin −35% / −55%) so they match the section better.
+- **Small print raised to 13–14 px:** the "What helps" tip (was 10 px), map place count, tag badges, "View OpenStreetMap entry" links, place notes, filters and map status.
+- **Tap targets:** glossary pins 32 px, text links and "Next / Back" links get 8 px vertical padding, filter chips at least 38 px tall, OSM links and list jumps padded.
+- Cache-bust version: `20261204-phone`.
+
+## 2026-12-09 — Guide speech bubble: comic style
+
+- The guide's bubble is now a comic speech bubble: cream fill, dark plum text, a 2.5 px dark outline, 20 px rounded corners and a hard 4/5 px shadow.
+- A slanted tail (two stacked CSS triangles, outline and fill) points down at her head. When she is on the right half of the screen the bubble and the tail flip to point the other way. The × is dark and turns coral on hover.
+- Phone: slightly smaller text and padding. Cache-bust version: `20261209-bubble`.
+
+## 2026-12-09 — Menu: "In numbers" removed
+
+- Removed the "In numbers · 1 in 62, one in a crowd" link from the In Common dropdown. The section itself stays on the page. The dropdown now lists What do they share? · Living with both · Before your visit. Cache-bust version: `20261209-menu`.
+
+## 2026-12-09 — "Before your visit" becomes an appointment planner
+
+The static "For my appointment" checklist did the same for everyone and used none of the data entered elsewhere on the site. It is now a planner that ties the site together.
+
+1. **Who are you seeing?** GP / family doctor, endocrinologist, gastroenterologist or dietitian. Each gives its own list, e.g. the gastroenterologist list starts with "Keep eating gluten until you are tested", and the endocrinologist list covers TSH, FT4, dose and tablet timing.
+2. **From your notes:** points generated from the person's own data over the last 60 days:
+   - low averages (2.5 or less out of 5) for energy, sleep, focus, mood or digestion, and high stress (3.5 or more);
+   - the latest lab result for each test that is outside the lab's range, with value, unit and date;
+   - medication started in the last 90 days, plus the questions saved with it;
+   - the two latest free-text notes.
+
+   With no data, a hint links to the tracker and lab results.
+3. **Your questions:** add your own, move them up or down, delete them.
+4. Every point has a checkbox. Ticked means "I'll bring this up"; unticked points fade out and are left out of the visit.
+5. **Visit mode:** a full-screen card shows one point at a time in large type, with a "What did they say?" note field, Back and Next, and "Finish and save". Finished visits are stored and listed under **Past visits**, which can be expanded, showing doctor, date, every point and its answer, and can be deleted.
+6. **Print with my summary:** prints the plan with an empty answer line under each point, followed by the "Summary for my doctor" on the next page. **Copy** puts the plan and the summary text on the clipboard.
+7. **Add to calendar:** once a date is set, downloads an `.ics` reminder for that day, with an alert the day before and preparation notes for the chosen doctor.
+
+- Storage: `in-common-visit-plan-v1` (doctor, date, left-out points, own questions) and `in-common-visits-v1` (saved visits). Both are synced to the prototype account. The account dialog shows "Questions planned" and "Visits saved" instead of "Checklist items ticked". The old checklist key and script are removed.
+- Menu hint is now "Plan questions, take notes"; the guide's tip is "Seeing a doctor soon? Plan it here, I'll keep the notes."
+- Tested with sample data (low energy, sleep and digestion, high stress, TSH 5.6 above range, levothyroxine started 30 days ago with a question, a note): 8 points from notes, switching doctor, a left-out point, adding and reordering questions, visit mode with notes, saving to history, print layout (print dialog stubbed) and the `.ics` content (download stubbed). Phone layout checked. Sample data was removed afterwards. Cache-bust version: `20261209-planner`.
+
+## 2026-12-09 — Planner: notes on the list instead of visit mode
+
+- Removed "Start visit mode" (the full-screen, one-question-at-a-time view). She found it unclear.
+- Every point on the "For my appointment" sheet now has a small **"+ note"** button that opens a note field ("What did they say?"). Once filled, the button turns lavender and reads "note".
+- **Save this visit** under the list stores the ticked points with their notes in Past visits, then clears the notes for next time. Notes are kept in the plan until then, so they survive a reload and are synced to the account.
+- Past visits now show only the points that have a note, plus a line such as "+ 8 other points raised without a note", instead of a "No note" under every point.
+- Print shows the note under a point, or an empty answer line if there is none; Copy adds "→ note" under the point.
+- Tested: two notes, save, history, print/copy text. The test data was removed and the existing data restored. Cache-bust version: `20261209-notes2`.
+
+## 2026-12-09 — Planner remembers what was already covered
+
+- **Saving a visit now marks the ticked points as covered**, so they don't come back in later plans:
+  - **Doctor tips** (e.g. "Keep eating gluten until you are tested") are covered for good once raised.
+  - **Points from your notes** are covered for that exact wording. A new value, such as a new TSH result or a new average, produces new text and comes back.
+  - **Your own questions** are removed from the list if they had a note (answered). Questions saved without a note stay for next time.
+  - Points that were unticked during the visit were not raised, so they stay.
+- A line under the list ("4 points already covered at a past visit. Show them") reveals covered points crossed out, each with **"↺ ask again"** to bring it back. A section with everything covered says "All covered at a past visit."
+- The plan refreshes straight after saving a lab result, medication, daily log or check-in in the tools.
+- Stored in the plan as `covered` (keys) and `showCovered`.
+- Tested: saved a gastroenterologist visit; 5 raised points hidden, the unticked point kept, the answered question removed and the unanswered one kept; "ask again" restores a point; a new TSH value (6.1) shows again while the old one (5.6) stays covered. Test data removed and previous data restored. Cache-bust version: `20261209-covered2`.
+
+## 2026-12-09 — Planner: no calendar, calmer look
+
+- Removed "Add to calendar" (the `.ics` download) along with its code. The date field stays and shows in the sheet title.
+- **Friendlier layout:**
+  - shorter intro ("Choose who you're seeing. We'll gather what's worth mentioning from your notes.");
+  - the bordered Print / Copy buttons are now two quiet text links under the sheet ("Print with my summary · Copy");
+  - "+ note" is now a small round pencil ✎ that turns lavender when a note exists;
+  - the "points ready" counter and the save hint are gone;
+  - more space between points with soft dividers and lighter section headings;
+  - on desktop the reorder and delete buttons on your own questions only appear on hover.
+- Cache-bust version: `20261209-simple-plan`.
+
+## 2026-12-09: Shorter planner sheet, EN / PL language switch
+
+- **Planner:**
+  - each section of the sheet shows its first 3 points, and a "+ N more" button opens the rest, so the sheet is about half as long;
+  - on desktop the left column (doctor and date) stays in view while you scroll the sheet.
+- **Language switch:**
+  - "EN / PL" sits in the top bar, next to the profile button. On phones it shows a single button with the other language.
+  - The choice is remembered, and the page reloads at the same scroll position.
+- **New file `i18n.js`:**
+  - It holds the Polish dictionary and swaps every visible text, label, placeholder and message.
+  - It also translates text the scripts add later (guide tips, planner, map messages, summary, account window), plus the copied text and confirm dialogs.
+  - Dates use Polish month names.
+  - The English site code is untouched.
+  - To add another language, add a dictionary and a button in `i18n.js`.
+- Cache-bust version: `20261209-lang`.
+
+## 2026-12-09: Stars always the same on the first visit
+
+- The section stars were counted from each section's height while the page was still loading. On a first, uncached visit the sections were briefly much taller, so far too many stars appeared along the edges.
+- The stars are now built once images and fonts have loaded.
+- Each section has its own fixed seed and a cap of 16 edge stars, so every visit looks the same.

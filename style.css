@@ -2275,3 +2275,17 @@ body.account-open{overflow:hidden}
 html[lang="pl"] .story-cue::before{content:"Dotknij, żeby odkryć ↗"}
 html[lang="pl"] .voice-cue::before{content:"Dotknij, żeby przeczytać osobistą notatkę"}
 @media(max-width:480px){.lang-switch{margin-right:6px;gap:0}.lang-switch span,.lang-switch button[aria-pressed="true"]{display:none}.lang-switch button{padding:8px 6px;border:1px solid rgba(251,245,243,.25);border-radius:2px;color:#fbf5f3}}
+
+/* journal calendar: month arrows */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.cal-month{font:600 15px Jost,sans-serif;text-transform:capitalize}
+.cal-nav button{width:34px;height:34px;border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit;font:500 20px/1 Jost,sans-serif;cursor:pointer;opacity:.75}
+.cal-nav button:hover{opacity:1;color:#ff8552}
+.cal-nav button:disabled{opacity:.2;cursor:default;color:inherit}
+
+/* calendar arrows: smaller, quieter */
+.cal-nav{justify-content:flex-start;gap:2px}
+.cal-month{order:-1;margin-right:auto;font-size:14px}
+.cal-nav button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;opacity:.6;font-size:0}
+.cal-nav button:hover{opacity:1;color:#ff8552;background:rgba(251,245,243,.08)}
+.cal-nav button:disabled{opacity:.18;background:none}

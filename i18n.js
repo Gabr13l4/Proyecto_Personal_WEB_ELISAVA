@@ -141,7 +141,7 @@ const T={
 "Your month at a glance":"Twój miesiąc w skrócie","Select a day to add a note.":"Wybierz dzień, żeby dodać notatkę.","Private journal note":"Prywatna notatka",
 "Saved in this browser and not sent to a server.":"Zapisana w tej przeglądarce, nie trafia na serwer.","Check-ins in this period":"Check-iny w tym okresie","high · empty = no entry":"wysoko · puste = brak wpisu",
 "Your feelings coming together":"Twoje odczucia się łączą","Choose a journal date":"Wybierz datę w dzienniku","What would you like to remember about today?":"Co chcesz zapamiętać z dzisiejszego dnia?",
-"no entry":"brak wpisu","today":"dziś","note":"notatka",
+"no entry":"brak wpisu","Previous month":"Poprzedni miesiąc","Next month":"Następny miesiąc","today":"dziś","note":"notatka",
 "A bright moment is here.":"Jasna chwila.","Making space for a slower moment.":"Robię miejsce na wolniejszą chwilę.","There’s a little more room to breathe.":"Jest trochę więcej miejsca na oddech.",
 "Taking things one breath at a time.":"Oddech po oddechu.","You’re finding your balance.":"Odnajdujesz równowagę.",
 "YOUR ROUTINE, YOUR TIMING":"TWOJA RUTYNA, TWOJE PORY","Keep the whole":"Cały obraz","picture together.":"w jednym miejscu.",

@@ -701,3 +701,11 @@ The static "For my appointment" checklist did the same for everyone and used non
 - The section stars were counted from each section's height while the page was still loading. On a first, uncached visit the sections were briefly much taller, so far too many stars appeared along the edges.
 - The stars are now built once images and fonts have loaded.
 - Each section has its own fixed seed and a cap of 16 edge stars, so every visit looks the same.
+
+## 2026-12-09: Month arrows in the journal calendar
+
+- The tracker's "Your month at a glance" now has ‹ › arrows with the month name, so you can go back to earlier months and add or read notes there.
+- You can move forward up to the current month.
+- Clicking a day still opens that day's note and check-in.
+- Polish labels have been added in `i18n.js`.
+- The calendar arrows are now small, borderless chevrons next to each other on the right, with the month name on the left.

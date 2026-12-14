@@ -12,11 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261214-answer">
+  <link rel="stylesheet" href="style.css?v=20261214-learn">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="i18n.js?v=20261214-answer"></script>
-  <script src="script.js?v=20261214-answer" defer></script>
+  <script src="i18n.js?v=20261214-learn"></script>
+  <script src="views.js?v=20261214-learn" defer></script>
+  <script src="script.js?v=20261214-learn" defer></script>
 </head>
 <body>
   <main>
@@ -29,26 +30,31 @@
         <ul class="menu-list">
           <li class="menu-item is-home"><a class="menu-link" href="#top"><span class="menu-dot" aria-hidden="true"></span>Home</a></li>
           <li class="menu-item is-story"><a class="menu-link" href="#my-story"><span class="menu-dot" aria-hidden="true"></span>My story</a></li>
-          <li class="menu-item has-sub is-celiac"><a class="menu-link" href="#celiac"><span class="menu-dot" aria-hidden="true"></span>Celiac <span class="menu-caret" aria-hidden="true">▾</span></a>
-            <ul class="menu-sub" aria-label="Celiac"><li class="menu-sub-head" aria-hidden="true">01 · CELIAC</li>
-              <li><a href="#villi-band"><b>What is celiac disease?</b><small>Animated gut: healthy, gluten, healing</small></a></li>
-              <li><a href="#gf-map"><b>Gluten-free map</b><small>Find places near you</small></a></li>
-              <li><a href="#gf-glossary"><b>Glossary</b><small>Words you’ll hear, illustrated</small></a></li>
+          <li class="menu-item has-sub is-learn"><a class="menu-link" href="#villi-band"><span class="menu-dot" aria-hidden="true"></span>Learn <span class="menu-caret" aria-hidden="true">▾</span></a>
+            <ul class="menu-sub learn-sub" aria-label="Learn">
+              <li class="learn-col is-celiac"><a class="learn-head" href="#celiac"><i>01</i><b>Celiac disease</b></a>
+                <ul>
+                  <li><a href="#villi-band"><b>What is celiac disease?</b><small>Animated gut: healthy, gluten, healing</small></a></li>
+                  <li><a href="#gf-glossary"><b>Glossary</b><small>Words you’ll hear, illustrated</small></a></li>
+                </ul></li>
+              <li class="learn-col is-hashi"><a class="learn-head" href="#hashimoto"><i>02</i><b>Hashimoto’s</b></a>
+                <ul>
+                  <li><a href="#thyroid-band"><b>What is Hashimoto’s?</b><small>Animated thyroid and hormone</small></a></li>
+                </ul></li>
+              <li class="learn-col is-common"><a class="learn-head" href="#in-common"><i>03</i><b>In Common</b></a>
+                <ul>
+                  <li><a href="#link-band"><b>What do they share?</b><small>Genes, immune system, gut → thyroid</small></a></li>
+                  <li><a href="#both-explorer"><b>Living with both</b><small>Symptoms that add up or pull apart</small></a></li>
+                  <li><a href="#in-numbers"><b>In numbers</b><small>How often they come together</small></a></li>
+                </ul></li>
             </ul></li>
-          <li class="menu-item has-sub is-hashi"><a class="menu-link" href="#hashimoto"><span class="menu-dot" aria-hidden="true"></span>Hashimoto’s <span class="menu-caret" aria-hidden="true">▾</span></a>
-            <ul class="menu-sub" aria-label="Hashimoto’s"><li class="menu-sub-head" aria-hidden="true">02 · HASHIMOTO’S</li>
-              <li><a href="#thyroid-band"><b>What is Hashimoto’s?</b><small>Animated thyroid and hormone</small></a></li>
-              <li><a href="#hashimoto-tools" data-tool="tracker"><b>Daily check-in</b><small>Energy, mood, sleep and notes</small></a></li>
-              <li><a href="#hashimoto-tools" data-tool="routine"><b>Medication</b><small>When you started or changed it</small></a></li>
-              <li><a href="#hashimoto-tools" data-tool="labs"><b>Lab results</b><small>TSH, T4, antibodies over time</small></a></li>
-            </ul></li>
-          <li class="menu-item has-sub is-common"><a class="menu-link" href="#in-common"><span class="menu-dot" aria-hidden="true"></span>In Common <span class="menu-caret" aria-hidden="true">▾</span></a>
-            <ul class="menu-sub menu-sub-right" aria-label="In Common"><li class="menu-sub-head" aria-hidden="true">03 · IN COMMON</li>
-              <li><a href="#link-band"><b>What do they share?</b><small>Genes, immune system, gut → thyroid</small></a></li>
-              <li><a href="#both-explorer"><b>Living with both</b><small>Symptoms that add up or pull apart</small></a></li>
-              
-              
-              <li><a href="#visit-checklist"><b>Before your visit</b><small>Plan questions, take notes</small></a></li>
+          <li class="menu-item has-sub is-tools"><a class="menu-link" href="#tools"><span class="menu-dot" aria-hidden="true"></span>Tools <span class="menu-caret" aria-hidden="true">▾</span></a>
+            <ul class="menu-sub menu-sub-right" aria-label="Tools"><li class="menu-sub-head" aria-hidden="true">YOUR TOOLS</li>
+              <li><a href="#tools-map"><b>Gluten-free map</b><small>Find places near you</small></a></li>
+              <li><a href="#tools-track" data-tool="tracker"><b>Daily check-in</b><small>Energy, mood, sleep and notes</small></a></li>
+              <li><a href="#tools-track" data-tool="routine"><b>Medication</b><small>When you started or changed it</small></a></li>
+              <li><a href="#tools-track" data-tool="labs"><b>Lab results</b><small>TSH, T4, antibodies over time</small></a></li>
+              <li><a href="#tools-visit"><b>Before your visit</b><small>Plan questions, take notes</small></a></li>
             </ul></li>
         </ul>
       </nav>
@@ -63,14 +69,15 @@
         <p class="lede">In Common is a website for people living with celiac disease and Hashimoto’s. The two often come together: one reacts to gluten in the gut, the other slowly affects the thyroid.</p>
         <p class="lede lede-2">Here you can learn how they are linked, find gluten-free places, track symptoms and medication, and bring a clear summary to your doctor.</p>
         <p class="hero-claim"><span class="hc-label">WHAT THIS SITE SAYS</span><span class="hc-text">How you feel is evidence.</span></p>
-        <div class="hero-links"><a class="text-link" href="#villi-band">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-links"><a class="text-link" href="#villi-band">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link tools-link" href="#tools">Open the tools <span aria-hidden="true">→</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
       </div>
 
     </section>
 
     <footer class="hero-footer hero-footer-question hero-footer-split">
-      <div class="hq-col"><span class="hq-label">THE QUESTION</span>
-      <p class="hq-text">How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p></div>
+      <div class="hq-col"><span class="hq-label">THE QUESTIONS</span>
+      <p class="hq-text"><i class="hq-n">1</i>How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p>
+      <p class="hq-text hq-text-2"><i class="hq-n">2</i>And how easy can it be to manage both day to day, with a few simple tools to find safe food, log how you feel and keep track of medication and results?</p></div>
       <div class="hq-col hq-position"><span class="hq-label">THE POSITION</span>
       <p class="hq-text"><b>You can’t see either of them.</b> Both are invisible and most often affect women, whose tiredness is easily written off as stress. Writing down how you feel, day by day, is how you get taken seriously.</p></div>
     </footer>
@@ -163,29 +170,7 @@
         <p class="explain-caption" id="absorb-caption">Tall, finger-like villi give food and medicine a large surface to pass through.</p></div>
       </div>
     </div>
-    <div class="celiac-heading"><div><h2 id="celiac-title">Find gluten-free places near you.<span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
-    <div class="celiac-discovery gf-discovery" id="gf-map">
-      <div class="map-panel gf-map-panel">
-        <div class="map-toolbar"><div><span class="map-status-dot"></span><span>LIVE MAP</span></div><span class="map-demo-label">WORLD MAP</span></div>
-        <div class="gf-map-shell"><div class="demo-map gf-map" id="gluten-map" role="region" aria-label="Interactive map showing gluten-free places as pins"></div><div class="map-hint" id="map-hint">Loading gluten-free places…</div><div class="gf-map-legend" aria-hidden="true"><span><i class="is-dedicated"></i>100% gluten-free</span><span><i></i>Gluten-free options</span><span><i class="is-limited"></i>Limited options</span></div></div>
-        <div class="gf-map-footer"><span>Place data © OpenStreetMap contributors · Basemap © Esri</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">About place data ↗</a></div>
-        <p class="map-disclaimer">Listings are community-mapped and may be incomplete or out of date. A gluten-free tag is not a safety certification; confirm preparation and cross-contact directly with the venue.</p>
-      </div>
-      <div class="place-panel gf-place-panel">
-        <div class="place-panel-top"><div><p class="place-kicker">FIND GLUTEN-FREE OPTIONS</p><h3>Explore places nearby.</h3></div><span class="place-count" id="place-count">World map</span></div>
-        <form class="gf-search-form" id="place-search-form"><label class="sr-only" for="place-search">Search for a city or place</label><input class="place-search" id="place-search" type="search" placeholder="Search a city or place" autocomplete="off"><button class="action-button" type="submit">Search</button></form>
-        <button class="gf-search-area" id="search-area" type="button">Search this area <span aria-hidden="true">⌕</span></button>
-        <div class="place-filters gf-place-filters" role="group" aria-label="Filter gluten-free places">
-          <button class="place-filter is-active" type="button" data-place-filter="all" aria-pressed="true">All places</button>
-          <button class="place-filter" type="button" data-place-filter="dedicated" aria-pressed="false">Dedicated GF</button>
-          <button class="place-filter" type="button" data-place-filter="dining" aria-pressed="false">Restaurants</button>
-          <button class="place-filter" type="button" data-place-filter="shopping" aria-pressed="false">Shops</button>
-        </div>
-        <p class="gf-map-status" id="place-status" aria-live="polite">Move or zoom the map and places update automatically. Tap ◎ to see places near you.</p>
-        <div class="place-list gf-place-list" id="place-list" aria-live="polite"><p class="place-empty" id="place-empty">Your gluten-free places will appear here.</p></div>
-        <p class="place-note"><span aria-hidden="true">✧</span> This map shows OpenStreetMap tags, not community reviews from Find Me Gluten Free. Search terms and map areas are sent to OpenStreetMap services to find results; your location is only used if you tap ◎ and is never stored.</p>
-      </div>
-    </div>
+    <a class="to-tool" href="#tools-map"><span>TOOL</span> Find gluten-free places near you <b aria-hidden="true">→</b></a>
     <div class="gf-glossary" id="gf-glossary" aria-labelledby="glossary-title">
       <div class="glossary-head">
         <p class="glossary-kicker">WORDS YOU’LL HEAR</p>
@@ -292,6 +277,124 @@
           <p class="explain-caption" id="thy-caption">A healthy thyroid releases a steady stream of hormone into the blood.</p></div>
         </div>
       </div>
+      <a class="to-tool" href="#tools-track"><span>TOOL</span> Track your check-ins, medication and lab results <b aria-hidden="true">→</b></a>
+      <a class="next-scroll-link" href="#in-common">Next: explore the overlap <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section class="intersection-section" id="in-common" aria-labelledby="intersection-title"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:34%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-3s">✦</span><span class="drift-star" style="--sx:46%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-4.23s">✦</span><span class="drift-star" style="--sx:20%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-5.46s">✦</span><span class="drift-star" style="--sx:13%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-6.6899999999999995s">✦</span><span class="drift-star" style="--sx:39%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-0.9199999999999999s">✦</span><span class="drift-star" style="--sx:25%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-2.1500000000000004s">✦</span><span class="drift-star" style="--sx:1%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-3.379999999999999s">✦</span><span class="drift-star" style="--sx:58%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-4.609999999999999s">✦</span><span class="drift-star" style="--sx:82%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-5.84s">✦</span></div>
+    <div class="intersection-wrap">
+      <p class="intersection-eyebrow explain-eyebrow"><span></span> 03 / IN COMMON</p>
+      <div class="explain-band link-band is-dark" id="link-band" aria-labelledby="link-explain-title">
+        <div class="explain-copy">
+          <div class="explain-intro">
+            <h2 class="explain-title" id="link-explain-title">What do they have in common?</h2>
+            <p class="explain-lede">Two different organs, one shared story. Celiac disease and Hashimoto’s are both cases of the immune system turning on the body. They often show up in the same person.</p>
+          </div>
+          <ol class="explain-facts">
+            <li><b>Shared genes.</b> Some of the same immune genes, such as HLA-DQ2 and HLA-DQ8, are linked to both. Having one condition raises the chance of the other.</li>
+            <li><b>The same misfire.</b> In both, immune cells attack healthy tissue: the gut lining in celiac disease, the thyroid in Hashimoto’s.</li>
+            <li><b>One affects the other.</b> An inflamed gut absorbs less levothyroxine, iron and selenium, so untreated celiac disease can make thyroid treatment harder to balance.</li>
+          </ol>
+          <div class="absorb-toggle" role="group" aria-label="Choose what the two conditions share">
+            <button type="button" class="link-btn absorb-btn is-active" data-link="genes" aria-pressed="true">Shared genes</button>
+            <button type="button" class="link-btn absorb-btn" data-link="immune" aria-pressed="false">The same misfire</button>
+            <button type="button" class="link-btn absorb-btn" data-link="absorb" aria-pressed="false">Gut → thyroid</button>
+          </div>
+        </div>
+        <svg class="link-svg" id="link-svg" role="img" aria-labelledby="link-caption"></svg>
+        <div class="explain-foot">
+          <p class="explain-legend" id="link-legend"></p>
+          <p class="explain-caption" id="link-caption"></p>
+        </div>
+      </div>
+      <div class="intersection-heading">
+        <h2 id="intersection-title">Living with both.<br><em>Some things add up.</em><span class="funky-star star-paper" aria-hidden="true">✦</span></h2>
+        <p>With celiac disease and Hashimoto’s together, symptoms can stack, pull in opposite directions or hide each other. Knowing which is which makes the signals easier to read.</p>
+      </div>
+      <button class="voice-note is-dark" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
+
+      <div class="both-explorer" id="both-explorer">
+        <div class="both-list" role="tablist" aria-label="Choose a symptom">
+        </div>
+        <article class="both-detail" id="both-detail" role="tabpanel" aria-live="polite">
+          <div class="both-top">
+            <p class="both-tag" id="both-tag">PULL APART</p>
+            <h3 id="both-title">Weight</h3>
+          </div>
+          <div class="tug" aria-hidden="true">
+            <div class="tug-axis"><span id="tug-left">Lose</span><span id="tug-right">Gain</span></div>
+            <div class="tug-row is-h"><b>Hashimoto’s</b><div class="tug-track"><i class="tug-bar"></i></div></div>
+            <div class="tug-row is-c"><b>Celiac</b><div class="tug-track"><i class="tug-bar"></i></div></div>
+            <div class="tug-row is-both"><b>With both</b><div class="tug-track"><i class="tug-bar"></i><i class="tug-mark"></i></div></div>
+          </div>
+          <dl class="both-why">
+            <div><dt>Hashimoto’s</dt><dd id="both-h"></dd></div>
+            <div><dt>Celiac</dt><dd id="both-c"></dd></div>
+          </dl>
+          <p class="both-result" id="both-result"></p>
+          <div class="prompt-box both-help"><span>WHAT HELPS</span><p id="both-help"></p></div>
+        </article>
+      </div>
+      <p class="both-footnote"><span aria-hidden="true">✧</span> Most of these ease once both conditions are recognised and treated. You don’t have to sort it out alone.</p>
+
+      <div class="overlap-extras">
+        <a class="to-tool" href="#tools-visit"><span>TOOL</span> Plan your next appointment <b aria-hidden="true">→</b></a>
+        <section class="numbers-band" id="in-numbers" aria-labelledby="numbers-title">
+          <div class="nb-copy">
+            <p class="nb-kicker">IN NUMBERS</p>
+            <p class="nb-big" aria-hidden="true"><span class="nb-one">1</span><span class="nb-in">in</span><span class="nb-62">62</span></p>
+            <h3 id="numbers-title">About 1 in 62 people with autoimmune thyroid disease also has celiac disease. That is two to three times more often than in everyone else.</h3>
+          </div>
+          <div class="nb-crowd" id="dot-grid" role="img" aria-label="A crowd of 62 people, one of them highlighted"></div>
+          <div class="nb-compare">
+            <p><b>1.6%</b> with autoimmune thyroid disease</p>
+            <p class="is-muted"><b>~0.7%</b> in the general population</p>
+          </div>
+          <p class="nb-source">Sources: Roy et al., <i>Thyroid</i> 2016 (meta-analysis, biopsy-confirmed); Singh et al., <i>Clin Gastroenterol Hepatol</i> 2018.</p>
+        </section>
+
+
+      </div>
+    </div>
+  </section>
+  <section class="tools-hub" id="tools" aria-labelledby="hub-title" hidden>
+    <div class="hub-head">
+      <a class="hub-back" href="#top"><span aria-hidden="true">←</span> Back to the story</a>
+      <p class="hub-kicker">YOUR TOOLS</p>
+      <h1 id="hub-title">Made for <span>everyday.</span></h1>
+      <p class="hub-lede">Everything you can use, in one place: find gluten-free food, log how you feel, keep track of your medication and lab results, and plan your next appointment.</p>
+      <nav class="hub-nav" aria-label="Tools">
+        <a href="#tools-map"><i>01</i>Gluten-free map</a>
+        <a href="#tools-track"><i>02</i>Check-in, medication, labs</a>
+        <a href="#tools-visit"><i>03</i>Before your visit</a>
+      </nav>
+    </div>
+    <div class="celiac-section hub-block" id="tools-map"><div class="celiac-wrap"><p class="celiac-eyebrow">01 / FOR CELIAC</p>
+    <div class="celiac-heading"><div><h2 id="celiac-title">Find gluten-free places near you.<span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
+    <div class="celiac-discovery gf-discovery" id="gf-map">
+      <div class="map-panel gf-map-panel">
+        <div class="map-toolbar"><div><span class="map-status-dot"></span><span>LIVE MAP</span></div><span class="map-demo-label">WORLD MAP</span></div>
+        <div class="gf-map-shell"><div class="demo-map gf-map" id="gluten-map" role="region" aria-label="Interactive map showing gluten-free places as pins"></div><div class="map-hint" id="map-hint">Loading gluten-free places…</div><div class="gf-map-legend" aria-hidden="true"><span><i class="is-dedicated"></i>100% gluten-free</span><span><i></i>Gluten-free options</span><span><i class="is-limited"></i>Limited options</span></div></div>
+        <div class="gf-map-footer"><span>Place data © OpenStreetMap contributors · Basemap © Esri</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">About place data ↗</a></div>
+        <p class="map-disclaimer">Listings are community-mapped and may be incomplete or out of date. A gluten-free tag is not a safety certification; confirm preparation and cross-contact directly with the venue.</p>
+      </div>
+      <div class="place-panel gf-place-panel">
+        <div class="place-panel-top"><div><p class="place-kicker">FIND GLUTEN-FREE OPTIONS</p><h3>Explore places nearby.</h3></div><span class="place-count" id="place-count">World map</span></div>
+        <form class="gf-search-form" id="place-search-form"><label class="sr-only" for="place-search">Search for a city or place</label><input class="place-search" id="place-search" type="search" placeholder="Search a city or place" autocomplete="off"><button class="action-button" type="submit">Search</button></form>
+        <button class="gf-search-area" id="search-area" type="button">Search this area <span aria-hidden="true">⌕</span></button>
+        <div class="place-filters gf-place-filters" role="group" aria-label="Filter gluten-free places">
+          <button class="place-filter is-active" type="button" data-place-filter="all" aria-pressed="true">All places</button>
+          <button class="place-filter" type="button" data-place-filter="dedicated" aria-pressed="false">Dedicated GF</button>
+          <button class="place-filter" type="button" data-place-filter="dining" aria-pressed="false">Restaurants</button>
+          <button class="place-filter" type="button" data-place-filter="shopping" aria-pressed="false">Shops</button>
+        </div>
+        <p class="gf-map-status" id="place-status" aria-live="polite">Move or zoom the map and places update automatically. Tap ◎ to see places near you.</p>
+        <div class="place-list gf-place-list" id="place-list" aria-live="polite"><p class="place-empty" id="place-empty">Your gluten-free places will appear here.</p></div>
+        <p class="place-note"><span aria-hidden="true">✧</span> This map shows OpenStreetMap tags, not community reviews from Find Me Gluten Free. Search terms and map areas are sent to OpenStreetMap services to find results; your location is only used if you tap ◎ and is never stored.</p>
+      </div>
+    </div>
+    </div></div>
+    <div class="tool-section hub-block" id="tools-track"><div class="tools-wrap"><p class="tools-eyebrow explain-eyebrow"><span></span> 02 / FOR HASHIMOTO’S</p>
       <div class="tools-heading">
         <div>
           <h2 id="tools-title">Track how you feel.<span class="funky-star star-lavender" aria-hidden="true">✳</span></h2>
@@ -373,80 +476,8 @@
         <p class="summary-feedback" id="summary-feedback" aria-live="polite"></p>
       </section>
       <p class="privacy-note">Your entries are saved only in this browser and are not sent to a server.</p>
-      <a class="next-scroll-link" href="#in-common">Next: explore the overlap <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-  <section class="intersection-section" id="in-common" aria-labelledby="intersection-title"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:34%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-3s">✦</span><span class="drift-star" style="--sx:46%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-4.23s">✦</span><span class="drift-star" style="--sx:20%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-5.46s">✦</span><span class="drift-star" style="--sx:13%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-6.6899999999999995s">✦</span><span class="drift-star" style="--sx:39%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-0.9199999999999999s">✦</span><span class="drift-star" style="--sx:25%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-2.1500000000000004s">✦</span><span class="drift-star" style="--sx:1%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-3.379999999999999s">✦</span><span class="drift-star" style="--sx:58%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-4.609999999999999s">✦</span><span class="drift-star" style="--sx:82%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-5.84s">✦</span></div>
-    <div class="intersection-wrap">
-      <p class="intersection-eyebrow explain-eyebrow"><span></span> 03 / IN COMMON</p>
-      <div class="explain-band link-band is-dark" id="link-band" aria-labelledby="link-explain-title">
-        <div class="explain-copy">
-          <div class="explain-intro">
-            <h2 class="explain-title" id="link-explain-title">What do they have in common?</h2>
-            <p class="explain-lede">Two different organs, one shared story. Celiac disease and Hashimoto’s are both cases of the immune system turning on the body. They often show up in the same person.</p>
-          </div>
-          <ol class="explain-facts">
-            <li><b>Shared genes.</b> Some of the same immune genes, such as HLA-DQ2 and HLA-DQ8, are linked to both. Having one condition raises the chance of the other.</li>
-            <li><b>The same misfire.</b> In both, immune cells attack healthy tissue: the gut lining in celiac disease, the thyroid in Hashimoto’s.</li>
-            <li><b>One affects the other.</b> An inflamed gut absorbs less levothyroxine, iron and selenium, so untreated celiac disease can make thyroid treatment harder to balance.</li>
-          </ol>
-          <div class="absorb-toggle" role="group" aria-label="Choose what the two conditions share">
-            <button type="button" class="link-btn absorb-btn is-active" data-link="genes" aria-pressed="true">Shared genes</button>
-            <button type="button" class="link-btn absorb-btn" data-link="immune" aria-pressed="false">The same misfire</button>
-            <button type="button" class="link-btn absorb-btn" data-link="absorb" aria-pressed="false">Gut → thyroid</button>
-          </div>
-        </div>
-        <svg class="link-svg" id="link-svg" role="img" aria-labelledby="link-caption"></svg>
-        <div class="explain-foot">
-          <p class="explain-legend" id="link-legend"></p>
-          <p class="explain-caption" id="link-caption"></p>
-        </div>
-      </div>
-      <div class="intersection-heading">
-        <h2 id="intersection-title">Living with both.<br><em>Some things add up.</em><span class="funky-star star-paper" aria-hidden="true">✦</span></h2>
-        <p>With celiac disease and Hashimoto’s together, symptoms can stack, pull in opposite directions or hide each other. Knowing which is which makes the signals easier to read.</p>
-      </div>
-      <button class="voice-note is-dark" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
-
-      <div class="both-explorer" id="both-explorer">
-        <div class="both-list" role="tablist" aria-label="Choose a symptom">
-        </div>
-        <article class="both-detail" id="both-detail" role="tabpanel" aria-live="polite">
-          <div class="both-top">
-            <p class="both-tag" id="both-tag">PULL APART</p>
-            <h3 id="both-title">Weight</h3>
-          </div>
-          <div class="tug" aria-hidden="true">
-            <div class="tug-axis"><span id="tug-left">Lose</span><span id="tug-right">Gain</span></div>
-            <div class="tug-row is-h"><b>Hashimoto’s</b><div class="tug-track"><i class="tug-bar"></i></div></div>
-            <div class="tug-row is-c"><b>Celiac</b><div class="tug-track"><i class="tug-bar"></i></div></div>
-            <div class="tug-row is-both"><b>With both</b><div class="tug-track"><i class="tug-bar"></i><i class="tug-mark"></i></div></div>
-          </div>
-          <dl class="both-why">
-            <div><dt>Hashimoto’s</dt><dd id="both-h"></dd></div>
-            <div><dt>Celiac</dt><dd id="both-c"></dd></div>
-          </dl>
-          <p class="both-result" id="both-result"></p>
-          <div class="prompt-box both-help"><span>WHAT HELPS</span><p id="both-help"></p></div>
-        </article>
-      </div>
-      <p class="both-footnote"><span aria-hidden="true">✧</span> Most of these ease once both conditions are recognised and treated. You don’t have to sort it out alone.</p>
-
-      <div class="overlap-extras">
-        <section class="numbers-band" id="in-numbers" aria-labelledby="numbers-title">
-          <div class="nb-copy">
-            <p class="nb-kicker">IN NUMBERS</p>
-            <p class="nb-big" aria-hidden="true"><span class="nb-one">1</span><span class="nb-in">in</span><span class="nb-62">62</span></p>
-            <h3 id="numbers-title">About 1 in 62 people with autoimmune thyroid disease also has celiac disease. That is two to three times more often than in everyone else.</h3>
-          </div>
-          <div class="nb-crowd" id="dot-grid" role="img" aria-label="A crowd of 62 people, one of them highlighted"></div>
-          <div class="nb-compare">
-            <p><b>1.6%</b> with autoimmune thyroid disease</p>
-            <p class="is-muted"><b>~0.7%</b> in the general population</p>
-          </div>
-          <p class="nb-source">Sources: Roy et al., <i>Thyroid</i> 2016 (meta-analysis, biopsy-confirmed); Singh et al., <i>Clin Gastroenterol Hepatol</i> 2018.</p>
-        </section>
-
+    </div></div>
+    <div class="intersection-section hub-block" id="tools-visit"><div class="intersection-wrap"><p class="intersection-eyebrow explain-eyebrow"><span></span> 03 / FOR BOTH</p><div class="overlap-extras">
         <section class="visit-note planner" id="visit-checklist" aria-labelledby="check-title">
           <div class="visit-intro">
             <p class="nb-kicker">BEFORE YOUR VISIT</p>
@@ -469,8 +500,7 @@
           </div>
           <details class="planner-history" id="plan-history"><summary>Past visits (<span class="ph-count">0</span>)</summary><div class="ph-list"></div></details>
         </section>
-      </div>
-    </div>
+    </div></div></div>
   </section>
   <section class="outro" id="outro" aria-labelledby="outro-title">
     <span class="outro-star os-a" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L61.5 36.5 L96 37.8 L68.8 59 L78.4 92 L50 72.6 L21.6 92 L31.2 59 L4 37.8 L38.5 36.5Z" fill="#ff8552" stroke="#ff8552" stroke-width="6" stroke-linejoin="round"/></svg></span>

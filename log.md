@@ -773,3 +773,14 @@ The static "For my appointment" checklist did the same for everyone and used non
 - On the landing, "The question" and "The position" are now cut-out cards: a dashed question card and a paper position card with a coral hard shadow and a large "You can't see either of them."
 - At the end of the page (under the "It gets lighter." cards) the conclusion returns as "We asked" → "Our answer", ending with a large "how you feel is evidence."
 - Polish: "Pytanie" / "Odpowiedź".
+
+## 2026-12-14: Story and tools split into two views
+
+- The site now has two views. The story (learn) keeps the explanations, glossary, symptom explorer, numbers and the ending. The new Tools view holds the gluten-free map, the daily check-in / medication / lab results and the appointment planner, with the same design as before.
+- New "Tools" item in the top menu (with a submenu), an "Open the tools" link in the landing, and small "Tool →" buttons in the story where each tool used to be. `views.js` switches between the views by link/hash.
+- The landing now lists two research questions: the original one, plus "how easy can it be to manage both day to day" with simple tools.
+- Styles tied to the original section ids were duplicated for the new tool blocks, so they look identical. Polish translations added.
+
+## 2026-12-14: "Learn" menu
+
+- Celiac, Hashimoto's and In Common are grouped in the top bar under one "Learn" dropdown (Polish: "Wiedza"), shown as three colour-coded columns with their sub-pages. The bar now reads Home · My story · Learn · Tools and fits on one line on narrower screens.

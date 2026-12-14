@@ -784,3 +784,17 @@ The static "For my appointment" checklist did the same for everyone and used non
 ## 2026-12-14: "Learn" menu
 
 - Celiac, Hashimoto's and In Common are grouped in the top bar under one "Learn" dropdown (Polish: "Wiedza"), shown as three colour-coded columns with their sub-pages. The bar now reads Home · My story · Learn · Tools and fits on one line on narrower screens.
+
+## 2026-12-14: Mood faces in the daily check-in
+
+- New "How do you feel inside?" card at the top of the daily check-in (Tools). Based on a sketchbook page (a web of faces and small cells), redrawn flat in the glossary style with the site palette.
+- Seven states: Tired, Calm, Foggy, Anxious, Irritable, Down, Hopeful. Each face moves in place while hovered in its own way (sway, breathe, wobble, shake, huff, sink, bounce), with small inner animations. The caption shows the state and a short line.
+- Clicking a face slides the Mood slider to its value (Hopeful 5, Calm 4, Tired and Foggy 3, Anxious and Irritable 2, Down 1) and highlights the Mood row; the entry is still saved with "Save".
+- New files `mood.js` and `mood.css`. Polish translations added. Reduced motion turns the animations off.
+
+## 2026-12-14: Hashimoto's glossary
+
+- New "A small Hashimoto's glossary." at the end of the Hashimoto's section, built like the celiac glossary: two illustrated scenes with numbered pins, a definition card and a "See all words as a list" view.
+- Scenes: "In your body" (a person with the thyroid on the neck, the pituitary, brain fog, low energy, immune cells, heart and a side view with the Adam's apple) and "Lab & pharmacy" (TSH, FT4 and FT3 tubes, TPO and Tg antibodies, levothyroxine, empty stomach, 6–8 week recheck).
+- 15 terms in three groups: Body & thyroid, Tests, Medication. Polish translations added. Linked from Learn → Hashimoto's → Glossary.
+- New files `hg.js` and `hg.css`.

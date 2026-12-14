@@ -93,6 +93,7 @@ const T={
 "The map service could not complete the search.":"Usługa mapy nie mogła dokończyć wyszukiwania.","The map service is busy. Please wait a little and try again.":"Usługa mapy jest zajęta. Poczekaj chwilę i spróbuj ponownie.",
 "Your browser can’t share its location. Search a city instead.":"Przeglądarka nie może udostępnić lokalizacji. Wyszukaj miasto.",
 "Zoom in closer to a city or neighborhood before searching for places.":"Przybliż mapę do miasta lub dzielnicy, zanim zaczniesz szukać.","Zoom in to a city or neighborhood to see gluten-free places.":"Przybliż mapę do miasta lub dzielnicy, żeby zobaczyć miejsca bez glutenu.",
+"Place search is temporarily unavailable. Try panning the map instead.":"Wyszukiwanie miejsc chwilowo nie działa. Spróbuj przesunąć mapę.","No matching place found. Try another city or search the map directly.":"Nie znaleziono takiego miejsca. Spróbuj innego miasta albo szukaj bezpośrednio na mapie.",
 "How is this prepared, and what information can I verify before choosing?":"Jak to jest przygotowywane i co mogę sprawdzić przed wyborem?",
 /* glossary */
 "WORDS YOU’LL HEAR":"SŁOWA, KTÓRE USŁYSZYSZ","A small celiac glossary.":"Mały słowniczek celiakii.",
@@ -257,6 +258,21 @@ const T={
 "Keep eating gluten until you are tested":"Jedz gluten aż do badania","Keep eating gluten until you are tested, tests can miss it otherwise":"Jedz gluten aż do badania, inaczej testy mogą nie wykryć celiakii",
 "Note a typical day of eating":"Zapisz typowy dzień jedzenia","Note your digestive symptoms for the last weeks":"Zapisz objawy trawienne z ostatnich tygodni","Write down your main symptoms":"Zapisz główne objawy",
 /* bottom, guide, account */
+"FEELS HEAVY":"CIĄŻY","Tap to let it go":"Dotknij, żeby odpuścić","Gluten is everywhere.":"Gluten jest wszędzie.","My numbers keep changing.":"Moje wyniki ciągle się zmieniają.","Nobody sees how tired I am.":"Nikt nie widzi, jak bardzo to męczy.","All three let go.":"Wszystkie trzy odpuszczone.",
+"WHAT THIS SITE SAYS":"CO MÓWI TA STRONA","How you feel is evidence.":"To, jak się czujesz, jest dowodem.","THE POSITION":"STANOWISKO","WE ASKED":"PYTANIE","OUR ANSWER":"ODPOWIEDŹ","By keeping food, symptoms, medication and your own record together. Because you can’t see either of them, and":"Trzymając jedzenie, objawy, leki i twoje własne zapiski razem. Bo żadnej z nich nie widać, a","how you feel is evidence.":"to, jak się czujesz, jest dowodem.","You can’t see either of them.":"Nie widać żadnej z nich.","Both are invisible and most often affect women, whose tiredness is easily written off as stress. Writing down how you feel, day by day, is how you get taken seriously.":"Obie są niewidoczne i najczęściej dotykają kobiety, których zmęczenie łatwo zbyć stresem. Zapisywanie dzień po dniu, jak się czujesz, to sposób, żeby ktoś potraktował to poważnie.","TO SUM IT UP":"PODSUMOWUJĄC","It gets":"Będzie","lighter.":"lżej.",
+"Celiac disease and Hashimoto’s often arrive together, and at the start it can feel like a lot. But both are well understood, and both can be managed. Most people feel a real difference once the gut heals and the thyroid dose is right.":"Celiakia i Hashimoto często przychodzą razem i na początku to może być dużo. Ale obie choroby są dobrze poznane i z obiema da się żyć. Większość osób czuje prawdziwą różnicę, gdy jelito się zagoi, a dawka leku na tarczycę jest dobrze dobrana.",
+"The gut heals.":"Jelito się goi.","On a gluten-free diet the villi grow back, and food and medicine are absorbed again.":"Na diecie bezglutenowej kosmki odrastają, a jedzenie i leki znów się wchłaniają.",
+"The thyroid can be balanced.":"Tarczycę da się wyrównać.","A daily tablet and regular blood tests keep the hormone steady.":"Codzienna tabletka i regularne badania krwi utrzymują hormon na stałym poziomie.",
+"You know your body best.":"Najlepiej znasz swoje ciało.","Your notes turn “I feel off” into something a doctor can work with.":"Twoje notatki zamieniają „coś jest nie tak” w coś, z czym lekarz może pracować.",
+"This story can have a happy ending.":"Ta historia może mieć szczęśliwe zakończenie.","You made it to the end. Be gentle with yourself today.":"To już koniec. Daj sobie dziś trochę luzu.",
+"How was today?":"Jak minął dzień?","Rate each from 1 (low) to 5 (good). Every day can look different, and a few weeks show a pattern.":"Oceń każdą rzecz od 1 (słabo) do 5 (dobrze). Każdy dzień może być inny, a po kilku tygodniach widać wzorzec.",
+"Daily check-in":"Codzienny check-in","Daily check-ins":"Codzienne check-iny","Energy, mood, sleep and notes":"Energia, nastrój, sen i notatki","Medication":"Leki","When you started or changed it":"Kiedy zaczęto lub zmieniono lek",
+"Your entries from":"Twoje wpisy z","Last 7 days":"Ostatnie 7 dni","All time":"Cały czas","Your medication.":"Twoje leki.",
+"Note when you start, change or stop a medication. It shows up next to your check-ins and in the summary for your doctor.":"Zapisz, kiedy zaczynasz, zmieniasz albo odstawiasz lek. Pojawi się obok twoich check-inów i w podsumowaniu dla lekarza.",
+"Your thyroid in numbers.":"Twoja tarczyca w liczbach.","Built over the years.":"Budowane przez lata.","Find gluten-free places near you.":"Znajdź miejsca bez glutenu w pobliżu.","Track how you feel.":"Zapisuj, jak się czujesz.",
+"A short daily check-in, your medication and your lab results, side by side.":"Krótki codzienny check-in, leki i wyniki badań obok siebie.",
+"Choose both dates for the period.":"Wybierz obie daty okresu.","Note saved in this browser.":"Notatka zapisana w tej przeglądarce.","Saved in this browser.":"Zapisano w tej przeglądarce.","Your notes stay in this browser.":"Twoje notatki zostają w tej przeglądarce.",
+"Today’s note":"Notatka z dzisiaj","Plan and summary copied.":"Plan i podsumowanie skopiowane.","Copying isn’t allowed here. Use Print instead.":"Kopiowanie nie jest tu możliwe. Użyj drukowania.",
 "Back to the beginning":"Wróć na początek","Back to the home page":"Wróć na stronę główną","Close":"Zamknij","Hide the tip":"Ukryj podpowiedź","Show a tip":"Pokaż podpowiedź",
 "Prototype: accounts and data are kept only in this browser.":"Prototyp: konta i dane są przechowywane tylko w tej przeglądarce.",
 "Hi. I’m tired too. Scroll and I’ll walk you through it.":"Cześć. Ja też jestem zmęczona. Przewijaj, a cię oprowadzę.",
@@ -282,11 +298,15 @@ const U={};for(const k in T)U[k.toUpperCase()]=T[k].toUpperCase();
 const pl=(n,one,few,many)=>n===1?one:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?few:many;
 const t=s=>T[s]??U[s]??null;
 const P=[
+ [/^Found (\d+) mapped gluten-free places? in this area\.$/,m=>`Znaleziono ${m[1]} ${pl(+m[1],"miejsce","miejsca","miejsc")} bez glutenu w tym obszarze.`],
+ [/^Finding (.+)…$/,m=>`Szukam: ${m[1]}…`],[/^Searching around (.+)…$/,m=>`Szukam w okolicy: ${m[1]}…`],
+ [/^Check-in saved for (\d+) days \((.+)\)\.$/,m=>`Check-in zapisany na ${m[1]} dni (${m[2]}).`],[/^Check-in saved for (.+)\.$/,m=>`Check-in zapisany: ${m[1]}.`],[/^Save check-in for (.+)$/,m=>`Zapisz check-in z ${m[1]}`],
+ [/^(\d) of 3 let go$/,m=>`Odpuszczone: ${m[1]} z 3`],
  [/^\+ (\d+) more$/,m=>`+ ${m[1]} więcej`],
  [/^For my appointment(.*)$/,m=>"Na moją wizytę"+m[1]],
  [/^For your (.+)$/,m=>"Dla "+(DOCDAT[m[1]]||DOCDAT[m[1].toLowerCase()]||m[1])],
- [/^Stress averaged ([\d.]+) out of 5 in your recent logs\. Mention how it affects you\.$/,m=>`Stres: średnio ${m[1]} na 5 w ostatnich wpisach. Powiedz, jak na ciebie wpływa.`],
- [/^(.+) averaged ([\d.]+) out of 5 in your recent logs\. Mention it\.$/,m=>`${t(m[1])||m[1]}: średnio ${m[2]} na 5 w ostatnich wpisach. Wspomnij o tym.`],
+ [/^Stress averaged ([\d.]+) out of 5 in your recent check-ins\. Mention how it affects you\.$/,m=>`Stres: średnio ${m[1]} na 5 w ostatnich wpisach. Powiedz, jak na ciebie wpływa.`],
+ [/^(.+) averaged ([\d.]+) out of 5 in your recent check-ins\. Mention it\.$/,m=>`${t(m[1])||m[1]}: średnio ${m[2]} na 5 w ostatnich wpisach. Wspomnij o tym.`],
  [/^Your last (.+?) was (.+) \((.+?)\), (above|below) the lab’s range\. Ask what it means for you\.$/,m=>`Ostatni wynik ${t(m[1])||m[1]}: ${m[2]} (${m[3]}), ${m[4]==="above"?"powyżej":"poniżej"} zakresu laboratorium. Zapytaj, co to dla ciebie znaczy.`],
  [/^You noted on (.+?): “([\s\S]*)”$/,m=>`Twoja notatka z ${m[1]}: „${m[2]}”`],
  [/^You started (.+) on (.+?)\. Say how it has been since\.$/,m=>`${m[2]} zaczęto ${m[1]}. Powiedz, jak jest od tego czasu.`],
@@ -314,7 +334,9 @@ function tr(s){
   if(r==null)for(const [re,f] of P){const m=n.match(re);if(m){const v=f(m);if(v!=null){r=v;break;}}}
   if(r==null&&n.includes(" · ")){const parts=n.split(" · ");let hit=false;const out=parts.map(p=>{const v=t(p)??trP(p);if(v!=null){hit=true;return v;}return p;});if(hit)r=out.join(" · ");}
   if(r==null&&SUBS.some(([a])=>n.includes(a))){r=n;SUBS.forEach(([a,b])=>{r=r.split(a).join(b);});}
+  if(r==null&&/\d\.\d/.test(n))r=n;
   if(r==null)return null;
+  r=r.replace(/(\d)\.(\d)/g,"$1,$2");
   const lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0];
   return lead+r+trail;
 }

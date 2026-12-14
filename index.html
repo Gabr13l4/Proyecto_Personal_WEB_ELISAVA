@@ -12,11 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261209-cal2">
+  <link rel="stylesheet" href="style.css?v=20261214-answer">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="i18n.js?v=20261209-cal2"></script>
-  <script src="script.js?v=20261209-cal2" defer></script>
+  <script src="i18n.js?v=20261214-answer"></script>
+  <script src="script.js?v=20261214-answer" defer></script>
 </head>
 <body>
   <main>
@@ -38,10 +38,9 @@
           <li class="menu-item has-sub is-hashi"><a class="menu-link" href="#hashimoto"><span class="menu-dot" aria-hidden="true"></span>Hashimoto’s <span class="menu-caret" aria-hidden="true">▾</span></a>
             <ul class="menu-sub" aria-label="Hashimoto’s"><li class="menu-sub-head" aria-hidden="true">02 · HASHIMOTO’S</li>
               <li><a href="#thyroid-band"><b>What is Hashimoto’s?</b><small>Animated thyroid and hormone</small></a></li>
-              <li><a href="#hashimoto-tools" data-tool="tracker"><b>Mind-body tracker</b><small>Daily check-in and wellbeing log</small></a></li>
-              <li><a href="#hashimoto-tools" data-tool="routine"><b>Medication &amp; meals</b><small>Medication periods and timing</small></a></li>
+              <li><a href="#hashimoto-tools" data-tool="tracker"><b>Daily check-in</b><small>Energy, mood, sleep and notes</small></a></li>
+              <li><a href="#hashimoto-tools" data-tool="routine"><b>Medication</b><small>When you started or changed it</small></a></li>
               <li><a href="#hashimoto-tools" data-tool="labs"><b>Lab results</b><small>TSH, T4, antibodies over time</small></a></li>
-              <li><a href="#period-summary" data-summary="1"><b>Summary for my doctor</b><small>Print or copy your chosen period</small></a></li>
             </ul></li>
           <li class="menu-item has-sub is-common"><a class="menu-link" href="#in-common"><span class="menu-dot" aria-hidden="true"></span>In Common <span class="menu-caret" aria-hidden="true">▾</span></a>
             <ul class="menu-sub menu-sub-right" aria-label="In Common"><li class="menu-sub-head" aria-hidden="true">03 · IN COMMON</li>
@@ -63,14 +62,17 @@
         <p class="eyebrow"><span class="eyebrow-dot"></span> CELIAC DISEASE · HASHIMOTO’S · GLUTEN</p>
         <p class="lede">In Common is a website for people living with celiac disease and Hashimoto’s. The two often come together: one reacts to gluten in the gut, the other slowly affects the thyroid.</p>
         <p class="lede lede-2">Here you can learn how they are linked, find gluten-free places, track symptoms and medication, and bring a clear summary to your doctor.</p>
+        <p class="hero-claim"><span class="hc-label">WHAT THIS SITE SAYS</span><span class="hc-text">How you feel is evidence.</span></p>
         <div class="hero-links"><a class="text-link" href="#villi-band">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
       </div>
 
     </section>
 
-    <footer class="hero-footer hero-footer-question">
-      <span class="hq-label">THE QUESTION</span>
-      <p class="hq-text">How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p>
+    <footer class="hero-footer hero-footer-question hero-footer-split">
+      <div class="hq-col"><span class="hq-label">THE QUESTION</span>
+      <p class="hq-text">How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p></div>
+      <div class="hq-col hq-position"><span class="hq-label">THE POSITION</span>
+      <p class="hq-text"><b>You can’t see either of them.</b> Both are invisible and most often affect women, whose tiredness is easily written off as stress. Writing down how you feel, day by day, is how you get taken seriously.</p></div>
     </footer>
   </section>
 
@@ -78,7 +80,7 @@
     <div class="story-wrap">
       <div class="story-heading">
         <p class="story-kicker"><span class="eyebrow-dot"></span> 00 / WHERE THIS COMES FROM</p>
-        <h2 id="story-title">Built<br><em>over the years.</em></h2>
+        <h2 id="story-title">Built over the years.</h2>
         <p class="story-lede">In Common grew out of years of living with celiac disease and Hashimoto’s. These are a few moments from that story. Hover or tap a card to open it.</p>
       </div>
       <div class="story-timeline">
@@ -161,7 +163,7 @@
         <p class="explain-caption" id="absorb-caption">Tall, finger-like villi give food and medicine a large surface to pass through.</p></div>
       </div>
     </div>
-    <div class="celiac-heading"><div><h2 id="celiac-title">Find your next<br><em>gluten-free place.</em><span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
+    <div class="celiac-heading"><div><h2 id="celiac-title">Find gluten-free places near you.<span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
     <div class="celiac-discovery gf-discovery" id="gf-map">
       <div class="map-panel gf-map-panel">
         <div class="map-toolbar"><div><span class="map-status-dot"></span><span>LIVE MAP</span></div><span class="map-demo-label">WORLD MAP</span></div>
@@ -292,39 +294,40 @@
       </div>
       <div class="tools-heading">
         <div>
-          <h2 id="tools-title">Make room for<br><em>your patterns.</em><span class="funky-star star-lavender" aria-hidden="true">✳</span></h2>
+          <h2 id="tools-title">Track how you feel.<span class="funky-star star-lavender" aria-hidden="true">✳</span></h2>
         </div>
-        <p class="tools-lede">Take a quick check-in, jot down what stands out, or explore practical questions for your next conversation.</p>
+        <p class="tools-lede">A short daily check-in, your medication and your lab results, side by side.</p>
       </div>
       <button class="voice-note is-dark" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
 
       <div class="period-bar" id="hashimoto-tools" role="group" aria-label="Choose the time period to look at">
-        <span class="period-label">Showing</span>
+        <span class="period-label">Your entries from</span>
         <div class="period-options">
-          <button class="period-btn" type="button" data-period="7" aria-pressed="false">7 days</button>
+          <button class="period-btn" type="button" data-period="7" aria-pressed="false">Last 7 days</button>
           <button class="period-btn is-active" type="button" data-period="30" aria-pressed="true">30 days</button>
           <button class="period-btn" type="button" data-period="90" aria-pressed="false">3 months</button>
-          <button class="period-btn" type="button" data-period="all" aria-pressed="false">All</button>
+          <button class="period-btn" type="button" data-period="all" aria-pressed="false">All time</button>
           <button class="period-btn" type="button" data-period="custom" aria-pressed="false">Custom</button>
         </div>
         <span class="period-custom" id="period-custom" hidden><input type="date" id="period-from" aria-label="Period start"><span aria-hidden="true">–</span><input type="date" id="period-to" aria-label="Period end"></span>
         <span class="period-range" id="period-range" aria-live="polite"></span>
-        <button class="period-summary-btn" type="button" id="open-summary" aria-expanded="false" aria-controls="period-summary">Summary for my doctor <span aria-hidden="true">↗</span></button>
+        <button class="period-summary-btn" type="button" id="open-summary" style="display:none" tabindex="-1" aria-expanded="false" aria-controls="period-summary">Summary for my doctor <span aria-hidden="true">↗</span></button>
       </div>
 
       <div class="tool-tabs" role="tablist" aria-label="Choose a daily support tool">
-        <button class="tool-tab is-selected" id="tab-tracker" type="button" role="tab" aria-selected="true" aria-controls="panel-tracker" data-tool="tracker"><span>01</span> Mind-body tracker <b aria-hidden="true">↗</b></button>
-        <button class="tool-tab" id="tab-routine" type="button" role="tab" aria-selected="false" aria-controls="panel-routine" data-tool="routine"><span>02</span> Medication & meals <b aria-hidden="true">↗</b></button>
+        <button class="tool-tab is-selected" id="tab-tracker" type="button" role="tab" aria-selected="true" aria-controls="panel-tracker" data-tool="tracker"><span>01</span> Daily check-in <b aria-hidden="true">↗</b></button>
+        <button class="tool-tab" id="tab-routine" type="button" role="tab" aria-selected="false" aria-controls="panel-routine" data-tool="routine"><span>02</span> Medication <b aria-hidden="true">↗</b></button>
         <button class="tool-tab" id="tab-labs" type="button" role="tab" aria-selected="false" aria-controls="panel-labs" data-tool="labs"><span>03</span> Lab results <b aria-hidden="true">↗</b></button>
       </div>
 
       <div class="tool-panel zipper-panel" id="panel-tracker" role="tabpanel" aria-labelledby="tab-tracker" data-panel="tracker">
-        <div class="zipper-intro"><span class="panel-icon tracker-icon" aria-hidden="true">✳</span><p class="panel-overline">A 30-SECOND CHECK-IN</p><h3>Where are you,<br>right now?</h3><p>Move the sliders and let the zipper bring your feelings together. Every day can look different.</p><div class="panel-note"><span>✧</span> A snapshot for you, not a diagnosis.</div></div>
+        <div class="zipper-intro"><span class="panel-icon tracker-icon" aria-hidden="true">✳</span><p class="panel-overline">A 30-SECOND CHECK-IN</p><h3>How was today?</h3><p>Rate each from 1 (low) to 5 (good). Every day can look different, and a few weeks show a pattern.</p><div class="panel-note"><span>✧</span> A snapshot for you, not a diagnosis.</div></div>
         <div class="zipper-form">
           <label class="zipper-row" for="energy-range"><span>Energy</span><input id="energy-range" type="range" min="1" max="5" value="3"><output for="energy-range">3</output></label>
-          <label class="zipper-row" for="weather-range"><span>Inner weather</span><input id="weather-range" type="range" min="1" max="5" value="3"><output for="weather-range">3</output></label>
-          <label class="zipper-row" for="lightness-range"><span>Lightness</span><input id="lightness-range" type="range" min="1" max="5" value="3"><output for="lightness-range">3</output></label>
-          <label class="zipper-row" for="connection-range"><span>Connection</span><input id="connection-range" type="range" min="1" max="5" value="3"><output for="connection-range">3</output></label>
+          <label class="zipper-row" for="mood-range"><span>Mood</span><input id="mood-range" type="range" min="1" max="5" value="3"><output for="mood-range">3</output></label>
+          <label class="zipper-row" for="sleep-range"><span>Sleep</span><input id="sleep-range" type="range" min="1" max="5" value="3"><output for="sleep-range">3</output></label>
+          <label class="zipper-row" for="focus-range"><span>Focus</span><input id="focus-range" type="range" min="1" max="5" value="3"><output for="focus-range">3</output></label>
+          <label class="zipper-row" for="digestion-range"><span>Digestion</span><input id="digestion-range" type="range" min="1" max="5" value="3"><output for="digestion-range">3</output></label>
           <div class="zipper-zip" aria-label="Your feelings coming together"><span class="zipper-tooth">✦</span><span class="zipper-tooth">☁</span><span class="zipper-tooth">◡</span><span class="zipper-tooth">✧</span><span class="zipper-tooth">♡</span><span class="zipper-pull" id="zipper-pull" aria-hidden="true">↓</span></div>
           <p class="zipper-reading" id="zipper-reading" aria-live="polite">You’re finding your balance.</p><div class="span-pick" data-scope="checkin"><span class="span-pick-label">Save this check-in for</span><label><input type="radio" name="checkin-span" value="day" checked> one day</label><label><input type="radio" name="checkin-span" value="range"> a period</label><span class="span-dates" hidden><input type="date" class="span-from" aria-label="Period start"><span aria-hidden="true">–</span><input type="date" class="span-to" aria-label="Period end"></span></div>
           <div class="zipper-save"><button class="action-button" type="button" id="save-checkin">Save today’s check-in <span aria-hidden="true">↗</span></button><p id="tracker-feedback" aria-live="polite">Your notes stay in this browser.</p></div>
@@ -334,16 +337,16 @@
       </div>
 
       <div class="tool-panel med-panel" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" data-panel="routine" hidden>
-        <div class="zipper-intro"><span class="panel-icon routine-icon" aria-hidden="true">◷</span><p class="panel-overline">YOUR ROUTINE, YOUR TIMING</p><h3>Keep the whole<br>picture together.</h3><p>Log a medication period and a daily check-in to notice what you may want to discuss with your care team.</p><div class="panel-note"><span>✧</span> This journal does not recommend or change medication.</div></div>
+        <div class="zipper-intro"><span class="panel-icon routine-icon" aria-hidden="true">◷</span><p class="panel-overline">YOUR ROUTINE, YOUR TIMING</p><h3>Your medication.</h3><p>Note when you start, change or stop a medication. It shows up next to your check-ins and in the summary for your doctor.</p><div class="panel-note"><span>✧</span> This journal does not recommend or change medication.</div></div>
         <form class="med-form" id="routine-form"><h3>Medication period</h3><label>Medication name<input id="med-name" type="text" placeholder="Name from your prescription" required></label><div class="med-date-fields"><label>Started<input id="med-start" type="date" required></label><label>Ended (optional)<input id="med-end" type="date"></label></div><label>Dose / unit<input id="med-dose" type="text" placeholder="As prescribed"></label><fieldset class="med-days"><legend>Days taken</legend><label><input type="checkbox" name="med-day" value="Mon" checked> Mon</label><label><input type="checkbox" name="med-day" value="Tue" checked> Tue</label><label><input type="checkbox" name="med-day" value="Wed" checked> Wed</label><label><input type="checkbox" name="med-day" value="Thu" checked> Thu</label><label><input type="checkbox" name="med-day" value="Fri" checked> Fri</label><label><input type="checkbox" name="med-day" value="Sat" checked> Sat</label><label><input type="checkbox" name="med-day" value="Sun" checked> Sun</label></fieldset><label>Questions or notes<textarea id="med-question" rows="3" placeholder="Anything to bring up at your next appointment?"></textarea></label><input id="med-time" type="hidden" value="07:00"><input id="meal-time" type="hidden" value="08:00"><button class="action-button" type="submit">Save medication period <span aria-hidden="true">↗</span></button><p id="routine-feedback" aria-live="polite"></p></form>
-        <div class="med-scores"><h4>Daily wellbeing check-in</h4><p>Record how the day felt alongside your routine.</p><div class="med-score-grid"><label>Mood<input id="mood-score" type="range" min="1" max="5" value="3"><output for="mood-score">3</output></label><label>Energy<input id="energy-score" type="range" min="1" max="5" value="3"><output for="energy-score">3</output></label><label>Sleep<input id="sleep-score" type="range" min="1" max="5" value="3"><output for="sleep-score">3</output></label><label>Focus<input id="focus-score" type="range" min="1" max="5" value="3"><output for="focus-score">3</output></label><label>Digestion<input id="digestion-score" type="range" min="1" max="5" value="3"><output for="digestion-score">3</output></label><label>Stress<input id="stress-score" type="range" min="1" max="5" value="3"><output for="stress-score">3</output></label></div><label class="med-note-label">Daily note<textarea id="med-daily-note" rows="2" placeholder="Optional note about today"></textarea></label><div class="span-pick" data-scope="wellbeing"><span class="span-pick-label">Save this log for</span><label><input type="radio" name="wellbeing-span" value="day" checked> one day</label><label><input type="radio" name="wellbeing-span" value="range"> a period</label><span class="span-dates" hidden><input type="date" class="span-from" aria-label="Period start"><span aria-hidden="true">–</span><input type="date" class="span-to" aria-label="Period end"></span></div><button class="action-button" type="button" id="save-med-day">Save today’s log <span aria-hidden="true">↗</span></button><p id="med-day-feedback" aria-live="polite"></p><div class="wellbeing-history-wrap"><h4>Saved daily logs</h4><div id="wellbeing-history" class="wellbeing-history" aria-live="polite"></div></div></div><div class="med-history"><h4>Medication timeline</h4><div class="med-history-list" id="med-history-list"></div></div>
+        <div class="med-scores" style="display:none" aria-hidden="true"><h4>Daily wellbeing check-in</h4><p>Record how the day felt alongside your routine.</p><div class="med-score-grid"><label>Mood<input id="mood-score" type="range" min="1" max="5" value="3"><output for="mood-score">3</output></label><label>Energy<input id="energy-score" type="range" min="1" max="5" value="3"><output for="energy-score">3</output></label><label>Sleep<input id="sleep-score" type="range" min="1" max="5" value="3"><output for="sleep-score">3</output></label><label>Focus<input id="focus-score" type="range" min="1" max="5" value="3"><output for="focus-score">3</output></label><label>Digestion<input id="digestion-score" type="range" min="1" max="5" value="3"><output for="digestion-score">3</output></label><label>Stress<input id="stress-score" type="range" min="1" max="5" value="3"><output for="stress-score">3</output></label></div><label class="med-note-label">Daily note<textarea id="med-daily-note" rows="2" placeholder="Optional note about today"></textarea></label><div class="span-pick" data-scope="wellbeing"><span class="span-pick-label">Save this log for</span><label><input type="radio" name="wellbeing-span" value="day" checked> one day</label><label><input type="radio" name="wellbeing-span" value="range"> a period</label><span class="span-dates" hidden><input type="date" class="span-from" aria-label="Period start"><span aria-hidden="true">–</span><input type="date" class="span-to" aria-label="Period end"></span></div><button class="action-button" type="button" id="save-med-day">Save today’s log <span aria-hidden="true">↗</span></button><p id="med-day-feedback" aria-live="polite"></p><div class="wellbeing-history-wrap"><h4>Saved daily logs</h4><div id="wellbeing-history" class="wellbeing-history" aria-live="polite"></div></div></div><div class="med-history"><h4>Medication timeline</h4><div class="med-history-list" id="med-history-list"></div></div>
       </div>
 
       <div class="tool-panel labs-panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs" data-panel="labs" hidden>
         <div class="panel-intro">
           <span class="panel-icon labs-icon" aria-hidden="true">◒</span>
           <p class="panel-overline">YOUR NUMBERS, OVER TIME</p>
-          <h3>See your thyroid<br>story in numbers.</h3>
+          <h3>Your thyroid in numbers.</h3>
           <p>Log your blood test results and watch how they change between appointments. Thyroid numbers make more sense as a line than as a single result.</p>
           <div class="panel-note"><span>✧</span> Reference ranges differ between labs. Add the range printed on your own result.</div>
         </div>
@@ -467,7 +470,30 @@
           <details class="planner-history" id="plan-history"><summary>Past visits (<span class="ph-count">0</span>)</summary><div class="ph-list"></div></details>
         </section>
       </div>
-      <a class="back-to-top" href="#top"><span aria-hidden="true">↑</span> Back to the beginning</a>
+    </div>
+  </section>
+  <section class="outro" id="outro" aria-labelledby="outro-title">
+    <span class="outro-star os-a" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L61.5 36.5 L96 37.8 L68.8 59 L78.4 92 L50 72.6 L21.6 92 L31.2 59 L4 37.8 L38.5 36.5Z" fill="#ff8552" stroke="#ff8552" stroke-width="6" stroke-linejoin="round"/></svg></span>
+    <span class="outro-star os-b" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 3 C55 33 66 44 97 50 C66 56 55 67 50 97 C45 67 34 56 3 50 C34 44 45 33 50 3Z" fill="#b9a4ff"/></svg></span>
+    <span class="outro-star os-c" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 3 C55 33 66 44 97 50 C66 56 55 67 50 97 C45 67 34 56 3 50 C34 44 45 33 50 3Z" fill="#8765dd"/></svg></span>
+    <span class="outro-star os-d" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 3 C55 33 66 44 97 50 C66 56 55 67 50 97 C45 67 34 56 3 50 C34 44 45 33 50 3Z" fill="#ff8552"/></svg></span>
+    <div class="outro-inner">
+      <p class="outro-kicker">TO SUM IT UP</p>
+      <h2 id="outro-title">It gets <span>lighter.</span></h2>
+      <p class="outro-lede">Celiac disease and Hashimoto’s often arrive together, and at the start it can feel like a lot. But both are well understood, and both can be managed. Most people feel a real difference once the gut heals and the thyroid dose is right.</p>
+      <ol class="outro-points">
+        <li><button type="button" class="outro-card" aria-pressed="false"><span class="oc-in"><span class="oc-face oc-front"><span class="oc-kicker">FEELS HEAVY</span><span class="oc-worry">Gluten is everywhere.</span><span class="oc-go">Tap to let it go <span aria-hidden="true">↑</span></span></span><span class="oc-face oc-back"><span class="oc-num">01</span><b>The gut heals.</b><span class="oc-text">On a gluten-free diet the villi grow back, and food and medicine are absorbed again.</span></span></span></button></li>
+        <li><button type="button" class="outro-card" aria-pressed="false"><span class="oc-in"><span class="oc-face oc-front"><span class="oc-kicker">FEELS HEAVY</span><span class="oc-worry">My numbers keep changing.</span><span class="oc-go">Tap to let it go <span aria-hidden="true">↑</span></span></span><span class="oc-face oc-back"><span class="oc-num">02</span><b>The thyroid can be balanced.</b><span class="oc-text">A daily tablet and regular blood tests keep the hormone steady.</span></span></span></button></li>
+        <li><button type="button" class="outro-card" aria-pressed="false"><span class="oc-in"><span class="oc-face oc-front"><span class="oc-kicker">FEELS HEAVY</span><span class="oc-worry">Nobody sees how tired I am.</span><span class="oc-go">Tap to let it go <span aria-hidden="true">↑</span></span></span><span class="oc-face oc-back"><span class="oc-num">03</span><b>You know your body best.</b><span class="oc-text">Your notes turn “I feel off” into something a doctor can work with.</span></span></span></button></li>
+      </ol>
+      <p class="outro-count" aria-live="polite">0 of 3 let go</p>
+      <p class="outro-sign" hidden>This story can have a happy ending.</p>
+      <div class="outro-answer">
+        <div class="oa-card oa-q"><span class="oa-label">WE ASKED</span><p>How can one place connect celiac disease and Hashimoto’s, so food, symptoms and medication feel simpler?</p></div>
+        <span class="oa-arrow" aria-hidden="true">→</span>
+        <div class="oa-card oa-a"><span class="oa-label">OUR ANSWER</span><p>By keeping food, symptoms, medication and your own record together. Because you can’t see either of them, and <b>how you feel is evidence.</b></p></div>
+      </div>
+      <a class="back-to-top outro-top" href="#top"><span aria-hidden="true">↑</span> Back to the beginning</a>
     </div>
   </section>
   </main>

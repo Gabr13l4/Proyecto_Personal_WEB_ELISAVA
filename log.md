@@ -709,3 +709,67 @@ The static "For my appointment" checklist did the same for everyone and used non
 - Clicking a day still opens that day's note and check-in.
 - Polish labels have been added in `i18n.js`.
 - The calendar arrows are now small, borderless chevrons next to each other on the right, with the month name on the left.
+
+## 2026-12-09: One check-in, summary inside the planner, clearer Hashimoto tools
+
+- **One daily check-in.**
+  - The old "Mind-body tracker" (Energy, Inner weather, Lightness, Connection) and the separate "Daily wellbeing check-in" in the medication tab are now a single check-in.
+  - It has 5 plain sliders: Energy, Mood, Sleep, Focus, Digestion.
+  - The heading reads "How was today?" with a 1 (low) – 5 (good) hint.
+- **Existing data is migrated when the page loads:**
+  - an old wellbeing log fills the same day's check-in;
+  - "Inner weather" becomes Mood, and the other two old sliders had no match;
+  - notes are combined;
+  - the old data stays stored as it was.
+- **Planner.**
+  - It reads the merged check-ins ("in your recent check-ins").
+  - The save button follows the chosen day ("Save check-in for Dec 3").
+  - A day you only open no longer counts as a check-in with default 3s.
+- **Summary for my doctor.**
+  - It now lives only in the planner. "Print with my summary" and "Copy" include a summary from the last saved visit, or the last 3 months, until today.
+  - The summary button and its menu item are gone.
+- **Tabs.**
+  - The tabs are now "Daily check-in", "Medication" and "Lab results".
+  - The medication tab only holds medication periods and the timeline.
+  - The period bar reads "Your entries from: Last 7 days / 30 days / 3 months / All time / Custom".
+- **Headings.**
+  - The two-line heading with coloured italics is kept only on the landing page and in "Living with both".
+  - The others are now one plain line: "Built over the years.", "Find gluten-free places near you.", "Track how you feel.", "How was today?", "Your medication.", "Your thyroid in numbers."
+- **Map.**
+  - When OpenStreetMap is overloaded it sometimes sends an error page instead of data, and the page used to show the raw error.
+  - It now shows "The map service is busy…".
+  - All map messages are translated to Polish.
+- **Polish.**
+  - Numbers use decimal commas (2,0; 5,6 mIU/L).
+  - All new texts are translated.
+- Cache-bust version: `20261209-merge`.
+
+## 2026-12-09: Closing section
+
+- A new last section, "It gets lighter.", sits on a light peach background (#ffece3), with a slanted top edge and cut-out stars, using only existing colours.
+- It contains:
+  - a short positive takeaway;
+  - three tilted paper cards: The gut heals / The thyroid can be balanced / You know your body best;
+  - a sign-off, "Take it one day at a time.", and the "Back to the beginning" link.
+- The guide has a last tip for it.
+- Polish texts have been added.
+- **Interactive ending ("let it go").**
+  - The three cards start dark, each with a worry ("Gluten is everywhere.", "My numbers keep changing.", "Nobody sees how tired I am.") and the hint "Tap to let it go ↑".
+  - Tapping a card flips it to its light, reassuring side, a cut-out star floats up, the word "lighter." lifts and tilts a little, and the section background warms from soft lavender to peach.
+  - A counter shows "1 of 3 let go"; after all three, the sign-off fades in.
+  - Tapping a card again turns it back.
+  - With reduced motion turned on in the system, the movement is skipped.
+- The closing line is now "Every small step makes it a little lighter." (PL: "Każdy mały krok sprawia, że jest trochę lżej.").
+- The closing line is now "This story can have a happy ending." (PL: "Ta historia może mieć szczęśliwe zakończenie.").
+
+## 2026-12-14: Critical position on the landing
+
+- The landing now takes a position, not only explains. A cut-out coral claim "How you feel is evidence." (label "What this site says") sits under the intro.
+- The hero footer is split into "The question" (research question) and "The position": both conditions are invisible and most often affect women, whose tiredness is written off as stress; writing down how you feel is how you get taken seriously.
+- Polish translations added.
+
+## 2026-12-14: Conclusions made more visible
+
+- On the landing, "The question" and "The position" are now cut-out cards: a dashed question card and a paper position card with a coral hard shadow and a large "You can't see either of them."
+- At the end of the page (under the "It gets lighter." cards) the conclusion returns as "We asked" → "Our answer", ending with a large "how you feel is evidence."
+- Polish: "Pytanie" / "Odpowiedź".

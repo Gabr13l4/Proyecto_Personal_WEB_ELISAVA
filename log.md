@@ -798,3 +798,13 @@ The static "For my appointment" checklist did the same for everyone and used non
 - Scenes: "In your body" (a person with the thyroid on the neck, the pituitary, brain fog, low energy, immune cells, heart and a side view with the Adam's apple) and "Lab & pharmacy" (TSH, FT4 and FT3 tubes, TPO and Tg antibodies, levothyroxine, empty stomach, 6–8 week recheck).
 - 15 terms in three groups: Body & thyroid, Tests, Medication. Polish translations added. Linked from Learn → Hashimoto's → Glossary.
 - New files `hg.js` and `hg.css`.
+
+## 2026-12-15: My story, written
+
+- The "Story coming soon" placeholders are replaced with my own story, in English with a Polish version.
+- Six moments instead of five, in the order they happened: Before the names, Hashimoto's named, Celiac named, Finding the dose, A 180-degree change, Why In Common. "Living with both" was split into medication and diet.
+- Cards are slightly wider and grow with their text, so nothing is cut off on phones. Screen readers now read the story text too.
+
+## 2026-12-15: Personal notes by the tools
+
+- The "From my experience" notes by the gluten-free map and by "Track how you feel" now hold my own words, in English with a Polish version. The notes grow to fit the text.

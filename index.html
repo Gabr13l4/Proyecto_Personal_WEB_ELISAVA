@@ -12,16 +12,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261214-hg">
+  <link rel="stylesheet" href="style.css?v=20261215-notes">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="i18n.js?v=20261214-hg"></script>
-  <script src="views.js?v=20261214-hg" defer></script>
-  <script src="script.js?v=20261214-hg" defer></script>
-  <link rel="stylesheet" href="hg.css?v=20261214-hg">
-  <script src="hg.js?v=20261214-hg" defer></script>
-  <link rel="stylesheet" href="mood.css?v=20261214-hg">
-  <script src="mood.js?v=20261214-hg" defer></script>
+  <script src="i18n.js?v=20261215-notes"></script>
+  <script src="views.js?v=20261215-notes" defer></script>
+  <script src="script.js?v=20261215-notes" defer></script>
+  <link rel="stylesheet" href="hg.css?v=20261215-notes">
+  <script src="hg.js?v=20261215-notes" defer></script>
+  <link rel="stylesheet" href="mood.css?v=20261215-notes">
+  <script src="mood.js?v=20261215-notes" defer></script>
 </head>
 <body>
   <main>
@@ -104,42 +104,50 @@
         <span class="story-motif motif-wheat" aria-hidden="true">gluten</span>
         <ol class="story-steps">
         <li class="story-step is-left">
-          <button class="story-card" type="button" aria-expanded="false" aria-label="Moment 01: Before the names. Reveal the story">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="Before the names" aria-describedby="story-text-1">
             <span class="story-inner">
               <span class="story-face story-front"><span class="story-num">01</span><span class="story-kicker">THE FIRST SIGNS</span><span class="story-title">Before the names</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
-              <span class="story-face story-back"><span class="story-kicker">MOMENT 01 · YEAR ____</span><span class="story-placeholder" aria-hidden="true"><i></i><i></i><i></i><i class="short"></i></span><span class="story-empty">Story coming soon</span></span>
+              <span class="story-face story-back"><span class="story-kicker">AGE 8–9</span><span class="story-text" id="story-text-1">It started with my cholesterol, far too high for a child of eight or nine. I wasn’t growing. My skin was pale, and dry on my elbows and hands. I was always cold, and much more tired than I should have been.</span></span>
             </span>
           </button>
         </li>
         <li class="story-step is-right">
-          <button class="story-card" type="button" aria-expanded="false" aria-label="Moment 02: Celiac, named. Reveal the story">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="Hashimoto’s, named" aria-describedby="story-text-2">
             <span class="story-inner">
-              <span class="story-face story-front"><span class="story-num">02</span><span class="story-kicker">A DIAGNOSIS</span><span class="story-title">Celiac, named</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
-              <span class="story-face story-back"><span class="story-kicker">MOMENT 02 · YEAR ____</span><span class="story-placeholder" aria-hidden="true"><i></i><i></i><i></i><i class="short"></i></span><span class="story-empty">Story coming soon</span></span>
+              <span class="story-face story-front"><span class="story-num">02</span><span class="story-kicker">A DIAGNOSIS</span><span class="story-title">Hashimoto’s, named</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
+              <span class="story-face story-back"><span class="story-kicker">MY TSH WAS AROUND 500</span><span class="story-text" id="story-text-2">We began the tests with my thyroid, and Hashimoto’s came up first. My TSH was around 500. Luckily we found a good doctor, who wanted to check for celiac disease straight away, because the two often go together.</span></span>
             </span>
           </button>
         </li>
         <li class="story-step is-left">
-          <button class="story-card" type="button" aria-expanded="false" aria-label="Moment 03: Hashimoto’s, named. Reveal the story">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="Celiac, named" aria-describedby="story-text-3">
             <span class="story-inner">
-              <span class="story-face story-front"><span class="story-num">03</span><span class="story-kicker">A SECOND DIAGNOSIS</span><span class="story-title">Hashimoto’s, named</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
-              <span class="story-face story-back"><span class="story-kicker">MOMENT 03 · YEAR ____</span><span class="story-placeholder" aria-hidden="true"><i></i><i></i><i></i><i class="short"></i></span><span class="story-empty">Story coming soon</span></span>
+              <span class="story-face story-front"><span class="story-num">03</span><span class="story-kicker">A SECOND DIAGNOSIS</span><span class="story-title">Celiac, named</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
+              <span class="story-face story-back"><span class="story-kicker">8 DAYS IN HOSPITAL</span><span class="story-text" id="story-text-3">I spent eight days in hospital, being tested for both. The doctors were surprised that with a TSH that high I could still walk, exercise and take anything in. By the end of my stay, they had found everything.</span></span>
             </span>
           </button>
         </li>
         <li class="story-step is-right">
-          <button class="story-card" type="button" aria-expanded="false" aria-label="Moment 04: Living with both. Reveal the story">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="Finding the dose" aria-describedby="story-text-4">
             <span class="story-inner">
-              <span class="story-face story-front"><span class="story-num">04</span><span class="story-kicker">EVERYDAY LIFE</span><span class="story-title">Living with both</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
-              <span class="story-face story-back"><span class="story-kicker">MOMENT 04 · YEAR ____</span><span class="story-placeholder" aria-hidden="true"><i></i><i></i><i></i><i class="short"></i></span><span class="story-empty">Story coming soon</span></span>
+              <span class="story-face story-front"><span class="story-num">04</span><span class="story-kicker">THE MEDICATION</span><span class="story-title">Finding the dose</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
+              <span class="story-face story-back"><span class="story-kicker">CHECK-UP AFTER CHECK-UP</span><span class="story-text" id="story-text-4">Then we tried different doses and saw doctors often. Once my levels began to settle, it was one visit every three months. Since I stopped being a child, I go every six months.</span></span>
             </span>
           </button>
         </li>
         <li class="story-step is-left">
-          <button class="story-card" type="button" aria-expanded="false" aria-label="Moment 05: Why In Common. Reveal the story">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="A 180-degree change" aria-describedby="story-text-5">
             <span class="story-inner">
-              <span class="story-face story-front"><span class="story-num">05</span><span class="story-kicker">WHERE THIS BEGAN</span><span class="story-title">Why In Common</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
-              <span class="story-face story-back"><span class="story-kicker">MOMENT 05 · YEAR ____</span><span class="story-placeholder" aria-hidden="true"><i></i><i></i><i></i><i class="short"></i></span><span class="story-empty">Story coming soon</span></span>
+              <span class="story-face story-front"><span class="story-num">05</span><span class="story-kicker">THE DIET</span><span class="story-title">A 180-degree change</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
+              <span class="story-face story-back"><span class="story-kicker">LEARNING TO EAT AGAIN</span><span class="story-text" id="story-text-5">Celiac was hard at first. The food cost more, there was a lot to give up, and I was very young to turn my whole diet around. Sometimes I cheated and didn’t tell anyone I was eating gluten. As more people learned about it, it got easier, and there was more to choose from.</span></span>
+            </span>
+          </button>
+        </li>
+        <li class="story-step is-right">
+          <button class="story-card" type="button" aria-expanded="false" aria-label="Why In Common" aria-describedby="story-text-6">
+            <span class="story-inner">
+              <span class="story-face story-front"><span class="story-num">06</span><span class="story-kicker">WHERE THIS BEGAN</span><span class="story-title">Why In Common</span><span class="story-cue" aria-hidden="true">Hover to reveal ↗</span></span>
+              <span class="story-face story-back"><span class="story-kicker">TODAY</span><span class="story-text" id="story-text-6">I made this site from my own years of experience, to explain both conditions and to help people who struggle with the same things.</span></span>
             </span>
           </button>
         </li>
@@ -469,7 +477,7 @@
       </nav>
     </div>
     <div class="celiac-section hub-block" id="tools-map"><div class="celiac-wrap"><p class="celiac-eyebrow">01 / FOR CELIAC</p>
-    <div class="celiac-heading"><div><h2 id="celiac-title">Find gluten-free places near you.<span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
+    <div class="celiac-heading"><div><h2 id="celiac-title">Find gluten-free places near you.<span class="funky-star star-coral" aria-hidden="true">✦</span></h2></div><p>Choose a city, zoom in, and explore places tagged with gluten-free options around the world.</p></div><button class="voice-note has-text" type="button" aria-expanded="false" aria-label="From my experience. Reveal note" aria-describedby="voice-map"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-text" id="voice-map">Finding restaurants and products was always a struggle. Since I discovered tools that search for them, everything has become simpler and more enjoyable. Finding a restaurant for the evening no longer gets in the way of plans, mine or anyone else’s.</span></span></span></button>
     <div class="celiac-discovery gf-discovery" id="gf-map">
       <div class="map-panel gf-map-panel">
         <div class="map-toolbar"><div><span class="map-status-dot"></span><span>LIVE MAP</span></div><span class="map-demo-label">WORLD MAP</span></div>
@@ -500,7 +508,7 @@
         </div>
         <p class="tools-lede">A short daily check-in, your medication and your lab results, side by side.</p>
       </div>
-      <button class="voice-note is-dark" type="button" aria-expanded="false" aria-label="From my experience. Reveal note"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="story-placeholder" aria-hidden="true"><i></i><i class="short"></i></span></span></span></button>
+      <button class="voice-note has-text is-dark" type="button" aria-expanded="false" aria-label="From my experience. Reveal note" aria-describedby="voice-track"><span class="voice-inner"><span class="voice-face voice-front"><span class="voice-mark" aria-hidden="true">“</span><span><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-cue">A note from my own experience</span></span></span><span class="voice-face voice-back"><span class="voice-kicker">FROM MY EXPERIENCE</span><span class="voice-text" id="voice-track">For a long time, I couldn’t answer when doctors asked how I had felt over a certain period on a particular dose. Since I started writing it down and going by my notes, I can tell much better which doses worked best for me, and when.</span></span></span></button>
 
       <div class="period-bar" id="hashimoto-tools" role="group" aria-label="Choose the time period to look at">
         <span class="period-label">Your entries from</span>

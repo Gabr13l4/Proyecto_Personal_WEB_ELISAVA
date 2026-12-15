@@ -2474,3 +2474,19 @@ body[data-view="tools"] .hero>*:not(.topbar){display:none!important}
 @media(min-width:681px){.menu-item.is-learn{position:static}
   .menu-sub.learn-sub{left:auto;right:0;transform:translate(0,6px)}
   .menu-item.is-learn:hover>.learn-sub,.menu-item.is-learn:focus-within>.learn-sub,.menu-item.is-learn.is-open>.learn-sub{transform:none}}
+
+/* My story: real text on the cards, so they grow with it instead of a fixed height */
+.story-step:nth-child(6){grid-row:6}
+.story-card{height:auto;width:min(100%,400px)}
+.story-inner{display:grid;height:auto;min-height:210px}
+.story-face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.story-text{display:block;margin-top:12px;color:var(--c-paper);font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0;text-align:left}
+.story-back .story-kicker{padding-right:20px}
+@media(max-width:900px){.story-card{max-width:460px}}
+
+/* Personal notes with real text: the note grows to fit it */
+.voice-note.has-text{width:min(100%,620px);height:auto}
+.voice-note.has-text .voice-inner{display:grid;height:auto;min-height:80px}
+.voice-note.has-text .voice-face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.voice-note.has-text .voice-back{padding:18px 22px}
+.voice-text{display:block;margin-top:8px;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0}

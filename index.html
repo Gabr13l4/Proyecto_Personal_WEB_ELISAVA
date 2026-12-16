@@ -12,16 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=20261215-notes">
+  <link rel="stylesheet" href="style.css?v=20261216-one">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous" defer></script>
-  <script src="i18n.js?v=20261215-notes"></script>
-  <script src="views.js?v=20261215-notes" defer></script>
-  <script src="script.js?v=20261215-notes" defer></script>
-  <link rel="stylesheet" href="hg.css?v=20261215-notes">
-  <script src="hg.js?v=20261215-notes" defer></script>
-  <link rel="stylesheet" href="mood.css?v=20261215-notes">
-  <script src="mood.js?v=20261215-notes" defer></script>
+  <script src="script.js?v=20261216-one" defer></script>
 </head>
 <body>
   <main>
@@ -34,7 +28,7 @@
         <ul class="menu-list">
           <li class="menu-item is-home"><a class="menu-link" href="#top"><span class="menu-dot" aria-hidden="true"></span>Home</a></li>
           <li class="menu-item is-story"><a class="menu-link" href="#my-story"><span class="menu-dot" aria-hidden="true"></span>My story</a></li>
-          <li class="menu-item has-sub is-learn"><a class="menu-link" href="#villi-band"><span class="menu-dot" aria-hidden="true"></span>Learn <span class="menu-caret" aria-hidden="true">▾</span></a>
+          <li class="menu-item has-sub is-learn"><a class="menu-link" href="#learn"><span class="menu-dot" aria-hidden="true"></span>Learn <span class="menu-caret" aria-hidden="true">▾</span></a>
             <ul class="menu-sub learn-sub" aria-label="Learn">
               <li class="learn-col is-celiac"><a class="learn-head" href="#celiac"><i>01</i><b>Celiac disease</b></a>
                 <ul>
@@ -74,7 +68,7 @@
         <p class="lede">In Common is a website for people living with celiac disease and Hashimoto’s. The two often come together: one reacts to gluten in the gut, the other slowly affects the thyroid.</p>
         <p class="lede lede-2">Here you can learn how they are linked, find gluten-free places, track symptoms and medication, and bring a clear summary to your doctor.</p>
         <p class="hero-claim"><span class="hc-label">WHAT THIS SITE SAYS</span><span class="hc-text">How you feel is evidence.</span></p>
-        <div class="hero-links"><a class="text-link" href="#villi-band">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link tools-link" href="#tools">Open the tools <span aria-hidden="true">→</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-links"><a class="text-link" href="#in-common">Explore the connection <span aria-hidden="true">↓</span></a><a class="text-link tools-link" href="#tools">Open the tools <span aria-hidden="true">→</span></a><a class="text-link story-link" href="#my-story">Why I made this <span aria-hidden="true">↓</span></a></div>
       </div>
 
     </section>
@@ -156,7 +150,13 @@
     </div>
   </section>
 
-  <section class="celiac-section" id="celiac" aria-labelledby="celiac-title"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:16%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-1s">✦</span><span class="drift-star" style="--sx:28%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-2.23s">✦</span><span class="drift-star" style="--sx:2%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-3.46s">✦</span><span class="drift-star" style="--sx:93%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-4.6899999999999995s">✦</span><span class="drift-star" style="--sx:21%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-5.92s">✦</span><span class="drift-star" style="--sx:7%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-0.15000000000000036s">✦</span><span class="drift-star" style="--sx:81%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-1.379999999999999s">✦</span><span class="drift-star" style="--sx:40%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-2.6099999999999994s">✦</span><span class="drift-star" style="--sx:64%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-3.84s">✦</span></div>
+  <div class="topics" id="learn">
+    <div class="topic-bar"><div class="topic-tabs" role="tablist" aria-label="Choose a topic">
+      <button type="button" role="tab" class="topic-tab is-celiac" id="tab-celiac" data-topic="celiac" aria-controls="celiac" aria-selected="true"><i aria-hidden="true">01</i><b>Celiac disease</b></button>
+      <button type="button" role="tab" class="topic-tab is-hashi" id="tab-hashimoto" data-topic="hashimoto" aria-controls="hashimoto" aria-selected="false" tabindex="-1"><i aria-hidden="true">02</i><b>Hashimoto’s</b></button>
+      <button type="button" role="tab" class="topic-tab is-common" id="tab-in-common" data-topic="in-common" aria-controls="in-common" aria-selected="false" tabindex="-1"><i aria-hidden="true">03</i><b>In Common</b></button>
+    </div></div>
+  <section class="celiac-section" id="celiac" role="tabpanel" aria-labelledby="tab-celiac"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:16%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-1s">✦</span><span class="drift-star" style="--sx:28%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-2.23s">✦</span><span class="drift-star" style="--sx:2%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-3.46s">✦</span><span class="drift-star" style="--sx:93%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-4.6899999999999995s">✦</span><span class="drift-star" style="--sx:21%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-5.92s">✦</span><span class="drift-star" style="--sx:7%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-0.15000000000000036s">✦</span><span class="drift-star" style="--sx:81%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-1.379999999999999s">✦</span><span class="drift-star" style="--sx:40%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-2.6099999999999994s">✦</span><span class="drift-star" style="--sx:64%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-3.84s">✦</span></div>
   <div class="celiac-wrap">
     <p class="celiac-eyebrow">01 / CELIAC, IN CONTEXT</p>
     <div class="explain-band villi-band" id="villi-band" aria-labelledby="celiac-explain-title">
@@ -262,8 +262,9 @@
         <div class="gl-all-body" id="gl-all-body"></div>
       </details>
     </div>
+    <a class="topic-next" href="#hashimoto"><span>NEXT</span> Hashimoto’s <b aria-hidden="true">→</b></a>
   </div>
-</section>  <section class="tool-section" id="hashimoto" aria-labelledby="tools-title"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:25%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-2s">✦</span><span class="drift-star" style="--sx:37%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-3.23s">✦</span><span class="drift-star" style="--sx:11%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-4.46s">✦</span><span class="drift-star" style="--sx:4%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-5.6899999999999995s">✦</span><span class="drift-star" style="--sx:30%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-6.92s">✦</span><span class="drift-star" style="--sx:16%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-1.1500000000000004s">✦</span><span class="drift-star" style="--sx:90%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-2.379999999999999s">✦</span><span class="drift-star" style="--sx:49%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-3.6099999999999994s">✦</span><span class="drift-star" style="--sx:73%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-4.84s">✦</span></div>
+</section>  <section class="tool-section" id="hashimoto" role="tabpanel" aria-labelledby="tab-hashimoto"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:25%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-2s">✦</span><span class="drift-star" style="--sx:37%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-3.23s">✦</span><span class="drift-star" style="--sx:11%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-4.46s">✦</span><span class="drift-star" style="--sx:4%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-5.6899999999999995s">✦</span><span class="drift-star" style="--sx:30%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-6.92s">✦</span><span class="drift-star" style="--sx:16%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-1.1500000000000004s">✦</span><span class="drift-star" style="--sx:90%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-2.379999999999999s">✦</span><span class="drift-star" style="--sx:49%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-3.6099999999999994s">✦</span><span class="drift-star" style="--sx:73%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-4.84s">✦</span></div>
     <div class="tools-wrap">
       <p class="tools-eyebrow explain-eyebrow"><span></span> 02 / HASHIMOTO’S, IN CONTEXT</p>
       <div class="explain-band thyroid-band is-dark" id="thyroid-band" aria-labelledby="hashi-explain-title">
@@ -385,10 +386,10 @@
         </details>
       </div>
       <a class="to-tool" href="#tools-track"><span>TOOL</span> Track your check-ins, medication and lab results <b aria-hidden="true">→</b></a>
-      <a class="next-scroll-link" href="#in-common">Next: explore the overlap <span aria-hidden="true">↓</span></a>
+      <a class="topic-next" href="#in-common"><span>NEXT</span> In Common <b aria-hidden="true">→</b></a>
     </div>
   </section>
-  <section class="intersection-section" id="in-common" aria-labelledby="intersection-title"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:34%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-3s">✦</span><span class="drift-star" style="--sx:46%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-4.23s">✦</span><span class="drift-star" style="--sx:20%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-5.46s">✦</span><span class="drift-star" style="--sx:13%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-6.6899999999999995s">✦</span><span class="drift-star" style="--sx:39%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-0.9199999999999999s">✦</span><span class="drift-star" style="--sx:25%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-2.1500000000000004s">✦</span><span class="drift-star" style="--sx:1%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-3.379999999999999s">✦</span><span class="drift-star" style="--sx:58%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-4.609999999999999s">✦</span><span class="drift-star" style="--sx:82%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-5.84s">✦</span></div>
+  <section class="intersection-section" id="in-common" role="tabpanel" aria-labelledby="tab-in-common"><div class="drift-starfield" aria-hidden="true"><span class="drift-star" style="--sx:34%;--sy:16%;--ss:12px;--sd:7.2s;--sdelay:-3s">✦</span><span class="drift-star" style="--sx:46%;--sy:28%;--ss:8px;--sd:5.4s;--sdelay:-4.23s">✦</span><span class="drift-star" style="--sx:20%;--sy:14%;--ss:15px;--sd:7.2s;--sdelay:-5.46s">✦</span><span class="drift-star" style="--sx:13%;--sy:37%;--ss:9px;--sd:5.4s;--sdelay:-6.6899999999999995s">✦</span><span class="drift-star" style="--sx:39%;--sy:72%;--ss:17px;--sd:7.2s;--sdelay:-0.9199999999999999s">✦</span><span class="drift-star" style="--sx:25%;--sy:76%;--ss:8px;--sd:5.4s;--sdelay:-2.1500000000000004s">✦</span><span class="drift-star" style="--sx:1%;--sy:88%;--ss:11px;--sd:7.2s;--sdelay:-3.379999999999999s">✦</span><span class="drift-star" style="--sx:58%;--sy:82%;--ss:7px;--sd:5.4s;--sdelay:-4.609999999999999s">✦</span><span class="drift-star" style="--sx:82%;--sy:13%;--ss:8px;--sd:7.2s;--sdelay:-5.84s">✦</span></div>
     <div class="intersection-wrap">
       <p class="intersection-eyebrow explain-eyebrow"><span></span> 03 / IN COMMON</p>
       <div class="explain-band link-band is-dark" id="link-band" aria-labelledby="link-explain-title">
@@ -464,6 +465,7 @@
       </div>
     </div>
   </section>
+  </div>
   <section class="tools-hub" id="tools" aria-labelledby="hub-title" hidden>
     <div class="hub-head">
       <a class="hub-back" href="#top"><span aria-hidden="true">←</span> Back to the story</a>

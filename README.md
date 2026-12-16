@@ -1,23 +1,29 @@
-# In Common — Autoimmune care, connected
+# In Common
 
-A responsive, three-section website prototype exploring the connection between celiac disease and Hashimoto’s thyroiditis. Built with plain HTML, CSS, and JavaScript.
+A website about living with celiac disease and Hashimoto's thyroiditis, two autoimmune conditions that often come together. It explains both, shows how they affect each other, and offers simple tools for everyday life. Made by Gabriela Turcza from her own experience.
+
+**See it live:** https://gabr13l4.github.io/Proyecto_Personal_WEB_ELISAVA/
+
+## What is inside
+
+- **The story:** my story, animated explanations, two illustrated glossaries and what the two conditions have in common.
+- **Tools:** a gluten-free map, a daily check-in, medication and lab results, and an appointment planner.
+- English and Polish.
 
 ## Run locally
 
-Open `index.html` in a web browser.
+Open `index.html` in a web browser. There is nothing to install. The map and fonts need an internet connection.
 
 ## Publish with GitHub Pages
 
-1. Create a new repository on GitHub. Choose **Public** if you want the site to be publicly visible.
-2. Upload the contents of this folder to the top level of the repository. Keep `index.html`, `style.css`, and `script.js` together at the root.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-5. Wait for the Pages deployment to finish. GitHub will show the published website address in **Settings → Pages**.
+In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, and save.
 
-The site is static and needs no build step. The tracker, routine, and food prompts are front-end prototypes; they do not persist data or send reminders.
+## Good to know
+
+Entries are saved only in your own browser. The account is a prototype. The site does not give medical advice.
 
 ## Project notes
 
-- `context.md` — project and file context
-- `memoria.md` — research framing, design decisions, and prototype boundaries
-- `log.md` — project change log
+- `memoria.md`: why the project exists and the decisions behind it
+- `context.md`: how the site and its files are organised
+- `log.md`: dated list of changes

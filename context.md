@@ -1,26 +1,36 @@
-# Context del projecte
+# Project context
 
-## Informació general
-- **Repositori:** \Gabr13l4/Proyecto_Personal_WEB_ELISAVA``
-- **Branca consultada:** `main`
-- **Tecnologies:** HTML, CSS i JavaScript natius.
-- **Project:** Dual Autoimmunity Digital Platform (Celiac Disease & Hashimoto’s Thyroiditis)
-- **Current Phase:** Research Synthesis, UX Conceptualization & Visual Identity (Figma)
-- **Design Tools:** Figma (UI layout, color system, interactive toggle wireframes)
+## General information
 
-## Fitxers principals
-### `index.html`
-Defines the dark plum landing hero, the light Hashimoto’s tool section, and a third “The Intersection” explorer connecting shared symptom questions, food decisions, and medication/meal routines.
+- **Project:** In Common, a website about living with celiac disease and Hashimoto's thyroiditis
+- **Author:** Gabriela Turcza
+- **Repository:** `Gabr13l4/Proyecto_Personal_WEB_ELISAVA`, branch `main`
+- **Published at:** https://gabr13l4.github.io/Proyecto_Personal_WEB_ELISAVA/
+- **Technologies:** plain HTML, CSS and JavaScript, no build step
+- **External services:** Leaflet and its marker cluster plugin (map), OpenStreetMap (places), Esri (basemap), Google Fonts (Jost)
+- **Languages:** English, with a Polish version
 
-### `style.css`
-Applies the responsive layouts and custom color palette (`#31263E`, `#FBF5F3`, `#FF8552`, `#8765DD`), with the first screen on deep plum and the second on warm alabaster.
+## How the site is organised
 
-### `script.js`
-Handles the tri-mode hero toggle, expandable research question, second-scroll tool tabs and utilities, and third-scroll interaction prompts for symptoms, food, and medication/meal routines.
+The site has two views.
 
-### `README.md`
-Actualment conté només el títol del projecte.
+1. **The story:** home page, My story, three topic tabs (Celiac disease, Hashimoto's, In Common) and a closing section.
+2. **Tools:** gluten-free map, daily check-in, medication, lab results and the appointment planner.
 
-## Consideracions
-- The check-in, reminder schedule, and food prompts are front-end prototypes. They do not store health entries or send reminders, and food prompts do not certify products or venues as safe.
-- Keep clinical choices and timing aligned with each user's care team; the interface should support organization without providing diagnosis or treatment advice.
+## Files
+
+| File | What it contains |
+|---|---|
+| `index.html` | All the content and structure of both views |
+| `style.css` | All the styles: palette, layout, illustrations, phone version |
+| `script.js` | All the behaviour: translations, view and tab switching, animations, map, trackers, planner, account prototype, glossaries, mood faces |
+| `assets/guide/character-sheet.jpg` | Drawings of the guide character |
+| `README.md` | Short introduction and how to run or publish the site |
+| `memoria.md` | Why the project exists and the decisions behind it |
+| `log.md` | Dated list of changes, newest first |
+
+## Things to keep in mind
+
+- Entries are saved only in the visitor's browser (`localStorage`). The account is a prototype and not a secure login.
+- Map listings come from OpenStreetMap and may be incomplete. They do not certify that a place is safe.
+- The site helps people organise information for their doctor. It does not diagnose or recommend treatment.

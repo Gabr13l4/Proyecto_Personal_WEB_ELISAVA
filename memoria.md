@@ -1,6 +1,6 @@
 # In Common: project memory
 
-By Gabriela Turcza. This file is about why the site looks and works the way it does. The detailed list of changes is in `log.md`.
+By Gabriela Turcza. This file is about why the site looks and works the way it does. The dated list of changes is in `log.md`.
 
 ## Where it comes from
 
@@ -75,24 +75,6 @@ I tested the site myself and showed it to other people.
 - **People with these conditions** said they would like even more useful tools. They see potential in the site, would use it in their daily life and are keen to do so once it is finished.
 - **People without them** said that the information section and the animations helped them understand these problems better.
 - **Friends who study medicine** loved the overall look, the information and how it works. They said they could use it in their studies, or later at work as something to recommend to patients.
-
-## Timeline
-
-| Date | What changed | Why |
-|---|---|---|
-| 2026-11-04 | Repository created from the course template | Start of the project |
-| 2026-11-17 | Topic, first research question, palette and three tool ideas | Turning the research and the Figma work into a plan |
-| 2026-11-18 | First landing page and Hashimoto's tools | To see the idea working in a browser |
-| 2026-11-24 to 11-25 | The Intersection section, then a separate section for each condition | Each condition needed its own place, and the link between them too |
-| 2026-11-27 | Gluten-free map, diary and daily check-ins | The tools should be useful, not only shown |
-| 2026-11-29 | Simpler map with real places, "My story" cards, the orange line, lab results instead of a food finder | Make it personal, calmer and more about the thyroid |
-| 2026-11-30 | "What is…?" animations, celiac glossary, "Living with both", new landing, Jost, night sky, my character | Explain the illnesses first, and find the site's own look |
-| 2026-12-02 | Account prototype; *Salvatore* version tried and removed | Keep check-ins in one place; test a bolder style |
-| 2026-12-04 | Phone version | It has to work on a phone |
-| 2026-12-09 | Appointment planner, one daily check-in, English and Polish, closing section | Simplify what was confusing and end on something positive |
-| 2026-12-14 | Position and second question, Story and Tools separated, Learn menu, mood faces, Hashimoto's glossary | Say clearly what the site stands for and give the page a clear structure |
-| 2026-12-15 | My own story and personal notes | Replace the placeholders with what really happened |
-| 2026-12-16 | Three topics in tabs, one JavaScript file and one CSS file | The scroll was too long, and the code is easier to follow in one place |
 
 ## How I worked
 

@@ -1,6 +1,6 @@
 # In Common
 
-A website about living with celiac disease and Hashimoto's thyroiditis, two autoimmune conditions that often come together. It explains both, shows how they affect each other, and offers simple tools for everyday life. Made by Gabriela Turcza from her own experience.
+A website about living with celiac disease and Hashimoto's thyroiditis, two autoimmune conditions that often come together. It explains both, shows how they affect each other, and offers simple tools for everyday life. Made by Gabriela Turcza from my own experience.
 
 **See it live:** https://gabr13l4.github.io/Proyecto_Personal_WEB_ELISAVA/
 

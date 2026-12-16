@@ -2489,6 +2489,7 @@ body[data-view="tools"] .hero>*:not(.topbar){display:none!important}
 .voice-note.has-text .voice-inner{display:grid;height:auto;min-height:80px}
 .voice-note.has-text .voice-face{position:relative;inset:auto;grid-area:1/1;min-width:0}
 .voice-note.has-text .voice-back{padding:18px 22px}
+.voice-note.has-text:has(+.both-explorer){margin-bottom:32px}
 .voice-text{display:block;margin-top:8px;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0}
 
 /* Hashimoto glossary sits on the dark section: light heading text */

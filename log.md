@@ -40,6 +40,10 @@ Leave out fields that do not apply. Keep entries short.
 
 ## 2026-12-16
 
+### Personal note in the In Common section
+
+- The last empty "From my experience" note now holds my own words about living with both conditions, in English with a Polish version.
+
 ### Topics in tabs, one JavaScript and one CSS file
 
 - **Changes:**

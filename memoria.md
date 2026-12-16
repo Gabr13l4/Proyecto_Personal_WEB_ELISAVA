@@ -78,7 +78,7 @@ I tested the site myself and showed it to other people.
 
 ## How I worked
 
-The story, the character and the sketch are mine, and I made all the decisions about the site. For bigger visual changes I made a separate preview first, kept the old version next to it, and only then decided. Many of those previews never made it to the site.
+I worked on this project with Claude, an AI assistant that helped me with the code and the texts. The story, the character and the sketch are mine, and I made all the decisions about the site. For bigger visual changes I made a separate preview first, kept the old version next to it, and only then decided. Many of those previews never made it to the site.
 
 ## What the site does not do
 
@@ -89,4 +89,3 @@ The story, the character and the sketch are mine, and I made all the decisions a
 ## Still open
 
 - A real account with a secure database, so the notes can be opened on another device.
-- My personal note in the In Common section is still empty.

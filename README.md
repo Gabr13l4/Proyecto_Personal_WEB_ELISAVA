@@ -25,5 +25,7 @@ Entries are saved only in your own browser. The account is a prototype. The site
 ## Project notes
 
 - `memoria.md`: why the project exists and the decisions behind it
+- `SOUL.md`: what the project believes, how it feels and how it speaks
+- `INSTRUCTIONS.md`: rules for working on the site
 - `context.md`: how the site and its files are organised
 - `log.md`: dated list of changes

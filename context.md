@@ -27,6 +27,8 @@ The site has two views.
 | `assets/guide/character-sheet.jpg` | Drawings of the guide character |
 | `README.md` | Short introduction and how to run or publish the site |
 | `memoria.md` | Why the project exists and the decisions behind it |
+| `SOUL.md` | What the project believes, how it feels and how it speaks |
+| `INSTRUCTIONS.md` | Rules for working on the site |
 | `log.md` | Dated list of changes, newest first |
 
 ## Things to keep in mind

@@ -1,28 +1,28 @@
 # Instructions
 
-Rules for anyone, person or AI, who works on In Common. Read `context.md` for what the project is and `SOUL.md` for how it should feel.
+These are my rules for working on In Common. I follow them myself, and I expect the same from anyone who helps me, including AI. What the project is: `context.md`. How I want it to feel: `SOUL.md`.
 
-## How to work
+## How I work
 
-1. Show a visual or structural change in a separate preview first. Keep the old version next to it to compare.
-2. Move it to the main site only after Gabriela approves it.
-3. Change only what was agreed. Do not redesign other parts on the way.
-4. Check every change on a computer and on a phone, in English and in Polish.
-5. Write the change in `log.md` under that day's date.
-6. Gabriela makes the decisions and publishes the site.
+1. I look at a visual or structural change in a separate preview first, with the old version next to it to compare.
+2. It goes to the main site only after I approve it.
+3. I change only what I planned to change. The other parts stay as they are.
+4. I check every change on a computer and on a phone, in English and in Polish.
+5. I write the change in `log.md` under that day's date.
+6. I make the decisions and I publish the site myself.
 
-## Files
+## My files
 
-- All styles go in `style.css` and all code in `script.js`. Do not add more CSS or JavaScript files.
-- Plain HTML, CSS and JavaScript, with no build step.
-- Do not leave duplicated or unused files in the repository.
-- After changing `style.css` or `script.js`, change the `?v=` number in `index.html`, so visitors get the new version.
+- I keep all styles in `style.css` and all code in `script.js`. I don't add more CSS or JavaScript files.
+- I use plain HTML, CSS and JavaScript, with no build step.
+- I don't leave duplicated or unused files in the repository.
+- When `style.css` or `script.js` changes, I also change the `?v=` number in `index.html`, so visitors get the new version.
 
-## Design
+## My design rules
 
-- **Use only these colours:**
+- **I use only these colours:**
 
-| Colour | Code | Use |
+| Colour | Code | Where I use it |
 |---|---|---|
 | Deep plum | `#31263e` | Dark backgrounds and text |
 | Warm paper | `#fbf5f3` | Light backgrounds and text on dark |
@@ -32,27 +32,27 @@ Rules for anyone, person or AI, who works on In Common. Read `context.md` for wh
 | Peach | `#ffece3` | Soft light background |
 | Soft lavender | `#f1eafb` | Soft light background |
 
-- **Font:** Jost everywhere. No serif fonts.
-- **Shapes:** sharp edges, cut-out paper, hard shadows. Illustrations are flat and simple.
-- **Avoid:** glows, pulsing elements, too many blinking stars, anything childish, anything that looks like a hospital form or a quiz.
-- Stars and lines never cover text.
-- If something is hard to understand, make it simpler or remove it.
+- **Font:** I use Jost everywhere. I don't want serif fonts.
+- **Shapes:** I like sharp edges, cut-out paper and hard shadows. My illustrations are flat and simple.
+- **I avoid** glows, pulsing elements, too many blinking stars, anything childish, and anything that looks like a hospital form or a quiz.
+- My stars and lines never cover text.
+- If I don't understand something at first sight, I simplify it or remove it.
 
-## Text
+## My texts
 
-- The site is written in English. Every new text also needs a Polish version in `script.js`.
-- Use short, plain sentences. No slogans and no em dashes on the site.
-- Personal notes and "My story" use Gabriela's own words. Never invent experiences, feelings or reasons.
+- I write the site in English, and every new text also gets a Polish version in `script.js`.
+- I use short, plain sentences, with no slogans and no em dashes.
+- My notes and "My story" are in my own words. Nobody should invent experiences, feelings or reasons for me.
 
 ## Health content
 
-- Explain, but never diagnose and never recommend a dose.
-- Check medical facts in reliable sources before adding them.
-- Always make clear that a place on the map is not guaranteed to be safe.
+- I explain, but I never diagnose and never recommend a dose.
+- I want medical facts checked in reliable sources before they go on the site.
+- I always make clear that a place on my map is not guaranteed to be safe.
 
 ## Privacy and accessibility
 
-- What people log stays in their own browser. Do not send it anywhere.
-- The account is only a prototype. Never describe it as secure.
-- Everything must work with a keyboard, and text must be easy to read on its background.
-- Respect the "reduced motion" setting.
+- What people log stays in their own browser. I don't send it anywhere.
+- My account feature is only a prototype, so I never describe it as secure.
+- I want everything to work with a keyboard and to be easy to read.
+- I respect the "reduced motion" setting.

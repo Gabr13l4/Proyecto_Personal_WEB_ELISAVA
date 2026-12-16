@@ -1,10 +1,10 @@
 # Change log
 
-This file records the relevant changes to the project, newest first.
+Here I record the relevant changes to my project, newest first.
 
 ## When to add an entry
 
-Add an entry when a change:
+I add an entry when a change:
 - alters the content or behaviour of the site;
 - adds, removes or reorganises files;
 - fixes an error;
